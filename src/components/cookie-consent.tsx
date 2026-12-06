@@ -1,0 +1,46 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import { consentChoice, setConsent } from "@/lib/marketing";
+
+export function CookieConsent() {
+  const [open, setOpen] = useState(false);
+
+  useEffect(() => {
+    setOpen(consentChoice() === null);
+  }, []);
+
+  if (!open) return null;
+
+  return (
+    <div className="fixed inset-x-0 bottom-0 z-50 border-t border-line bg-paper px-5 py-3 shadow-[0_-12px_40px_-24px_rgba(20,30,43,0.45)]">
+      <div className="mx-auto flex max-w-[70rem] flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <p className="text-sm leading-snug text-muted">
+          We use cookies to measure visits and ads. Measurement stays off until you accept.
+        </p>
+        <div className="flex gap-2">
+          <button
+            type="button"
+            className="min-h-10 rounded-button border border-line bg-paper px-4 text-sm font-medium text-ink"
+            onClick={() => {
+              setConsent("declined");
+              setOpen(false);
+            }}
+          >
+            Not now
+          </button>
+          <button
+            type="button"
+            className="min-h-10 rounded-button bg-button px-4 text-sm font-medium text-white"
+            onClick={() => {
+              setConsent("accepted");
+              setOpen(false);
+            }}
+          >
+            Accept
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+}

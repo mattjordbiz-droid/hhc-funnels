@@ -1,0 +1,23 @@
+# dependencies
+/node_modules
+/.pnp
+.pnp.*
+
+# next
+/.next/
+/out/
+
+# env
+.env
+.env*.local
+
+# debug / misc
+npm-debug.log*
+.DS_Store
+*.tsbuildinfo
+next-env.d.ts
+
+# test artifacts
+/playwright-report/
+/test-results/
+/blob-report/
