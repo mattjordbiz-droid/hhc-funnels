@@ -11,6 +11,7 @@ import { StickyCta } from "@/components/sticky-cta";
 import { Button } from "@/components/ui/button";
 import { theme, type BrandPhoto } from "@/config/theme";
 import type { Faq } from "@/lib/content";
+import { JaneBookLink } from "@/components/jane-book-link";
 import { idealBookCta, idealQuizCta } from "@/lib/ideal-cta";
 import { trackConsultClick } from "@/lib/marketing";
 
@@ -65,6 +66,11 @@ export type IdealPage = {
   heroSlug: string;
   audience: "women" | "men";
 };
+
+function idealFunnelName(quizHref: string) {
+  const params = new URLSearchParams(quizHref.split("?")[1] ?? "");
+  return `ideal-${params.get("angle") ?? "unknown"}-${params.get("audience") ?? "unknown"}`;
+}
 
 function Check({ className = "text-sage" }: { className?: string }) {
   return (
@@ -392,9 +398,13 @@ export function IdealFunnel({ page }: { page: IdealPage }) {
             <div className="max-w-3xl">
               <h2 className="font-serif text-3xl leading-[1.08] tracking-[-0.02em] lg:text-4xl">{page.finalTitle}</h2>
               <div className="mt-5">
-                <FitLink inverse onTrack={trackConsultClick}>
+                <JaneBookLink
+                  funnel={idealFunnelName(page.quizHref)}
+                  variant="inverse"
+                  onTrack={trackConsultClick}
+                >
                   {idealBookCta}
-                </FitLink>
+                </JaneBookLink>
               </div>
             </div>
           </div>

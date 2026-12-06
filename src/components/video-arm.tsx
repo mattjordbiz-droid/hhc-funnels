@@ -1,6 +1,6 @@
 "use client";
 
-import { bookPath } from "@/lib/consult-payment";
+import { JaneBookLink } from "@/components/jane-book-link";
 import { quizBookCta, quizInClinicLine, quizLizIntro, quizPractitionerName, quizResultFaqs } from "@/lib/direct-quiz";
 import { site } from "@/config/site";
 import { FaqList } from "@/components/faq-list";
@@ -23,7 +23,7 @@ export function VideoArm({
 }) {
   const poster = posters[`${angle}:${audience}`];
   const videoUrl = process.env.NEXT_PUBLIC_LIZ_LONG_VIDEO_URL?.trim() || "";
-  const href = bookPath({ angle, audience, arm: "video" });
+  const funnel = `video-${angle}-${audience}`;
   const faqs = quizResultFaqs().map((item) => ({ question: item.question, answer: item.answer }));
 
   return (
@@ -58,12 +58,9 @@ export function VideoArm({
         )}
       </div>
       <div className="mt-6">
-        <a
-          href={href}
-          className="inline-flex min-h-14 w-full items-center justify-center rounded-button bg-button px-7 text-base font-medium text-white sm:w-auto"
-        >
+        <JaneBookLink funnel={funnel} className="w-full sm:w-auto">
           {quizBookCta}
-        </a>
+        </JaneBookLink>
         <p className="mt-3 text-sm leading-snug text-muted">{quizInClinicLine}</p>
       </div>
       <section className="mt-10 max-w-xl">
@@ -76,12 +73,9 @@ export function VideoArm({
       </section>
       <p className="mt-8 text-sm leading-relaxed text-muted">{site.disclaimer}</p>
       <div className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-paper/95 px-4 pt-3 backdrop-blur-md md:hidden pb-[max(0.75rem,env(safe-area-inset-bottom))]">
-        <a
-          href={href}
-          className="flex min-h-12 w-full items-center justify-center rounded-button bg-button px-4 text-center text-[0.95rem] font-medium text-white"
-        >
+        <JaneBookLink funnel={funnel} className="w-full">
           {quizBookCta}
-        </a>
+        </JaneBookLink>
       </div>
     </article>
   );

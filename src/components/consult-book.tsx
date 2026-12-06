@@ -8,6 +8,8 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { site } from "@/config/site";
 import { readStoredArm, type TestArm } from "@/lib/arm-router";
+import { JANE_BOOKING_URL } from "@/config/booking";
+import { trackBookClick } from "@/lib/book-click";
 import { consultOffer, consultPaymentUrl } from "@/lib/consult-payment";
 import { validateContact, type ContactInput } from "@/lib/lead";
 import { currentAttribution, trackLead } from "@/lib/marketing";
@@ -23,7 +25,7 @@ const emptyContact: ContactInput = {
 
 export function ConsultBook() {
   const [ready, setReady] = useState(false);
-  const [step, setStep] = useState<"contact" | "checkout">("contact");
+  const [step] = useState<"contact" | "checkout">("contact");
   const [angle, setAngle] = useState("energy");
   const [audience, setAudience] = useState("women");
   const [arm, setArm] = useState<TestArm | "">("");
@@ -82,8 +84,9 @@ export function ConsultBook() {
     sessionStorage.setItem(payEventKey, id);
     setEventId(id);
     void trackLead({ email: contact.email, phone: contact.phone, eventId: id });
-    setPending(false);
-    setStep("checkout");
+    trackBookClick(`book-${angle}-${audience}`);
+    // Old card checkout stays below, unused. Booking and payment happen in Jane.
+    window.location.assign(JANE_BOOKING_URL);
   }
 
   if (!ready) {
@@ -134,7 +137,7 @@ export function ConsultBook() {
     <form onSubmit={onSubmit} className="mx-auto w-full max-w-xl px-5 py-8" noValidate>
       <h1 className="font-serif text-4xl leading-tight tracking-[-0.02em]">Where should we reach you?</h1>
       <p className="mt-3 text-base leading-snug text-muted">
-        Then you'll see the $150 consult and the payment terms before any card entry.
+        Then you&apos;ll book and pay for the $150 virtual consult.
       </p>
       <div className="mt-6 grid gap-4">
         <div className="grid gap-2">

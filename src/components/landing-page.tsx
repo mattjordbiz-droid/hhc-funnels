@@ -3,7 +3,8 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { FaqList } from "@/components/faq-list";
 import { FunnelVideo } from "@/components/funnel-video";
-import { bookPath } from "@/lib/consult-payment";
+import { JANE_BOOKING_URL } from "@/config/booking";
+import { trackBookClick } from "@/lib/book-click";
 import { heroVideoSlug, proofVideoSlug } from "@/lib/funnel-videos";
 import { landingCtaHref, testArms } from "@/lib/test-arms";
 import { VideoPlaceholder } from "@/components/placeholder-media";
@@ -43,13 +44,32 @@ function Eyebrow({
 
 const stepPhotos = [theme.photos.stepTablet, theme.photos.stepConsult, theme.photos.stepChairs] as const;
 
-function SectionCta({ href, inverse = false }: { href: string; inverse?: boolean }) {
+function CtaControl({
+  href,
+  funnel,
+  inverse = false,
+  className,
+  testId,
+}: {
+  href: string;
+  funnel: string;
+  inverse?: boolean;
+  className?: string;
+  testId?: string;
+}) {
+  const jane = href === JANE_BOOKING_URL;
   return (
-    <div className="mt-5 lg:mt-6">
-      <Button asChild size="lg" variant={inverse ? "inverse" : "default"} className="w-full sm:w-auto">
-        <Link href={href}>{site.cta}</Link>
-      </Button>
-    </div>
+    <Button asChild size="lg" variant={inverse ? "inverse" : "default"} className={className}>
+      {jane ? (
+        <a href={href} data-testid={testId} onClick={() => trackBookClick(funnel)}>
+          {site.cta}
+        </a>
+      ) : (
+        <Link href={href} data-testid={testId}>
+          {site.cta}
+        </Link>
+      )}
+    </Button>
   );
 }
 
@@ -75,9 +95,10 @@ export function LandingPage({ page, variant }: { page: LandingBase; variant: Lan
         : theme.photos.stepChairs,
   ] as const;
   const quizHref = `${page.quizPath}?angle=${variant.angle}&audience=${variant.id}`;
+  const funnel = `${variant.angle}-${variant.id}`;
   const ctaHref = landingCtaHref(
     quizHref,
-    bookPath({ angle: variant.angle, audience: variant.id, arm: "pay" }),
+    JANE_BOOKING_URL,
     testArms.funnelPayToBook &&
       (variant.angle === "energy" || variant.angle === "weight-loss") &&
       (variant.id === "women" || variant.id === "men"),
@@ -196,7 +217,9 @@ export function LandingPage({ page, variant }: { page: LandingBase; variant: Lan
         <div className="mx-auto mt-6 w-full max-w-[26.25rem] rounded-card border border-line bg-paper p-3 md:mt-8 md:p-4">
           <FunnelVideo slug={proofVideoSlug} label="Liz on a quick appointment" lazy />
         </div>
-        <SectionCta href={ctaHref} />
+        <div className="mt-5 lg:mt-6">
+          <CtaControl href={ctaHref} funnel={funnel} className="w-full sm:w-auto" />
+        </div>
       </div>
     </section>
   );
@@ -313,11 +336,7 @@ export function LandingPage({ page, variant }: { page: LandingBase; variant: Lan
                 )}
               </div>
               <div id="hero-cta" className="md:col-start-1 md:row-start-2">
-                <Button asChild size="lg" className="w-full sm:w-auto">
-                  <Link href={ctaHref} data-testid="hero-cta">
-                    {site.cta}
-                  </Link>
-                </Button>
+                <CtaControl href={ctaHref} funnel={funnel} className="w-full sm:w-auto" testId="hero-cta" />
                 <p className="mt-2 text-sm text-muted">About 2 minutes. One question at a time.</p>
               </div>
             </div>
@@ -373,14 +392,15 @@ export function LandingPage({ page, variant }: { page: LandingBase; variant: Lan
               <p className="mt-3 max-w-xl text-base leading-snug text-cream/85 lg:mt-3 lg:text-lg">
                 {finalCta.body}
               </p>
-              <Button asChild size="lg" variant="inverse" className="mt-5 w-full sm:w-auto">
-                <Link href={ctaHref}>{site.cta}</Link>
-              </Button>
+              <CtaControl href={ctaHref} funnel={funnel} inverse className="mt-5 w-full sm:w-auto" />
             </div>
           </div>
         </section>
       </article>
-      <StickyCta href={ctaHref} />
+      <StickyCta
+        href={ctaHref}
+        onClick={ctaHref === JANE_BOOKING_URL ? () => trackBookClick(funnel) : undefined}
+      />
     </>
   );
 }

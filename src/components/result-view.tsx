@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { BookingEmbed } from "@/components/booking-embed";
+import { JaneBookLink } from "@/components/jane-book-link";
 import { NeutralEvent } from "@/components/neutral-event";
 import { Button } from "@/components/ui/button";
 import { site } from "@/config/site";
@@ -110,7 +110,7 @@ export function ResultView({ quiz }: { quiz: QuizConfig }) {
               Choose a time that works. You&apos;ll meet by video. Treatment, if you move ahead, is in person in Boca Raton.
             </p>
             <div className="mt-6">
-              <BookingEmbed />
+              <JaneBookLink funnel={quiz.id}>Book your virtual consult</JaneBookLink>
             </div>
           </section>
         </>
