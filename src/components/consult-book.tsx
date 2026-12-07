@@ -104,7 +104,8 @@ export function ConsultBook() {
         <p className="text-[0.72rem] font-semibold uppercase tracking-[0.16em] text-sage">Virtual consult</p>
         <h1 className="mt-2 font-serif text-4xl leading-tight tracking-[-0.02em]">Your $150 virtual consult</h1>
         <p className="mt-3 text-base leading-snug text-muted">
-          You'll pay before you pick a time. {consultOffer.walletNote}
+          Your $150 goes toward any treatment or bloodwork if you move ahead. You&apos;ll pay before you pick a time.{" "}
+          {consultOffer.walletNote}
         </p>
         <p className="mt-6 font-serif text-5xl">{consultOffer.price}</p>
         <ul className="mt-4 space-y-2">
@@ -137,7 +138,7 @@ export function ConsultBook() {
     <form onSubmit={onSubmit} className="mx-auto w-full max-w-xl px-5 py-8" noValidate>
       <h1 className="font-serif text-4xl leading-tight tracking-[-0.02em]">Where should we reach you?</h1>
       <p className="mt-3 text-base leading-snug text-muted">
-        Then you&apos;ll book and pay for the $150 virtual consult.
+        Then you&apos;ll book and pay for the $150 virtual consult. Your $150 goes toward any treatment or bloodwork if you move ahead.
       </p>
       <div className="mt-6 grid gap-4">
         <div className="grid gap-2">

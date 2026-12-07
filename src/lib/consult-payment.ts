@@ -5,7 +5,8 @@ export const consultOffer = {
   title: "Virtual consult",
   included: [
     "A $150 virtual consult with Liz Suarez",
-    "30 to 60 minutes, one on one, by video",
+    "Your $150 goes toward any treatment or bloodwork if you move ahead.",
+    "Plan on about an hour, one on one, by video",
     "A personal next step from that conversation",
     "In-clinic care in Boca Raton if you move ahead",
   ],

@@ -5,6 +5,23 @@ import { Button } from "@/components/ui/button";
 import { JANE_BOOKING_URL } from "@/config/booking";
 import { trackBookClick } from "@/lib/book-click";
 
+export const consultCredit =
+  "Your $150 goes toward any treatment or bloodwork if you move ahead.";
+
+export function JaneBookingBlock({ funnel }: { funnel: string }) {
+  return (
+    <div id="booking" className="scroll-mt-6">
+      <h2 className="font-serif text-3xl leading-tight tracking-[-0.02em]">Book your virtual consult</h2>
+      <p className="mt-3 text-base leading-snug text-muted">
+        Pick a time that works for you in Liz&apos;s booking calendar.
+      </p>
+      <div className="mt-5">
+        <JaneBookLink funnel={funnel}>Choose my consult time</JaneBookLink>
+      </div>
+    </div>
+  );
+}
+
 export function JaneBookLink({
   funnel,
   children,

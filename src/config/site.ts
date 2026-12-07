@@ -10,18 +10,18 @@ export const site = {
     "This information isn't medical advice. Plans are determined after a consult. Individual results vary.",
   consult: {
     price: "$150",
-    length: "30–60 minutes",
-    credit: "Credited toward treatment if you book treatment within a month.",
+    length: "Plan on about an hour.",
+    credit: "Your $150 goes toward any treatment or bloodwork if you move ahead.",
   },
   consent:
     "Yes, text and email me about my consult. Message frequency varies. Message and data rates may apply. Reply STOP to opt out of texts. Consent isn't required to book, and it isn't a condition of care.",
 } as const;
 
-/** Liz is the practitioner. Edit `credentials` when they are ready to publish. */
+/** Liz is the practitioner. */
 export const liz = {
-  name: "Liz",
+  name: "Liz Suarez",
   role: "Practitioner",
-  credentials: "BSN, RN, NREMT, Paramedic",
+  credentials: "",
   bio: "She asks about your routine and history, then builds the plan with you.",
 } as const;
 
@@ -38,11 +38,12 @@ export const sharedFaqs: Faq[] = [
   },
   {
     question: "What does the consult cost?",
-    answer: "$150. Credited toward treatment if you book within a month of the consult.",
+    answer:
+      "The consult is $150 and virtual. Your $150 goes toward any treatment or bloodwork if you move ahead.",
   },
   {
     question: "How long is it?",
-    answer: "Plan on 30–60 minutes, one on one.",
+    answer: "Plan on about an hour.",
   },
   {
     question: "Do I need labs?",

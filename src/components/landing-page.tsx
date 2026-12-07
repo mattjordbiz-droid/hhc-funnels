@@ -11,6 +11,7 @@ import { VideoPlaceholder } from "@/components/placeholder-media";
 import { RememberVariant } from "@/components/remember-variant";
 import { SnapCarousel } from "@/components/snap-carousel";
 import { StickyCta } from "@/components/sticky-cta";
+import { WhyThisWorks } from "@/components/why-this-works";
 import { Button } from "@/components/ui/button";
 import { liz, site } from "@/config/site";
 import { theme } from "@/config/theme";
@@ -247,7 +248,6 @@ export function LandingPage({ page, variant }: { page: LandingBase; variant: Lan
             <div className="flex flex-col justify-center p-3.5 lg:p-8">
               <p className="text-[0.68rem] font-semibold uppercase tracking-[0.16em] text-sage">{liz.role}</p>
               <h3 className="mt-1 font-serif text-3xl lg:text-4xl">{liz.name}</h3>
-              <p className="mt-1 text-xs text-muted lg:text-sm">{liz.credentials}</p>
               <p className="mt-2 text-sm leading-snug text-muted lg:mt-3 lg:text-base">{liz.bio}</p>
             </div>
           </div>
@@ -349,8 +349,9 @@ export function LandingPage({ page, variant }: { page: LandingBase; variant: Lan
             {whyDifferent("03", "bg-surface")}
             {soundFamiliar("04", "bg-surface-alt")}
             {howItWorks("05", "bg-surface")}
-            {meetLiz("06", "bg-surface-alt")}
-            {questions("07", "border-t border-rule/80 bg-surface")}
+            <WhyThisWorks className="bg-surface-alt" />
+            {meetLiz("07", "bg-surface")}
+            {questions("08", "border-t border-rule/80 bg-surface-alt")}
           </>
         ) : lead ? (
           <>
@@ -359,8 +360,9 @@ export function LandingPage({ page, variant }: { page: LandingBase; variant: Lan
             {stories("04", "bg-surface-alt")}
             {soundFamiliar("05", "bg-surface")}
             {howItWorks("06", "border-y border-rule/80 bg-surface-alt")}
-            {meetLiz("07", "bg-surface")}
-            {questions("08", "border-t border-rule/80 bg-surface-alt")}
+            <WhyThisWorks className="bg-surface" />
+            {meetLiz("08", "bg-surface-alt")}
+            {questions("09", "border-t border-rule/80 bg-surface")}
           </>
         ) : variant.id === "women" ? (
           <>

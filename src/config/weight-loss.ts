@@ -153,7 +153,8 @@ const stepTwo = "One-on-one with Liz, by video.";
 
 const costFaq = {
   question: "What does the consult cost?",
-  answer: "$150. Credited toward in-clinic care if you book within a month of the consult.",
+  answer:
+    "The consult is $150 and virtual. Your $150 goes toward any treatment or bloodwork if you move ahead.",
 };
 
 const virtualFaq = {
@@ -177,7 +178,7 @@ export const weightLossPage: LandingBase = {
     points: [
       {
         title: "Time to actually talk",
-        body: "A 30–60 minute virtual consult, one on one. Room for the real week.",
+        body: "Plan on about an hour, one on one. Room for the real week.",
       },
       {
         title: "Your story, not a template",

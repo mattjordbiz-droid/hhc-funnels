@@ -4,7 +4,8 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { FaqList } from "@/components/faq-list";
 import { FunnelVideo } from "@/components/funnel-video";
-import { JaneBookLink } from "@/components/jane-book-link";
+import { JaneBookLink, JaneBookingBlock } from "@/components/jane-book-link";
+import { WhyThisWorks } from "@/components/why-this-works";
 import { Button } from "@/components/ui/button";
 import { site } from "@/config/site";
 import {
@@ -206,6 +207,9 @@ export function DirectQuizResult({ quiz }: { quiz: DirectQuiz }) {
                 {String(index + 1).padStart(2, "0")}
               </p>
               <p className="mt-2 font-serif text-2xl leading-tight">{step.title}</p>
+              {quizResultFacts.showCredit && step.title.includes("$150") ? (
+                <p className="mt-2 text-sm leading-snug text-muted">{quizResultFacts.credit}</p>
+              ) : null}
             </li>
           ))}
         </ol>
@@ -217,6 +221,8 @@ export function DirectQuizResult({ quiz }: { quiz: DirectQuiz }) {
           <BookLink className="w-full sm:w-auto" funnel={quiz.id} />
         </div>
       </section>
+
+      <WhyThisWorks embedded className="mt-10" />
 
       <section className="mt-10 overflow-hidden rounded-card border border-line bg-paper">
         <div className="grid items-center gap-5 p-5 md:grid-cols-[minmax(0,1fr)_16rem] md:gap-8 md:p-8">
@@ -248,14 +254,8 @@ export function DirectQuizResult({ quiz }: { quiz: DirectQuiz }) {
         <FaqList faqs={faqs} />
       </section>
 
-      <section id="booking" className="mt-10 scroll-mt-6">
-        <h2 className="font-serif text-3xl leading-tight tracking-[-0.02em]">{quizBookCta}</h2>
-        <p className="mt-3 text-base leading-snug text-muted">
-          Choose a time. You'll meet Liz by video. {quizInClinicLine}
-        </p>
-        <div className="mt-4">
-          <BookLink className="w-full sm:w-auto" funnel={quiz.id} />
-        </div>
+      <section className="mt-10">
+        <JaneBookingBlock funnel={quiz.id} />
       </section>
 
       <p className="mt-8 text-sm leading-relaxed text-muted">{site.disclaimer}</p>

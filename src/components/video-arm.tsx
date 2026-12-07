@@ -31,7 +31,7 @@ export function VideoArm({
       <p className="text-[0.72rem] font-semibold uppercase tracking-[0.16em] text-sage">{quizPractitionerName}</p>
       <h1 className="mt-2 max-w-xl font-serif text-4xl leading-tight tracking-[-0.02em] md:text-5xl">{headline}</h1>
       <p className="mt-3 max-w-xl text-base leading-snug text-muted">
-        About 10 to 15 minutes with Liz Suarez. Then you can book the $150 virtual consult.
+        About 10 to 15 minutes with Liz Suarez. Then you can book the $150 virtual consult. Your $150 goes toward any treatment or bloodwork if you move ahead.
       </p>
       <div className="relative mt-6 overflow-hidden rounded-media bg-sage-deep">
         {videoUrl ? (

@@ -34,7 +34,7 @@ export default function HomePage() {
             You shouldn&apos;t be crashing at 3pm every day.
           </h2>
           <p className="mt-4 leading-relaxed text-muted">
-            Coffee just to get through the day, mornings that still start tired, and a stack of fixes that didn&apos;t hold.
+            Coffee just to get through the day, mornings that still start tired, and a stack of plans that didn&apos;t hold.
           </p>
           <span className="mt-8 inline-flex items-center font-medium text-sage">
             Continue
@@ -54,7 +54,7 @@ export default function HomePage() {
             You&apos;ve done the diets. And you&apos;re still stuck.
           </h2>
           <p className="mt-4 leading-relaxed text-muted">
-            Keto, counting, the apps. Sometimes there&apos;s more going on, and a generic plan was never going to fix it.
+            Keto, counting, the apps. Sometimes there&apos;s more going on, and a generic plan was never going to be enough.
           </p>
           <span className="mt-8 inline-flex items-center font-medium text-sage">
             Continue
@@ -70,12 +70,12 @@ export default function HomePage() {
           <div>
             <h2 className="font-serif text-3xl leading-tight md:text-4xl">The first appointment is a conversation.</h2>
             <p className="mt-4 max-w-xl leading-relaxed text-cream/85">
-              Thirty to sixty minutes, one on one with Liz, by video. Routine, history, what you&apos;ve tried, and what you want back. Then a physician-overseen plan. Labs only if they make sense.
+              Plan on about an hour, one on one with Liz, by video. Routine, history, what you&apos;ve tried, and what you want back. Then a physician-overseen plan. Labs only if they make sense.
             </p>
           </div>
           <div>
             <p className="font-serif text-5xl">{site.consult.price}</p>
-            <p className="mt-3 text-cream/85">{site.consult.length}, virtual.</p>
+            <p className="mt-3 text-cream/85">{site.consult.length} Virtual.</p>
             <p className="mt-2 text-cream/85">{site.consult.credit}</p>
           </div>
         </div>

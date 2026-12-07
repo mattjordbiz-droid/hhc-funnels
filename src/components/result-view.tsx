@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { JaneBookLink } from "@/components/jane-book-link";
+import { JaneBookingBlock } from "@/components/jane-book-link";
+import { WhyThisWorks } from "@/components/why-this-works";
 import { NeutralEvent } from "@/components/neutral-event";
 import { Button } from "@/components/ui/button";
 import { site } from "@/config/site";
@@ -71,10 +72,12 @@ export function ResultView({ quiz }: { quiz: QuizConfig }) {
         </p>
       )}
 
+      <WhyThisWorks embedded className="mt-10" />
+
       <section className="mt-10">
         <h2 className="font-serif text-3xl">What happens in the consult</h2>
         <p className="mt-4 text-lg leading-relaxed text-muted">
-          Liz will look deeper than a quick appointment. The visit is one on one with her, {site.consult.length.toLowerCase()}, by video. She&apos;ll talk through your routine, your history, what you&apos;ve tried, and what you want back. Labs only if they make sense, billed based on what&apos;s needed. Then a physician-overseen plan. Treatment is in person in {site.city}.
+          Liz will look deeper than a quick appointment. The visit is one on one with her, by video. Plan on about an hour. She&apos;ll talk through your routine, your history, what you&apos;ve tried, and what you want back. Labs only if they make sense, billed based on what&apos;s needed. Then a physician-overseen plan. In-clinic care is in {site.city}.
         </p>
       </section>
 
@@ -101,17 +104,11 @@ export function ResultView({ quiz }: { quiz: QuizConfig }) {
           <section data-testid="result-price" className="mt-10 rounded-card bg-sage-deep px-6 py-7 text-cream sm:px-8">
             <p className="text-[0.72rem] font-semibold uppercase tracking-[0.16em] text-cream/70">Virtual consult</p>
             <p className="mt-3 font-serif text-5xl">{site.consult.price}</p>
-            <p className="mt-3 text-cream/85">{site.consult.length} · one on one · by video</p>
+            <p className="mt-3 text-cream/85">Plan on about an hour. One on one, by video.</p>
             <p className="mt-2 text-cream/85">{site.consult.credit}</p>
           </section>
           <section className="mt-10">
-            <h2 className="font-serif text-3xl">Book your virtual consult</h2>
-            <p className="mt-3 leading-relaxed text-muted">
-              Choose a time that works. You&apos;ll meet by video. Treatment, if you move ahead, is in person in Boca Raton.
-            </p>
-            <div className="mt-6">
-              <JaneBookLink funnel={quiz.id}>Book your virtual consult</JaneBookLink>
-            </div>
+            <JaneBookingBlock funnel={quiz.id} />
           </section>
         </>
       )}

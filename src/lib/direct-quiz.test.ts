@@ -42,7 +42,7 @@ test("weight copy stays free of body, medication, and result claims", () => {
     assert.equal(banned.test(quizCopyBlob(quiz)), false, quizCopyBlob(quiz));
   }
   assert.equal(quizResultFacts.showConsultLength, true);
-  assert.equal(quizResultFacts.showCredit, false);
+  assert.equal(quizResultFacts.showCredit, true);
   assert.equal(quizResultFacts.showOversight, false);
 });
 
