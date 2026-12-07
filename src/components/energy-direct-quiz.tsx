@@ -59,10 +59,10 @@ export function EnergyQuizBar() {
   return (
     <header className="border-b border-line bg-surface">
       <div className="mx-auto flex h-14 max-w-3xl items-center px-5">
-        <Link href="/" className="rounded-control">
+        <div className="cursor-default rounded-control">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={theme.logo.src} alt={theme.logo.alt} className="h-8 w-auto" />
-        </Link>
+        </div>
       </div>
     </header>
   );
