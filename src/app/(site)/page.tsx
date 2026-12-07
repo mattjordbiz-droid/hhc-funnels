@@ -36,7 +36,7 @@ export default function HomePage() {
           <p className="mt-4 leading-relaxed text-muted">
             Coffee just to get through the day, mornings that still start tired, and a stack of plans that didn&apos;t hold.
           </p>
-          <span className="mt-8 inline-flex items-center font-medium text-sage">
+          <span className="mt-8 inline-flex items-center self-center font-medium text-sage">
             Continue
             <span aria-hidden="true" className="ml-2 transition-transform group-hover:translate-x-0.5">
               →
@@ -56,7 +56,7 @@ export default function HomePage() {
           <p className="mt-4 leading-relaxed text-muted">
             Keto, counting, the apps. Sometimes there&apos;s more going on, and a generic plan was never going to be enough.
           </p>
-          <span className="mt-8 inline-flex items-center font-medium text-sage">
+          <span className="mt-8 inline-flex items-center self-center font-medium text-sage">
             Continue
             <span aria-hidden="true" className="ml-2 transition-transform group-hover:translate-x-0.5">
               →

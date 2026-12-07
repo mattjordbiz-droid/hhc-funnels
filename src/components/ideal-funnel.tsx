@@ -133,7 +133,7 @@ export function IdealFunnel({ page }: { page: IdealPage }) {
     inverse?: boolean;
     onTrack?: () => void;
   }) => (
-    <Button asChild size="lg" variant={inverse ? "inverse" : "default"} className="w-full sm:w-auto">
+    <Button asChild size="lg" variant={inverse ? "inverse" : "default"} className="w-full sm:w-fit">
       <Link href={page.quizHref} onClick={onTrack}>
         {children}
       </Link>
@@ -158,9 +158,9 @@ export function IdealFunnel({ page }: { page: IdealPage }) {
               <div className="md:col-start-2 md:row-span-2 md:row-start-1">
                 <FunnelVideo slug={page.heroSlug} label="Liz" />
               </div>
-              <div id="hero-cta" className="md:col-start-1 md:row-start-2">
+              <div id="hero-cta" className="text-center md:col-start-1 md:row-start-2">
                 <FitLink />
-                <ul className="mt-4 flex flex-col gap-2 text-sm text-ink sm:flex-row sm:flex-wrap sm:gap-x-4 sm:gap-y-2">
+                <ul className="mt-4 flex flex-col items-center gap-2 text-sm text-ink sm:flex-row sm:flex-wrap sm:justify-center sm:gap-x-4 sm:gap-y-2">
                   {["Led by Liz Suarez", "Physician-overseen care", "One-on-one by video"].map((item) => (
                     <li key={item} className="flex items-center gap-2">
                       <Check />
@@ -404,6 +404,7 @@ export function IdealFunnel({ page }: { page: IdealPage }) {
                 <JaneBookLink
                   funnel={idealFunnelName(page.quizHref)}
                   variant="inverse"
+                  className="w-full sm:w-fit"
                   onTrack={trackConsultClick}
                 >
                   {idealBookCta}

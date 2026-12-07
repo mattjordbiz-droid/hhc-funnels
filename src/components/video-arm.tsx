@@ -57,11 +57,11 @@ export function VideoArm({
           </div>
         )}
       </div>
-      <div className="mt-6">
-        <JaneBookLink funnel={funnel} className="w-full sm:w-auto">
+      <div className="mt-6 text-center">
+        <JaneBookLink funnel={funnel} className="w-full sm:w-fit">
           {quizBookCta}
         </JaneBookLink>
-        <p className="mt-3 text-sm leading-snug text-muted">{quizInClinicLine}</p>
+        <p className="mt-3 text-center text-sm leading-snug text-muted">{quizInClinicLine}</p>
       </div>
       <section className="mt-10 max-w-xl">
         <h2 className="font-serif text-3xl leading-tight">Liz Suarez</h2>

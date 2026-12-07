@@ -119,7 +119,7 @@ export function ConsultBook() {
           {consultOffer.policy}
         </p>
         {paymentUrl ? (
-          <Button asChild size="lg" className="mt-5 w-full">
+          <Button asChild size="lg" className="mt-5 w-full sm:w-fit">
             <a href={paymentUrl}>Continue to payment</a>
           </Button>
         ) : (
@@ -200,7 +200,7 @@ export function ConsultBook() {
         </p>
       </div>
       {formError ? <p className="mt-4 text-sm text-danger">{formError}</p> : null}
-      <Button type="submit" size="lg" className="mt-5 w-full" disabled={pending}>
+      <Button type="submit" size="lg" className="mt-5 w-full sm:w-fit" disabled={pending}>
         {pending ? "Sending…" : "Continue"}
       </Button>
     </form>

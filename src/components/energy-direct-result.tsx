@@ -181,9 +181,9 @@ export function DirectQuizResult({ quiz }: { quiz: DirectQuiz }) {
           </div>
           <TypeBadge badge={type.badge} />
         </div>
-        <div className="flex flex-col gap-3 bg-paper px-6 py-5 text-ink md:flex-row md:items-center md:justify-between md:px-10">
-          <BookLink className="w-full shrink-0 whitespace-nowrap md:w-auto" funnel={quiz.id} />
-          <p className="text-sm leading-snug text-muted">{quizWhyBook}</p>
+        <div className="flex flex-col items-center gap-3 bg-paper px-6 py-5 text-center text-ink">
+          <BookLink className="w-full sm:w-fit" funnel={quiz.id} />
+          <p className="text-center text-sm leading-snug text-muted">{quizWhyBook}</p>
         </div>
       </section>
 
@@ -213,12 +213,12 @@ export function DirectQuizResult({ quiz }: { quiz: DirectQuiz }) {
             </li>
           ))}
         </ol>
-        <p className="mt-4 text-base leading-snug text-muted">{quizInClinicLine}</p>
+        <p className="mt-4 text-center text-base leading-snug text-muted">{quizInClinicLine}</p>
         {quizResultFacts.showConsultLength ? (
-          <p className="mt-2 text-base leading-snug text-muted">{quizResultFacts.consultLength}</p>
+          <p className="mt-2 text-center text-base leading-snug text-muted">{quizResultFacts.consultLength}</p>
         ) : null}
         <div className="mt-5">
-          <BookLink className="w-full sm:w-auto" funnel={quiz.id} />
+          <BookLink className="w-full sm:w-fit" funnel={quiz.id} />
         </div>
       </section>
 

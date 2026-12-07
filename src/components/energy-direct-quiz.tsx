@@ -223,7 +223,7 @@ export function DirectQuizFlow({ quiz }: { quiz: DirectQuiz }) {
       </div>
 
       {returnVisit && onContact ? (
-        <p className="mt-4 text-sm text-muted">
+        <p className="mt-4 text-center text-sm text-muted">
           Your result is saved on this device.{" "}
           <Link href={quiz.resultPath} className="font-medium text-sage underline-offset-4 hover:underline">
             View it
@@ -359,7 +359,7 @@ export function DirectQuizFlow({ quiz }: { quiz: DirectQuiz }) {
               {formError}
             </p>
           ) : null}
-          <Button type="submit" size="lg" className="mt-5 w-full" disabled={pending}>
+          <Button type="submit" size="lg" className="mt-5 w-full sm:w-fit" disabled={pending}>
             {pending ? "Sending…" : "Show my result"}
           </Button>
         </form>

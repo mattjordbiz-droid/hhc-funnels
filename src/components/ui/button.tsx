@@ -6,7 +6,7 @@ import * as React from "react";
 import { cn } from "@/lib/utils";
 
 const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-2 rounded-button text-center font-medium leading-snug transition-colors duration-200 disabled:pointer-events-none disabled:opacity-50",
+  "mx-auto flex w-fit items-center justify-center gap-2 rounded-button text-center font-medium leading-snug transition-colors duration-200 disabled:pointer-events-none disabled:opacity-50",
   {
     variants: {
       variant: {

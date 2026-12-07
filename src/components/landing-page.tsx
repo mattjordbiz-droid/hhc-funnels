@@ -219,7 +219,7 @@ export function LandingPage({ page, variant }: { page: LandingBase; variant: Lan
           <FunnelVideo slug={proofVideoSlug} label="Liz on a quick appointment" lazy />
         </div>
         <div className="mt-5 lg:mt-6">
-          <CtaControl href={ctaHref} funnel={funnel} className="w-full sm:w-auto" />
+          <CtaControl href={ctaHref} funnel={funnel} className="w-full sm:w-fit" />
         </div>
       </div>
     </section>
@@ -335,9 +335,9 @@ export function LandingPage({ page, variant }: { page: LandingBase; variant: Lan
                   <VideoPlaceholder label={video?.label ?? "Placeholder for Liz's video"} />
                 )}
               </div>
-              <div id="hero-cta" className="md:col-start-1 md:row-start-2">
-                <CtaControl href={ctaHref} funnel={funnel} className="w-full sm:w-auto" testId="hero-cta" />
-                <p className="mt-2 text-sm text-muted">About 2 minutes. One question at a time.</p>
+              <div id="hero-cta" className="text-center md:col-start-1 md:row-start-2">
+                <CtaControl href={ctaHref} funnel={funnel} className="w-full sm:w-fit" testId="hero-cta" />
+                <p className="mt-2 text-center text-sm text-muted">About 2 minutes. One question at a time.</p>
               </div>
             </div>
           </div>
@@ -394,7 +394,7 @@ export function LandingPage({ page, variant }: { page: LandingBase; variant: Lan
               <p className="mt-3 max-w-xl text-base leading-snug text-cream/85 lg:mt-3 lg:text-lg">
                 {finalCta.body}
               </p>
-              <CtaControl href={ctaHref} funnel={funnel} inverse className="mt-5 w-full sm:w-auto" />
+              <CtaControl href={ctaHref} funnel={funnel} inverse className="mt-5 w-full sm:w-fit" />
             </div>
           </div>
         </section>

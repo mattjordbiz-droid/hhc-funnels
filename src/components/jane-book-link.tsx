@@ -10,13 +10,15 @@ export const consultCredit =
 
 export function JaneBookingBlock({ funnel }: { funnel: string }) {
   return (
-    <div id="booking" className="scroll-mt-6">
+    <div id="booking" className="scroll-mt-6 text-center">
       <h2 className="font-serif text-3xl leading-tight tracking-[-0.02em]">Book your virtual consult</h2>
-      <p className="mt-3 text-base leading-snug text-muted">
+      <p className="mx-auto mt-3 max-w-md text-base leading-snug text-muted">
         Pick a time that works for you in Liz&apos;s booking calendar.
       </p>
       <div className="mt-5">
-        <JaneBookLink funnel={funnel}>Choose my consult time</JaneBookLink>
+        <JaneBookLink funnel={funnel} className="w-full sm:w-fit">
+          Choose my consult time
+        </JaneBookLink>
       </div>
     </div>
   );

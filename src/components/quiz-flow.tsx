@@ -240,7 +240,7 @@ export function QuizFlow({ quiz }: { quiz: QuizConfig }) {
       ) : null}
 
       {submitted && step.kind !== "stopped" ? (
-        <p className="mb-6 text-sm text-muted">
+        <p className="mb-6 text-center text-sm text-muted">
           You already finished this check.{" "}
           <Link href={quiz.resultPath} className="font-medium text-sage underline-offset-4 hover:underline">
             View your result
@@ -256,13 +256,14 @@ export function QuizFlow({ quiz }: { quiz: QuizConfig }) {
           <p className="mt-5 text-lg leading-relaxed text-muted">
             This consult is for adults 18 and older. If you&apos;re under 18, a parent or guardian and your own clinician are the right people to talk with. We won&apos;t take your details or go further.
           </p>
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-            <Button asChild>
+          <div className="mt-8 flex flex-col items-center gap-3 sm:flex-row sm:justify-center">
+            <Button asChild className="w-full sm:mx-0 sm:w-fit">
               <Link href={quiz.landingPath}>Back to the main page</Link>
             </Button>
             <Button
               type="button"
               variant="ghost"
+              className="w-full sm:mx-0 sm:w-fit"
               onClick={() => {
                 setAnswers((prev) => {
                   const next = { ...prev };
@@ -339,7 +340,7 @@ export function QuizFlow({ quiz }: { quiz: QuizConfig }) {
             </p>
           ) : null}
           {question.type === "multi" ? (
-            <Button type="button" className="mt-6 w-full" data-testid="quiz-next" onClick={() => continueMulti(question)}>
+            <Button type="button" className="mt-6 w-full sm:w-fit" data-testid="quiz-next" onClick={() => continueMulti(question)}>
               Continue
             </Button>
           ) : null}
@@ -436,7 +437,7 @@ export function QuizFlow({ quiz }: { quiz: QuizConfig }) {
               {formError}
             </p>
           ) : null}
-          <Button type="submit" className="mt-6 w-full" size="lg" disabled={pending} data-testid="quiz-submit">
+          <Button type="submit" className="mt-6 w-full sm:w-fit" size="lg" disabled={pending} data-testid="quiz-submit">
             {pending ? "Sending…" : "See my result"}
           </Button>
         </form>
