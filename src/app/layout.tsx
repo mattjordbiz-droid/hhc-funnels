@@ -26,6 +26,9 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_US",
   },
+  other: {
+    "facebook-domain-verification": "jmjghjx2xjl4g6zle5xg3ngenxdo4r",
+  },
 };
 
 export const viewport: Viewport = {
