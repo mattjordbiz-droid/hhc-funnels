@@ -18,7 +18,7 @@ export function CookieConsent() {
         <p className="text-sm leading-snug text-muted">
           We use cookies to measure visits and ads. Measurement stays off until you accept.
         </p>
-        <div className="flex gap-2">
+        <div className="flex justify-center gap-2 self-center sm:self-auto">
           <button
             type="button"
             className="min-h-10 rounded-button border border-line bg-paper px-4 text-sm font-medium text-ink"

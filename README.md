@@ -89,7 +89,7 @@ Copy `.env.example` to `.env.local`.
 | Variable | Where it is read | Purpose |
 | --- | --- | --- |
 | `GHL_WEBHOOK_URL` | Server only | GoHighLevel inbound webhook or form endpoint. Health answers are posted here and nowhere else. |
-| `NEXT_PUBLIC_GHL_CALENDAR_EMBED_URL` | Booking iframe | GoHighLevel calendar embed URL. Blank shows the placeholder. |
+| `NEXT_PUBLIC_GHL_CALENDAR_EMBED_URL` | Unused | Booking buttons go to Jane. This variable no longer renders a calendar. |
 | `NEXT_PUBLIC_META_PIXEL_ID` | Neutral event pages | Meta Pixel ID. Blank disables the pixel. |
 | `NEXT_PUBLIC_GA_MEASUREMENT_ID` | Neutral event pages | GA4 measurement ID. Blank disables the tag. |
 | `NEXT_PUBLIC_SITE_URL` | Metadata and sitemap | Absolute site URL, no trailing path. |

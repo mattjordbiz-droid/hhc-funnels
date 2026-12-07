@@ -2,16 +2,16 @@ import { IdealFunnel, type IdealPage } from "@/components/ideal-funnel";
 import { theme } from "@/config/theme";
 
 const sharedNotFor = [
-  "You want a quick fix or a one-week reset",
+  "You want a quick reset or a one-week plan",
   "You're looking for a one-size-fits-all program",
   "You'd rather not have your history and labs reviewed",
 ] as const;
 
 const weightNavy =
-  'A standard checkup looks at a few numbers and stops at "in range." Liz looks at how the whole system is working: hormone balance, blood sugar and insulin, inflammation, and nutrient and gut health. It\'s usually more than one thing, which is why one more diet rarely fixes it.';
+  'A standard checkup looks at a few numbers and stops at "in range." Liz looks at how the whole system is working: hormone balance, blood sugar and insulin, inflammation, and nutrient and gut health. It\'s usually more than one thing, which is why one more diet is rarely enough.';
 
 const energyNavy =
-  'A standard checkup looks at a few numbers and stops at "in range." Liz looks at how the whole system is working: hormone balance, blood sugar and insulin, inflammation, and nutrient and gut health. It\'s usually more than one thing, which is why one more supplement rarely fixes it.';
+  'A standard checkup looks at a few numbers and stops at "in range." Liz looks at how the whole system is working: hormone balance, blood sugar and insulin, inflammation, and nutrient and gut health. It\'s usually more than one thing, which is why one more supplement is rarely enough.';
 
 const weightQuotes = [
   "I've tried everything and nothing works.",

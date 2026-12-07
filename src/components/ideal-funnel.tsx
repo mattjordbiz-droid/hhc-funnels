@@ -11,6 +11,8 @@ import { StickyCta } from "@/components/sticky-cta";
 import { Button } from "@/components/ui/button";
 import { theme, type BrandPhoto } from "@/config/theme";
 import type { Faq } from "@/lib/content";
+import { JaneBookLink } from "@/components/jane-book-link";
+import { WhyThisWorks } from "@/components/why-this-works";
 import { idealBookCta, idealQuizCta } from "@/lib/ideal-cta";
 import { trackConsultClick } from "@/lib/marketing";
 
@@ -18,10 +20,10 @@ const shell = "mx-auto w-full max-w-[70rem] px-5 sm:px-8";
 const sectionY = "py-8 lg:py-16";
 
 const offer = [
-  "30 to 60 minutes one-on-one with Liz",
+  "Plan on about an hour, one on one with Liz",
   "A full review of your history and past labs",
   "A clear recommendation on next steps and testing",
-  "$150, credited toward your care if you start within a month",
+  "$150. Your $150 goes toward any treatment or bloodwork if you move ahead.",
 ];
 
 const faqs: Faq[] = [
@@ -31,7 +33,8 @@ const faqs: Faq[] = [
   },
   {
     question: "What does it cost?",
-    answer: "$150. It's credited toward your care if you start within a month of the consult.",
+    answer:
+      "The consult is $150 and virtual. Your $150 goes toward any treatment or bloodwork if you move ahead.",
   },
   {
     question: "Do I need labs first?",
@@ -65,6 +68,11 @@ export type IdealPage = {
   heroSlug: string;
   audience: "women" | "men";
 };
+
+function idealFunnelName(quizHref: string) {
+  const params = new URLSearchParams(quizHref.split("?")[1] ?? "");
+  return `ideal-${params.get("angle") ?? "unknown"}-${params.get("audience") ?? "unknown"}`;
+}
 
 function Check({ className = "text-sage" }: { className?: string }) {
   return (
@@ -125,7 +133,7 @@ export function IdealFunnel({ page }: { page: IdealPage }) {
     inverse?: boolean;
     onTrack?: () => void;
   }) => (
-    <Button asChild size="lg" variant={inverse ? "inverse" : "default"} className="w-full sm:w-auto">
+    <Button asChild size="lg" variant={inverse ? "inverse" : "default"} className="w-full sm:w-fit">
       <Link href={page.quizHref} onClick={onTrack}>
         {children}
       </Link>
@@ -150,10 +158,10 @@ export function IdealFunnel({ page }: { page: IdealPage }) {
               <div className="md:col-start-2 md:row-span-2 md:row-start-1">
                 <FunnelVideo slug={page.heroSlug} label="Liz" />
               </div>
-              <div id="hero-cta" className="md:col-start-1 md:row-start-2">
+              <div id="hero-cta" className="text-center md:col-start-1 md:row-start-2">
                 <FitLink />
-                <ul className="mt-4 flex flex-col gap-2 text-sm text-ink sm:flex-row sm:flex-wrap sm:gap-x-4 sm:gap-y-2">
-                  {["Led by Liz Suarez, BSN, RN", "Physician-overseen care", "One-on-one by video"].map((item) => (
+                <ul className="mt-4 flex flex-col items-center gap-2 text-sm text-ink sm:flex-row sm:flex-wrap sm:justify-center sm:gap-x-4 sm:gap-y-2">
+                  {["Led by Liz Suarez", "Physician-overseen care", "One-on-one by video"].map((item) => (
                     <li key={item} className="flex items-center gap-2">
                       <Check />
                       <span>{item}</span>
@@ -240,6 +248,7 @@ export function IdealFunnel({ page }: { page: IdealPage }) {
           </div>
         </section>
 
+        <WhyThisWorks className="bg-surface-alt" />
         <section id="meet-liz" className="border-y border-rule/80 bg-surface-alt">
           <div className={`${shell} ${sectionY}`}>
             <h2 className="max-w-2xl font-serif text-3xl leading-tight tracking-[-0.02em] lg:text-4xl">Meet Liz</h2>
@@ -259,7 +268,7 @@ export function IdealFunnel({ page }: { page: IdealPage }) {
                 <div className="flex flex-col justify-center p-3.5 lg:p-8">
                   <p className="text-[0.68rem] font-semibold uppercase tracking-[0.16em] text-sage">Practitioner</p>
                   <h3 className="mt-1 font-serif text-3xl leading-tight lg:text-4xl">
-                    Liz Suarez, BSN, RN, NREMT, Paramedic
+                    Liz Suarez
                   </h3>
                   <p className="mt-2 text-sm leading-snug text-muted lg:mt-3 lg:text-base">
                     Liz focuses on root-cause, personalized wellness under physician oversight. Every plan is built and
@@ -392,9 +401,14 @@ export function IdealFunnel({ page }: { page: IdealPage }) {
             <div className="max-w-3xl">
               <h2 className="font-serif text-3xl leading-[1.08] tracking-[-0.02em] lg:text-4xl">{page.finalTitle}</h2>
               <div className="mt-5">
-                <FitLink inverse onTrack={trackConsultClick}>
+                <JaneBookLink
+                  funnel={idealFunnelName(page.quizHref)}
+                  variant="inverse"
+                  className="w-full sm:w-fit"
+                  onTrack={trackConsultClick}
+                >
                   {idealBookCta}
-                </FitLink>
+                </JaneBookLink>
               </div>
             </div>
           </div>

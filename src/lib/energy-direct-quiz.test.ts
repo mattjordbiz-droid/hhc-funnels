@@ -77,11 +77,15 @@ test("the result line uses a first name and pending facts stay hidden", () => {
   assert.equal(energyTypeLine("Sarah"), "Sarah, your energy reset type is");
   assert.equal(energyTypeLine("  "), "Your energy reset type is");
   assert.equal(energyResultFacts.showConsultLength, true);
-  assert.equal(energyResultFacts.showCredit, false);
+  assert.equal(energyResultFacts.showCredit, true);
   assert.equal(energyResultFacts.showOversight, false);
   const visible = visibleEnergyResultText();
-  assert.equal(visible.includes("30 to 60"), true);
-  assert.equal(visible.includes("credited toward"), false);
+  assert.equal(visible.includes("Plan on about an hour."), true);
+  assert.equal(visible.includes("within a month"), false);
+  assert.equal(
+    visible.includes("Your $150 goes toward any treatment or bloodwork if you move ahead."),
+    true,
+  );
   assert.equal(visible.includes("physician oversight"), false);
   assert.equal(visible.includes("Registered Nurse"), false);
   assert.equal(/\bRN\b/.test(visible), false);

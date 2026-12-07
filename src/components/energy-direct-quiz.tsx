@@ -2,7 +2,6 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
@@ -70,7 +69,6 @@ export function EnergyQuizBar() {
 }
 
 export function DirectQuizFlow({ quiz }: { quiz: DirectQuiz }) {
-  const router = useRouter();
   const [ready, setReady] = useState(false);
   const [hook, setHook] = useState(quizHook(quiz, null));
   const [splitSide, setSplitSide] = useState("");
@@ -78,10 +76,12 @@ export function DirectQuizFlow({ quiz }: { quiz: DirectQuiz }) {
   const [answers, setAnswers] = useState<Record<string, string>>({});
   const [contact, setContact] = useState<ContactInput>(emptyContact);
   const [submitted, setSubmitted] = useState(false);
+  const [returnVisit, setReturnVisit] = useState(false);
   const [fieldErrors, setFieldErrors] = useState<Partial<Record<keyof ContactInput, string>>>({});
   const [formError, setFormError] = useState<string | null>(null);
   const [pending, setPending] = useState(false);
   const lock = useRef(false);
+  const leaving = useRef(false);
 
   useEffect(() => {
     const saved = readSaved(quiz);
@@ -93,6 +93,7 @@ export function DirectQuizFlow({ quiz }: { quiz: DirectQuiz }) {
       setAnswers(saved.answers);
       setContact(saved.contact);
       setSubmitted(saved.submitted);
+      setReturnVisit(saved.submitted);
       const firstOpen = quiz.questions.findIndex((question) => !saved.answers[question.id]);
       setStep(firstOpen === -1 ? quiz.questions.length : firstOpen);
     }
@@ -101,7 +102,7 @@ export function DirectQuizFlow({ quiz }: { quiz: DirectQuiz }) {
   }, [quiz]);
 
   useEffect(() => {
-    if (!ready) return;
+    if (!ready || leaving.current) return;
     const outcome = scoreDirectQuiz(quiz, answers);
     writeSaved(quiz, { answers, contact, outcome, submitted });
   }, [answers, contact, quiz, ready, submitted]);
@@ -167,10 +168,9 @@ export function DirectQuizFlow({ quiz }: { quiz: DirectQuiz }) {
     }
     void trackQuizComplete();
     void trackLead({ email: contact.email, phone: contact.phone, eventId });
+    leaving.current = true;
     writeSaved(quiz, { answers, contact, outcome, submitted: true });
-    setSubmitted(true);
-    setPending(false);
-    router.push(quiz.resultPath);
+    window.location.assign(quiz.resultPath);
   }
 
   if (!ready) {
@@ -222,8 +222,8 @@ export function DirectQuizFlow({ quiz }: { quiz: DirectQuiz }) {
         </div>
       </div>
 
-      {submitted && onContact ? (
-        <p className="mt-4 text-sm text-muted">
+      {returnVisit && onContact ? (
+        <p className="mt-4 text-center text-sm text-muted">
           Your result is saved on this device.{" "}
           <Link href={quiz.resultPath} className="font-medium text-sage underline-offset-4 hover:underline">
             View it
@@ -359,7 +359,7 @@ export function DirectQuizFlow({ quiz }: { quiz: DirectQuiz }) {
               {formError}
             </p>
           ) : null}
-          <Button type="submit" size="lg" className="mt-5 w-full" disabled={pending}>
+          <Button type="submit" size="lg" className="mt-5 w-full sm:w-fit" disabled={pending}>
             {pending ? "Sending…" : "Show my result"}
           </Button>
         </form>

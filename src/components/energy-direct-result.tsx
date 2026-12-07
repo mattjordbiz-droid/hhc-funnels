@@ -1,13 +1,13 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState, type MouseEvent } from "react";
-import { BookingEmbed } from "@/components/booking-embed";
+import { useEffect, useState } from "react";
 import { FaqList } from "@/components/faq-list";
 import { FunnelVideo } from "@/components/funnel-video";
+import { JaneBookLink, JaneBookingBlock } from "@/components/jane-book-link";
+import { WhyThisWorks } from "@/components/why-this-works";
 import { Button } from "@/components/ui/button";
 import { site } from "@/config/site";
-import { bookPath } from "@/lib/consult-payment";
 import {
   quizBookCta,
   quizInClinicLine,
@@ -21,7 +21,6 @@ import {
   type DirectQuiz,
   type QuizBadge,
 } from "@/lib/direct-quiz";
-import { testArms } from "@/lib/test-arms";
 
 function storageKey(quiz: DirectQuiz) {
   return quiz.id === "energy-women" ? "yhhc.energy-direct-quiz" : `yhhc.direct-quiz.${quiz.id}`;
@@ -33,20 +32,11 @@ const bands: Record<QuizBadge, string> = {
   sprout: "bg-gradient-to-br from-[#243628] via-[#3F5D73] to-[#7F9486]",
 };
 
-function scrollToBooking(event: MouseEvent<HTMLAnchorElement>) {
-  event.preventDefault();
-  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  document.getElementById("booking")?.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
-}
-
-function BookLink({ className = "", href = "#booking" }: { className?: string; href?: string }) {
-  const toCheckout = href !== "#booking";
+function BookLink({ className = "", funnel }: { className?: string; funnel: string }) {
   return (
-    <Button asChild size="lg" className={className}>
-      <a href={href} onClick={toCheckout ? undefined : scrollToBooking}>
-        {quizBookCta}
-      </a>
-    </Button>
+    <JaneBookLink funnel={funnel} className={className}>
+      {quizBookCta}
+    </JaneBookLink>
   );
 }
 
@@ -179,9 +169,6 @@ export function DirectQuizResult({ quiz }: { quiz: DirectQuiz }) {
 
   const type = quiz.outcomes.find((item) => item.id === outcome);
   if (!type) return null;
-  const payHref = testArms.quizPayToBook
-    ? bookPath({ angle: quiz.angle, audience: quiz.audience, arm: "quiz" })
-    : "#booking";
   const faqs = quizResultFaqs().map((item) => ({ question: item.question, answer: item.answer }));
 
   return (
@@ -194,9 +181,9 @@ export function DirectQuizResult({ quiz }: { quiz: DirectQuiz }) {
           </div>
           <TypeBadge badge={type.badge} />
         </div>
-        <div className="flex flex-col gap-3 bg-paper px-6 py-5 text-ink md:flex-row md:items-center md:justify-between md:px-10">
-          <BookLink className="w-full shrink-0 whitespace-nowrap md:w-auto" href={payHref} />
-          <p className="text-sm leading-snug text-muted">{quizWhyBook}</p>
+        <div className="flex flex-col items-center gap-3 bg-paper px-6 py-5 text-center text-ink">
+          <BookLink className="w-full sm:w-fit" funnel={quiz.id} />
+          <p className="text-center text-sm leading-snug text-muted">{quizWhyBook}</p>
         </div>
       </section>
 
@@ -220,17 +207,22 @@ export function DirectQuizResult({ quiz }: { quiz: DirectQuiz }) {
                 {String(index + 1).padStart(2, "0")}
               </p>
               <p className="mt-2 font-serif text-2xl leading-tight">{step.title}</p>
+              {quizResultFacts.showCredit && step.title.includes("$150") ? (
+                <p className="mt-2 text-sm leading-snug text-muted">{quizResultFacts.credit}</p>
+              ) : null}
             </li>
           ))}
         </ol>
-        <p className="mt-4 text-base leading-snug text-muted">{quizInClinicLine}</p>
+        <p className="mt-4 text-center text-base leading-snug text-muted">{quizInClinicLine}</p>
         {quizResultFacts.showConsultLength ? (
-          <p className="mt-2 text-base leading-snug text-muted">{quizResultFacts.consultLength}</p>
+          <p className="mt-2 text-center text-base leading-snug text-muted">{quizResultFacts.consultLength}</p>
         ) : null}
         <div className="mt-5">
-          <BookLink className="w-full sm:w-auto" href={payHref} />
+          <BookLink className="w-full sm:w-fit" funnel={quiz.id} />
         </div>
       </section>
+
+      <WhyThisWorks embedded className="mt-10" />
 
       <section className="mt-10 overflow-hidden rounded-card border border-line bg-paper">
         <div className="grid items-center gap-5 p-5 md:grid-cols-[minmax(0,1fr)_16rem] md:gap-8 md:p-8">
@@ -262,27 +254,15 @@ export function DirectQuizResult({ quiz }: { quiz: DirectQuiz }) {
         <FaqList faqs={faqs} />
       </section>
 
-      <section id="booking" className="mt-10 scroll-mt-6">
-        <h2 className="font-serif text-3xl leading-tight tracking-[-0.02em]">{quizBookCta}</h2>
-        <p className="mt-3 text-base leading-snug text-muted">
-          Choose a time. You'll meet Liz by video. {quizInClinicLine}
-        </p>
-        <div className="mt-4">
-          <BookingEmbed />
-        </div>
+      <section className="mt-10">
+        <JaneBookingBlock funnel={quiz.id} />
       </section>
 
       <p className="mt-8 text-sm leading-relaxed text-muted">{site.disclaimer}</p>
 
       {showSticky ? (
         <div className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-paper/95 px-4 pt-3 backdrop-blur-md md:hidden pb-[max(0.75rem,env(safe-area-inset-bottom))]">
-          <a
-            href={payHref}
-            onClick={payHref === "#booking" ? scrollToBooking : undefined}
-            className="flex min-h-12 w-full items-center justify-center rounded-button bg-button px-4 text-center text-[0.95rem] font-medium text-white"
-          >
-            {quizBookCta}
-          </a>
+          <BookLink className="w-full" funnel={quiz.id} />
         </div>
       ) : null}
     </article>

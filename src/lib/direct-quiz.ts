@@ -6,10 +6,10 @@ export const quizResultFacts = {
   /** Liz confirmed the consult length. */
   showConsultLength: true,
   /** Still unconfirmed. */
-  showCredit: false,
+  showCredit: true,
   showOversight: false,
-  consultLength: "Plan on 30 to 60 minutes.",
-  credit: "The $150 is credited toward your care if you start within a month.",
+  consultLength: "Plan on about an hour.",
+  credit: "Your $150 goes toward any treatment or bloodwork if you move ahead.",
   oversight: "Plans are built under physician oversight.",
 } as const;
 
@@ -100,7 +100,9 @@ export function quizLizIntro() {
 export function quizResultFaqs() {
   const virtual =
     "Yes. You meet Liz one on one by video. If you move ahead, in-clinic care is in Boca Raton.";
-  const cost = quizResultFacts.showCredit ? `The consult is $150. ${quizResultFacts.credit}` : "The consult is $150.";
+  const cost = quizResultFacts.showCredit
+    ? `The consult is $150 and virtual. ${quizResultFacts.credit}`
+    : "The consult is $150.";
   const visit = quizResultFacts.showConsultLength ? `${virtual} ${quizResultFacts.consultLength}` : virtual;
   return [
     { question: "Is the consult virtual?", answer: visit },

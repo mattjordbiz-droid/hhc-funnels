@@ -8,6 +8,8 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { site } from "@/config/site";
 import { readStoredArm, type TestArm } from "@/lib/arm-router";
+import { JANE_BOOKING_URL } from "@/config/booking";
+import { trackBookClick } from "@/lib/book-click";
 import { consultOffer, consultPaymentUrl } from "@/lib/consult-payment";
 import { validateContact, type ContactInput } from "@/lib/lead";
 import { currentAttribution, trackLead } from "@/lib/marketing";
@@ -23,7 +25,7 @@ const emptyContact: ContactInput = {
 
 export function ConsultBook() {
   const [ready, setReady] = useState(false);
-  const [step, setStep] = useState<"contact" | "checkout">("contact");
+  const [step] = useState<"contact" | "checkout">("contact");
   const [angle, setAngle] = useState("energy");
   const [audience, setAudience] = useState("women");
   const [arm, setArm] = useState<TestArm | "">("");
@@ -82,8 +84,9 @@ export function ConsultBook() {
     sessionStorage.setItem(payEventKey, id);
     setEventId(id);
     void trackLead({ email: contact.email, phone: contact.phone, eventId: id });
-    setPending(false);
-    setStep("checkout");
+    trackBookClick(`book-${angle}-${audience}`);
+    // Old card checkout stays below, unused. Booking and payment happen in Jane.
+    window.location.assign(JANE_BOOKING_URL);
   }
 
   if (!ready) {
@@ -101,7 +104,8 @@ export function ConsultBook() {
         <p className="text-[0.72rem] font-semibold uppercase tracking-[0.16em] text-sage">Virtual consult</p>
         <h1 className="mt-2 font-serif text-4xl leading-tight tracking-[-0.02em]">Your $150 virtual consult</h1>
         <p className="mt-3 text-base leading-snug text-muted">
-          You'll pay before you pick a time. {consultOffer.walletNote}
+          Your $150 goes toward any treatment or bloodwork if you move ahead. You&apos;ll pay before you pick a time.{" "}
+          {consultOffer.walletNote}
         </p>
         <p className="mt-6 font-serif text-5xl">{consultOffer.price}</p>
         <ul className="mt-4 space-y-2">
@@ -115,7 +119,7 @@ export function ConsultBook() {
           {consultOffer.policy}
         </p>
         {paymentUrl ? (
-          <Button asChild size="lg" className="mt-5 w-full">
+          <Button asChild size="lg" className="mt-5 w-full sm:w-fit">
             <a href={paymentUrl}>Continue to payment</a>
           </Button>
         ) : (
@@ -134,7 +138,7 @@ export function ConsultBook() {
     <form onSubmit={onSubmit} className="mx-auto w-full max-w-xl px-5 py-8" noValidate>
       <h1 className="font-serif text-4xl leading-tight tracking-[-0.02em]">Where should we reach you?</h1>
       <p className="mt-3 text-base leading-snug text-muted">
-        Then you'll see the $150 consult and the payment terms before any card entry.
+        Then you&apos;ll book and pay for the $150 virtual consult. Your $150 goes toward any treatment or bloodwork if you move ahead.
       </p>
       <div className="mt-6 grid gap-4">
         <div className="grid gap-2">
@@ -196,7 +200,7 @@ export function ConsultBook() {
         </p>
       </div>
       {formError ? <p className="mt-4 text-sm text-danger">{formError}</p> : null}
-      <Button type="submit" size="lg" className="mt-5 w-full" disabled={pending}>
+      <Button type="submit" size="lg" className="mt-5 w-full sm:w-fit" disabled={pending}>
         {pending ? "Sending…" : "Continue"}
       </Button>
     </form>

@@ -1,7 +1,37 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import { JANE_BOOKING_URL } from "../config/booking";
+import { trackBookClick } from "./book-click";
 import { consultPaymentUrl } from "./consult-payment";
 import { landingCtaHref, testArms } from "./test-arms";
+
+test("the shared jane link is the consult booking url", () => {
+  assert.equal(
+    JANE_BOOKING_URL,
+    "https://yourholistichealthconcierge.janeapp.com/#/staff_member/1/treatment/1",
+  );
+});
+
+test("book click records the funnel name", () => {
+  const dataLayer: unknown[] = [];
+  const events: Event[] = [];
+  const previous = globalThis.window;
+  globalThis.window = {
+    dataLayer,
+    dispatchEvent(event: Event) {
+      events.push(event);
+      return true;
+    },
+  } as unknown as Window & typeof globalThis;
+  try {
+    trackBookClick("energy-women");
+  } finally {
+    globalThis.window = previous;
+  }
+  assert.deepEqual(dataLayer, [{ event: "book_click", funnel: "energy-women" }]);
+  assert.equal(events[0]?.type, "book_click");
+  assert.deepEqual((events[0] as CustomEvent).detail, { funnel: "energy-women" });
+});
 
 test("landing buttons stay on the quiz until the pay flag is on", () => {
   assert.equal(testArms.funnelPayToBook, false);
