@@ -158,6 +158,7 @@ export function DirectQuizFlow({ quiz }: { quiz: DirectQuiz }) {
         smsConsent: contact.consentSmsEmail,
         eventId,
         attribution,
+        pagePath: window.location.pathname,
       }),
     });
     const delivery = (await posted.json().catch(() => null)) as { ok?: boolean; error?: string } | null;
@@ -167,10 +168,18 @@ export function DirectQuizFlow({ quiz }: { quiz: DirectQuiz }) {
       return;
     }
     void trackQuizComplete();
-    void trackLead({ email: contact.email, phone: contact.phone, eventId });
+    void trackLead({
+      email: contact.email,
+      phone: contact.phone,
+      firstName: contact.firstName,
+      eventId,
+      contentName: `${quiz.angle}-${quiz.audience}`,
+    });
     leaving.current = true;
     writeSaved(quiz, { answers, contact, outcome, submitted: true });
-    window.location.assign(quiz.resultPath);
+    window.setTimeout(() => {
+      window.location.assign(quiz.resultPath);
+    }, 200);
   }
 
   if (!ready) {

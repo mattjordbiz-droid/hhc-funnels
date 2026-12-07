@@ -1,5 +1,6 @@
 import { attributionCookie, parseAttribution } from "@/lib/attribution";
 import { deliverLead, parseSafeLead, rateLimit, sendMetaLead, stripHealthFields } from "@/lib/lead-pipe";
+import { refererPathname } from "@/lib/meta-match";
 
 function clientIp(request: Request) {
   const forwarded = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim();
@@ -63,10 +64,16 @@ export async function POST(request: Request) {
       return Response.json({ ok: false, error: result.error }, { status: result.status });
     }
     const origin = new URL(request.url).origin;
+    const record = cleaned as Record<string, unknown>;
+    const pagePath = typeof record.pagePath === "string" ? record.pagePath : refererPathname(request.headers.get("referer"));
+    const zip = typeof record.zip === "string" ? record.zip : null;
     await sendMetaLead(parsed.lead, {
       ip: clientIp(request),
       userAgent: request.headers.get("user-agent") ?? "",
       origin,
+      cookie: request.headers.get("cookie"),
+      pagePath,
+      zip,
     });
     return Response.json({ ok: true, delivered: result.delivered, mode: result.mode });
   } catch {

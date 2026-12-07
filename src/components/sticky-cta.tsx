@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useState, type MouseEvent } from "react";
 import { site } from "@/config/site";
 
 export function StickyCta({
@@ -11,7 +11,7 @@ export function StickyCta({
 }: {
   href: string;
   label?: string;
-  onClick?: () => void;
+  onClick?: (event: MouseEvent<HTMLAnchorElement>) => void;
 }) {
   const [visible, setVisible] = useState(false);
 

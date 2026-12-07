@@ -8,6 +8,7 @@ import {
   readAttribution,
   type Attribution,
 } from "@/lib/attribution";
+import { rememberMetaContact, trackMetaLead } from "@/lib/meta-browser";
 
 export const consentCookie = "yhhc_consent";
 
@@ -51,7 +52,6 @@ export function startMarketing() {
   if (tagsReady) return tagsReady;
   tagsReady = (async () => {
     const ga4 = process.env.NEXT_PUBLIC_GA4_ID;
-    const pixel = process.env.NEXT_PUBLIC_META_PIXEL_ID;
     const gads = process.env.NEXT_PUBLIC_GADS_ID;
     if (ga4 || gads) {
       ensureGtag();
@@ -69,24 +69,6 @@ export function startMarketing() {
           "ga4",
         );
       }
-    }
-    if (pixel) {
-      if (!window.fbq) {
-        const fbq = ((...args: unknown[]) => {
-          fbq.queue.push(args);
-        }) as NonNullable<Window["fbq"]>;
-        fbq.queue = [];
-        fbq.loaded = true;
-        fbq.version = "2.0";
-        window.fbq = fbq;
-        window._fbq = fbq;
-      }
-      window.fbq!("init", pixel);
-      await loadScript("https://connect.facebook.net/en_US/fbevents.js", "meta-pixel");
-      // fbevents.js sets the PageView document location from window.location.href.
-      // There is no supported override, so the condition slug stays visible to Meta.
-      // See SETUP.md. Event parameters stay on the neutral "consult" category.
-      window.fbq!("track", "PageView");
     }
   })().catch(() => {
     tagsReady = null;
@@ -155,15 +137,23 @@ export async function trackPurchase(eventId: string) {
   await postStandardEvent({ eventName: "Purchase", eventId });
 }
 
-export async function trackLead(details: { email: string; phone: string; eventId: string }) {
+export async function trackLead(details: {
+  email: string;
+  phone: string;
+  eventId: string;
+  firstName?: string;
+  contentName?: string;
+}) {
+  rememberMetaContact({
+    email: details.email,
+    phone: details.phone,
+    firstName: details.firstName ?? "",
+  });
+  trackMetaLead({ eventId: details.eventId, contentName: details.contentName });
   if (consentChoice() !== "accepted") return;
   await startMarketing();
   const ga4 = process.env.NEXT_PUBLIC_GA4_ID;
   if (ga4 && window.gtag) window.gtag("event", "generate_lead");
-  const pixel = process.env.NEXT_PUBLIC_META_PIXEL_ID;
-  if (pixel && window.fbq) {
-    window.fbq("track", "Lead", { content_category: "consult" }, { eventID: details.eventId });
-  }
   const gads = process.env.NEXT_PUBLIC_GADS_ID;
   const label = process.env.NEXT_PUBLIC_GADS_LEAD_LABEL;
   if (gads && label && window.gtag) {

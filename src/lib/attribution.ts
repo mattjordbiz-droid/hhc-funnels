@@ -64,6 +64,17 @@ export function mergeAttribution(current: Attribution | null, next: Attribution)
   };
 }
 
+export function attributionFromCookieHeader(header: string | null | undefined): Attribution | null {
+  if (!header) return null;
+  const match = header.match(new RegExp(`(?:^|;\\s*)${attributionCookie}=([^;]+)`));
+  if (!match) return null;
+  try {
+    return parseAttribution(decodeURIComponent(match[1]));
+  } catch {
+    return null;
+  }
+}
+
 export function parseAttribution(raw: string | null | undefined): Attribution | null {
   if (!raw) return null;
   try {

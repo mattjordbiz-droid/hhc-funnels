@@ -90,7 +90,9 @@ Copy `.env.example` to `.env.local`.
 | --- | --- | --- |
 | `GHL_WEBHOOK_URL` | Server only | GoHighLevel inbound webhook or form endpoint. Health answers are posted here and nowhere else. |
 | `NEXT_PUBLIC_GHL_CALENDAR_EMBED_URL` | Unused | Booking buttons go to Jane. This variable no longer renders a calendar. |
-| `NEXT_PUBLIC_META_PIXEL_ID` | Neutral event pages | Meta Pixel ID. Blank disables the pixel. |
+| `NEXT_PUBLIC_META_PIXEL_ID` | Pixel bootstrap | Meta pixel. Blank disables it. |
+| `META_CAPI_TOKEN` | Server only | Conversions API token. Blank skips server events. |
+| `META_TEST_EVENT_CODE` | Server only | Optional Meta test event code. |
 | `NEXT_PUBLIC_GA_MEASUREMENT_ID` | Neutral event pages | GA4 measurement ID. Blank disables the tag. |
 | `NEXT_PUBLIC_SITE_URL` | Metadata and sitemap | Absolute site URL, no trailing path. |
 
@@ -143,23 +145,14 @@ Example body:
 
 ## Booking
 
-When `NEXT_PUBLIC_GHL_CALENDAR_EMBED_URL` is set, the result page embeds it for people who answered Yes or Maybe.
+Patients book the $150 virtual consult in Jane, in the same tab. The booking address is `JANE_BOOKING_URL` in `src/config/booking.ts`.
 
-A **Schedule** event fires only when that embed posts a message whose `event`, `type`, `message`, or `action` is one of:
-
-- `appointmentBooked`
-- `bookingConfirmed`
-- `calendar-booking`
-- `Schedule`
-
-The message has to come from the embed's own origin. Extra fields on the message are ignored and are not sent to Meta or Google.
+Clicking that button pushes `{ event: "book_click", funnel }` to `dataLayer` and fires the Meta Schedule event before the page leaves.
 
 ## Ads
 
-Only two conversion events exist: **Lead** (the check is completed and the result page opens) and **Schedule** (a booking message arrives).
+The Meta pixel loads on every page when `NEXT_PUBLIC_META_PIXEL_ID` is set. PageView fires on each route change. Funnel landing pages also send ViewContent with the funnel slug, such as `energy-women`. Lead fires after a successful quiz contact submit. Schedule fires when a Jane booking button is clicked, before that same-tab navigation, with value 150 USD. The existing `book_click` dataLayer push still happens.
 
-They fire inside `/events/lead` and `/events/schedule`, so the address attached to the tag is those neutral paths. The health pages do not load the pixel or the Google tag. Events are sent with no parameters. The pixel's automatic configuration is turned off, and GA4 is configured with `send_page_view: false` and enhanced conversions off.
+The server sends Lead and Schedule to the Conversions API. Browser and server events share an event id. Quiz answers, symptoms, and conditions are not included. If `META_CAPI_TOKEN` is unset, those server calls do nothing and log that once.
 
-In the GA4 property, turn off enhanced measurement for forms and scrolls. Otherwise Google can collect field values from the check, which this site is built to avoid.
-
-Do not add quiz answers, the funnel name, the audience (`quiz_variant`), or health details to event parameters, page addresses, or query strings. Women's and men's ads use their own landing URLs. The pixel and Google tag are not loaded on those pages.
+`/events/lead` and `/events/schedule` remain as neutral pages. The result page no longer loads them in a hidden frame, so a finished quiz does not emit a second Lead.

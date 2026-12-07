@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { headers } from "next/headers";
 import { Suspense, type ReactNode } from "react";
 import { CookieConsent } from "@/components/cookie-consent";
+import { MetaPixel } from "@/components/meta-pixel";
 import { SiteTracking } from "@/components/site-tracking";
 import { theme } from "@/config/theme";
 import { DEFAULT_THEME_ID, isThemeId, themePalettes } from "@/config/themes";
@@ -57,6 +58,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en" className={`${theme.fontClassName} h-full`} style={themePalettes[DEFAULT_THEME_ID]} data-theme={DEFAULT_THEME_ID}>
       <body className="flex min-h-full flex-col bg-surface font-sans text-ink antialiased">
+        <MetaPixel />
         <Suspense>
           <ThemeScope>{children}</ThemeScope>
         </Suspense>

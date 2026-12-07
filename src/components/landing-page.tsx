@@ -4,11 +4,12 @@ import type { ReactNode } from "react";
 import { FaqList } from "@/components/faq-list";
 import { FunnelVideo } from "@/components/funnel-video";
 import { JANE_BOOKING_URL } from "@/config/booking";
-import { trackBookClick } from "@/lib/book-click";
+import { holdJaneNavigation } from "@/lib/meta-browser";
 import { heroVideoSlug, proofVideoSlug } from "@/lib/funnel-videos";
 import { landingCtaHref, testArms } from "@/lib/test-arms";
 import { VideoPlaceholder } from "@/components/placeholder-media";
 import { RememberVariant } from "@/components/remember-variant";
+import { MetaViewContent } from "@/components/meta-view-content";
 import { SnapCarousel } from "@/components/snap-carousel";
 import { StickyCta } from "@/components/sticky-cta";
 import { WhyThisWorks } from "@/components/why-this-works";
@@ -62,7 +63,7 @@ function CtaControl({
   return (
     <Button asChild size="lg" variant={inverse ? "inverse" : "default"} className={className}>
       {jane ? (
-        <a href={href} data-testid={testId} onClick={() => trackBookClick(funnel)}>
+        <a href={href} data-testid={testId} onClick={(event) => holdJaneNavigation(event, funnel)}>
           {site.cta}
         </a>
       ) : (
@@ -310,6 +311,7 @@ export function LandingPage({ page, variant }: { page: LandingBase; variant: Lan
   return (
     <>
       <RememberVariant funnel={page.id} variant={variant.id} angle={variant.angle} />
+      <MetaViewContent contentName={funnel} />
       <article data-variant={variant.id}>
         <section id="hero" className="overflow-hidden bg-surface">
           <div className={`${shell} pb-8 pt-5 lg:pb-16 lg:pt-12`}>
@@ -401,7 +403,7 @@ export function LandingPage({ page, variant }: { page: LandingBase; variant: Lan
       </article>
       <StickyCta
         href={ctaHref}
-        onClick={ctaHref === JANE_BOOKING_URL ? () => trackBookClick(funnel) : undefined}
+        onClick={ctaHref === JANE_BOOKING_URL ? (event) => holdJaneNavigation(event, funnel) : undefined}
       />
     </>
   );
