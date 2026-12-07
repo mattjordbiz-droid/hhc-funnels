@@ -7,7 +7,7 @@
     "build": "next build",
     "start": "next start -H 0.0.0.0 -p 43123",
     "lint": "eslint",
-    "test": "tsx --test src/lib/lead.test.ts src/lib/lead-pipe.test.ts src/lib/energy-direct-quiz.test.ts src/lib/direct-quiz.test.ts src/lib/arm-router.test.ts src/lib/consult-payment.test.ts"
+    "test": "tsx --test src/lib/lead.test.ts src/lib/lead-pipe.test.ts src/lib/energy-direct-quiz.test.ts src/lib/direct-quiz.test.ts src/lib/arm-router.test.ts src/lib/consult-payment.test.ts src/lib/indexing.test.ts"
   },
   "dependencies": {
     "@radix-ui/react-checkbox": "^1.4.1",
