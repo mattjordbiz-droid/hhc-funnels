@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { site } from "@/config/site";
+import { absoluteUrl, noindexRobots } from "@/lib/indexing";
 
 export const metadata: Metadata = {
   title: { absolute: "Holistic Health Concierge" },
   description:
     "Physician-overseen care for energy and weight. Start with a virtual consult. Treatment is in person in Boca Raton, Florida.",
-  alternates: { canonical: "/" },
+  robots: noindexRobots,
+  alternates: { canonical: absoluteUrl("/") },
 };
 
 export default function HomePage() {

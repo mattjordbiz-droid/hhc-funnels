@@ -5,12 +5,14 @@ import { CookieConsent } from "@/components/cookie-consent";
 import { SiteTracking } from "@/components/site-tracking";
 import { theme } from "@/config/theme";
 import { DEFAULT_THEME_ID, isThemeId, themePalettes } from "@/config/themes";
+import { noindexRobots, siteOrigin } from "@/lib/indexing";
 import "./globals.css";
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://127.0.0.1:43123";
+const siteUrl = siteOrigin();
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
+  robots: noindexRobots,
   title: {
     default: "Holistic Health Concierge",
     template: "%s · Holistic Health Concierge",
