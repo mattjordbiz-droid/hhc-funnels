@@ -1,4 +1,6 @@
+import { attributionFromCookieHeader } from "@/lib/attribution";
 import { rateLimit, sendMetaStandardEvent } from "@/lib/lead-pipe";
+import { refererPathname } from "@/lib/meta-match";
 
 function clientIp(request: Request) {
   const forwarded = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim();
@@ -20,6 +22,7 @@ export async function POST(request: Request) {
   const eventName = record.eventName === "Purchase" || record.eventName === "Schedule" ? record.eventName : null;
   const eventId = typeof record.eventId === "string" ? record.eventId.slice(0, 80) : "";
   if (!eventName || !eventId) return Response.json({ ok: false }, { status: 400 });
+  const cookie = request.headers.get("cookie");
   await sendMetaStandardEvent({
     eventName,
     eventId,
@@ -27,6 +30,9 @@ export async function POST(request: Request) {
       ip: clientIp(request),
       userAgent: request.headers.get("user-agent") ?? "",
       origin: new URL(request.url).origin,
+      cookie,
+      pagePath: refererPathname(request.headers.get("referer")),
+      fbclid: attributionFromCookieHeader(cookie)?.fbclid,
     },
   });
   return Response.json({ ok: true });

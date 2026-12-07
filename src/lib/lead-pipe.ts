@@ -1,4 +1,5 @@
 import { sourceTag, type Attribution } from "@/lib/attribution";
+import { sendMetaCapi } from "@/lib/meta-capi";
 import { parseTestArm, armTag, type TestArm } from "@/lib/arm-router";
 import { isQuizSplitSide, type QuizSplitSide } from "@/lib/direct-quiz";
 import { isDirectOutcomeId, isDirectQuizId, type DirectQuizId } from "@/lib/direct-quizzes";
@@ -272,89 +273,54 @@ export async function deliverLead(lead: SafeLead, fetchImpl: FetchLike = fetch) 
   return { ok: true as const, delivered: true, mode: "live" as const, contactId };
 }
 
-export function sha256(value: string) {
-  return crypto.subtle.digest("SHA-256", new TextEncoder().encode(value)).then((buffer) =>
-    [...new Uint8Array(buffer)].map((byte) => byte.toString(16).padStart(2, "0")).join(""),
-  );
-}
-
-export function normalizePhone(phone: string) {
-  const digits = phone.replace(/\D/g, "");
-  if (digits.length === 10) return `1${digits}`;
-  return digits;
-}
-
 export async function sendMetaLead(
   lead: SafeLead,
-  request: { ip: string; userAgent: string; origin: string },
+  request: {
+    ip: string;
+    userAgent: string;
+    origin: string;
+    cookie?: string | null;
+    pagePath?: string | null;
+    zip?: string | null;
+  },
 ) {
-  const token = process.env.META_CAPI_TOKEN;
-  const pixelId = process.env.NEXT_PUBLIC_META_PIXEL_ID;
-  if (!token || !pixelId || !lead.eventId) return;
-  const [emailHash, phoneHash] = await Promise.all([
-    sha256(lead.email.trim().toLowerCase()),
-    sha256(normalizePhone(lead.phone)),
-  ]);
-  const response = await fetch(`https://graph.facebook.com/v21.0/${encodeURIComponent(pixelId)}/events`, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({
-      access_token: token,
-      data: [
-        {
-          event_name: "Lead",
-          event_time: Math.floor(Date.now() / 1000),
-          event_id: lead.eventId,
-          action_source: "website",
-          event_source_url: `${request.origin.replace(/\/$/, "")}/consult`,
-          user_data: {
-            em: [emailHash],
-            ph: [phoneHash],
-            client_ip_address: request.ip,
-            client_user_agent: request.userAgent,
-          },
-          custom_data: { content_category: "consult" },
-        },
-      ],
-    }),
-    cache: "no-store",
+  await sendMetaCapi({
+    eventName: "Lead",
+    eventId: lead.eventId,
+    origin: request.origin,
+    pagePath: request.pagePath,
+    ip: request.ip,
+    userAgent: request.userAgent,
+    cookieHeader: request.cookie,
+    fbclid: lead.attribution.fbclid,
+    email: lead.email,
+    phone: lead.phone,
+    firstName: lead.firstName,
+    zip: request.zip,
+    contentName: `${lead.angle}-${lead.audience}`,
   });
-  if (!response.ok) console.error("Meta CAPI Lead failed", response.status);
 }
 
 export async function sendMetaStandardEvent(input: {
   eventName: "Purchase" | "Schedule";
   eventId: string;
-  request: { ip: string; userAgent: string; origin: string };
+  request: {
+    ip: string;
+    userAgent: string;
+    origin: string;
+    cookie?: string | null;
+    pagePath?: string | null;
+    fbclid?: string | null;
+  };
 }) {
-  const token = process.env.META_CAPI_TOKEN;
-  const pixelId = process.env.NEXT_PUBLIC_META_PIXEL_ID;
-  if (!token || !pixelId || !input.eventId) return;
-  const customData =
-    input.eventName === "Purchase"
-      ? { value: 150, currency: "USD", content_category: "consult" }
-      : { content_category: "consult" };
-  const response = await fetch(`https://graph.facebook.com/v21.0/${encodeURIComponent(pixelId)}/events`, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({
-      access_token: token,
-      data: [
-        {
-          event_name: input.eventName,
-          event_time: Math.floor(Date.now() / 1000),
-          event_id: input.eventId,
-          action_source: "website",
-          event_source_url: `${input.request.origin.replace(/\/$/, "")}/consult`,
-          user_data: {
-            client_ip_address: input.request.ip,
-            client_user_agent: input.request.userAgent,
-          },
-          custom_data: customData,
-        },
-      ],
-    }),
-    cache: "no-store",
+  await sendMetaCapi({
+    eventName: input.eventName,
+    eventId: input.eventId,
+    origin: input.request.origin,
+    pagePath: input.request.pagePath,
+    ip: input.request.ip,
+    userAgent: input.request.userAgent,
+    cookieHeader: input.request.cookie,
+    fbclid: input.request.fbclid,
   });
-  if (!response.ok) console.error("Meta CAPI event failed", input.eventName, response.status);
 }

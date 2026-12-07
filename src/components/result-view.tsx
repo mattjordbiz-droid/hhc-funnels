@@ -4,12 +4,11 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { JaneBookingBlock } from "@/components/jane-book-link";
 import { WhyThisWorks } from "@/components/why-this-works";
-import { NeutralEvent } from "@/components/neutral-event";
 import { Button } from "@/components/ui/button";
 import { site } from "@/config/site";
 import type { QuizConfig } from "@/lib/content";
 import { buildSummary, travelChoice } from "@/lib/quiz";
-import { loadDraft, type QuizDraft } from "@/lib/storage";
+import { loadAngle, loadDraft, loadVariant, type QuizDraft } from "@/lib/storage";
 
 export function ResultView({ quiz }: { quiz: QuizConfig }) {
   const [draft, setDraft] = useState<QuizDraft | null | undefined>(undefined);
@@ -108,7 +107,10 @@ export function ResultView({ quiz }: { quiz: QuizConfig }) {
             <p className="mt-2 text-cream/85">{site.consult.credit}</p>
           </section>
           <section className="mt-10">
-            <JaneBookingBlock funnel={quiz.id} />
+            <JaneBookingBlock
+              funnel={quiz.id}
+              contentName={`${loadAngle(quiz.id) ?? quiz.id}-${loadVariant(quiz.id)}`}
+            />
           </section>
         </>
       )}
@@ -118,7 +120,6 @@ export function ResultView({ quiz }: { quiz: QuizConfig }) {
           Change an answer
         </Link>
       </p>
-      <NeutralEvent name="lead" />
     </article>
   );
 }

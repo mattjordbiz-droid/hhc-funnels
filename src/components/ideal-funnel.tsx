@@ -12,6 +12,7 @@ import { Button } from "@/components/ui/button";
 import { theme, type BrandPhoto } from "@/config/theme";
 import type { Faq } from "@/lib/content";
 import { JaneBookLink } from "@/components/jane-book-link";
+import { MetaViewContent } from "@/components/meta-view-content";
 import { WhyThisWorks } from "@/components/why-this-works";
 import { idealBookCta, idealQuizCta } from "@/lib/ideal-cta";
 import { trackConsultClick } from "@/lib/marketing";
@@ -142,6 +143,7 @@ export function IdealFunnel({ page }: { page: IdealPage }) {
 
   return (
     <>
+      <MetaViewContent contentName={idealFunnelName(page.quizHref)} />
       <article className="pb-24 md:pb-0">
         <section id="hero" className="overflow-hidden bg-surface">
           <div className={`${shell} pb-8 pt-5 lg:pb-16 lg:pt-12`}>

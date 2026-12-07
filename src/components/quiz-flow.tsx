@@ -196,6 +196,7 @@ export function QuizFlow({ quiz }: { quiz: QuizConfig }) {
         ctaVersion: idealCtaVersion,
         eventId,
         attribution: currentAttribution(),
+        pagePath: window.location.pathname,
       }),
     });
     const delivery = (await posted.json().catch(() => null)) as { ok?: boolean; error?: string } | null;
@@ -205,7 +206,13 @@ export function QuizFlow({ quiz }: { quiz: QuizConfig }) {
       return;
     }
     void trackQuizComplete();
-    void trackLead({ email: contact.email, phone: contact.phone, eventId });
+    void trackLead({
+      email: contact.email,
+      phone: contact.phone,
+      firstName: contact.firstName,
+      eventId,
+      contentName: `${loadAngle(quiz.id) ?? quiz.id}-${audience}`,
+    });
     setPending(false);
     setSubmitted(true);
     saveDraft(quiz.id, { answers, contact, submitted: true, stopped: false });

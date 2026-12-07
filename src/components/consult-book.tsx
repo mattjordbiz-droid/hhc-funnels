@@ -9,7 +9,7 @@ import { Label } from "@/components/ui/label";
 import { site } from "@/config/site";
 import { readStoredArm, type TestArm } from "@/lib/arm-router";
 import { JANE_BOOKING_URL } from "@/config/booking";
-import { trackBookClick } from "@/lib/book-click";
+import { trackJaneBooking } from "@/lib/meta-browser";
 import { consultOffer, consultPaymentUrl } from "@/lib/consult-payment";
 import { validateContact, type ContactInput } from "@/lib/lead";
 import { currentAttribution, trackLead } from "@/lib/marketing";
@@ -73,6 +73,7 @@ export function ConsultBook() {
         smsConsent: contact.consentSmsEmail,
         eventId: id,
         attribution: currentAttribution(),
+        pagePath: window.location.pathname,
       }),
     });
     const delivery = (await posted.json().catch(() => null)) as { ok?: boolean; error?: string } | null;
@@ -83,10 +84,18 @@ export function ConsultBook() {
     }
     sessionStorage.setItem(payEventKey, id);
     setEventId(id);
-    void trackLead({ email: contact.email, phone: contact.phone, eventId: id });
-    trackBookClick(`book-${angle}-${audience}`);
+    void trackLead({
+      email: contact.email,
+      phone: contact.phone,
+      firstName: contact.firstName,
+      eventId: id,
+      contentName: `${angle}-${audience}`,
+    });
+    trackJaneBooking(`book-${angle}-${audience}`, `${angle}-${audience}`);
     // Old card checkout stays below, unused. Booking and payment happen in Jane.
-    window.location.assign(JANE_BOOKING_URL);
+    window.setTimeout(() => {
+      window.location.assign(JANE_BOOKING_URL);
+    }, 200);
   }
 
   if (!ready) {
