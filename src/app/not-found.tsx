@@ -23,9 +23,6 @@ export default function NotFound() {
           <Link href="/weight-loss" className="font-medium text-sage underline-offset-4 hover:underline">
             Weight
           </Link>
-          <Link href="/" className="font-medium text-sage underline-offset-4 hover:underline">
-            Home
-          </Link>
         </div>
       </main>
       <SiteFooter />
