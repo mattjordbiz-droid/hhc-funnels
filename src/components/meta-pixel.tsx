@@ -1,4 +1,5 @@
 import Script from "next/script";
+import { Suspense } from "react";
 import { MetaRouteTracker } from "@/components/meta-route-tracker";
 
 const pixelId = process.env.NEXT_PUBLIC_META_PIXEL_ID?.trim() ?? "";
@@ -17,7 +18,9 @@ export function MetaPixel() {
       <Script id="meta-pixel" strategy="afterInteractive">
         {bootstrap}
       </Script>
-      <MetaRouteTracker />
+      <Suspense fallback={null}>
+        <MetaRouteTracker />
+      </Suspense>
     </>
   );
 }
