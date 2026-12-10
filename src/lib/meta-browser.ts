@@ -1,4 +1,5 @@
 import { trackBookClick } from "@/lib/book-click";
+import { hasConsent } from "@/lib/consent";
 import { funnelContentName, JANE_SCHEDULE_DELAY_MS, SCHEDULE_CURRENCY, SCHEDULE_VALUE } from "@/lib/meta-match";
 
 const contactKey = "yhhc.meta.contact";
@@ -16,7 +17,7 @@ function pixelEnabled() {
 }
 
 function whenFbq(run: (fbq: Fbq) => void) {
-  if (typeof window === "undefined" || !pixelEnabled()) return;
+  if (typeof window === "undefined" || !pixelEnabled() || !hasConsent()) return;
   if (window.fbq) {
     run(window.fbq);
     return;
@@ -58,7 +59,7 @@ export function trackMetaLead(input: { eventId: string; contentName?: string | n
 }
 
 export function rememberMetaContact(contact: { email?: string; phone?: string; firstName?: string }) {
-  if (typeof window === "undefined") return;
+  if (typeof window === "undefined" || !hasConsent()) return;
   try {
     const current = readMetaContact() ?? { email: "", phone: "", firstName: "" };
     const next: MetaContact = {
@@ -92,7 +93,7 @@ export function readMetaContact(): MetaContact | null {
 
 export function trackJaneBooking(funnel: string, contentName = funnel) {
   trackBookClick(funnel);
-  if (typeof window === "undefined") return null;
+  if (typeof window === "undefined" || !hasConsent()) return null;
   const eventId = crypto.randomUUID();
   const safe = funnelContentName(contentName);
   whenFbq((fbq) => {
@@ -147,6 +148,10 @@ function anchorHref(target: EventTarget | null) {
 
 /** Fires Schedule, then waits briefly so the pixel and beacon leave before Jane opens. */
 export function holdJaneNavigation(event: JaneClick, funnel: string, contentName?: string) {
+  if (!hasConsent()) {
+    trackBookClick(funnel);
+    return;
+  }
   trackJaneBooking(funnel, contentName);
   if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
   const href = anchorHref(event.currentTarget);

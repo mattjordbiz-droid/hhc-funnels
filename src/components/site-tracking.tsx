@@ -14,6 +14,7 @@ export function SiteTracking() {
   useEffect(() => {
     void startMarketing().then(() => trackPageView());
     const onConsent = () => {
+      rememberAttribution();
       void startMarketing().then(() => trackPageView());
     };
     window.addEventListener("yhhc-consent", onConsent);

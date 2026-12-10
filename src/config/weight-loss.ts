@@ -228,7 +228,7 @@ export const weightLossVariants: Record<LandingVariant["id"], LandingVariant> = 
         "A physician-overseen virtual consult for adults 18 and older. Whole-picture weight care, with treatment in person in Boca Raton, Florida.",
     },
     eyebrow: "Weight · Physician-overseen care",
-    title: "You've done the diets. Keto, calorie counting, the apps. And you're still stuck.",
+    title: "You've done the diets. Calorie counting, the apps. And you're still stuck.",
     sub: "The diets and the apps worked for a while. A generic plan was never the whole picture.",
     notice: weightNotice,
     situationIntro: "A few situations we hear. Not a diagnosis.",
@@ -255,13 +255,13 @@ export const weightLossVariants: Record<LandingVariant["id"], LandingVariant> = 
     meta: {
       title: "When the diets stopped",
       description:
-        "A physician-overseen virtual consult for women 18 and older. For when keto, counting, the apps, and the classes worked for a while, and then stopped.",
+        "A physician-overseen virtual consult for women 18 and older. For when the diets, the counting, the apps, and the classes worked for a while, and then stopped.",
     },
     eyebrow: "Weight · Physician-overseen care",
-    title: "You've done the diets. Keto, calorie counting, the apps, the classes.",
-    sub: "It worked for a while. Then the cravings came back, and the effort stopped showing. People tell Liz, \"I've tried everything and nothing works.\"",
+    title: "You've done the diets. Calorie counting, the apps, the classes.",
+    sub: "It worked for a while. Then the cravings came back, and the effort stopped showing.",
     notice: weightNotice,
-    situationIntro: "A few things people tell Liz.",
+    situationIntro: "A few things that might sound familiar.",
     situations: [
       "You eat well, you move, and nothing changes.",
       "The cravings hit by 3pm no matter what you do.",
@@ -287,7 +287,7 @@ export const weightLossVariants: Record<LandingVariant["id"], LandingVariant> = 
         },
         {
           title: "Root causes, usually more than one",
-          body: "Hormone balance, blood sugar and insulin, inflammation, and nutrient and gut health. That's the picture behind steady energy across the day.",
+          body: "How your body is working, what your labs show, and the routine you live day to day. That's the picture behind steady energy across the day.",
         },
         {
           title: "Why it works",

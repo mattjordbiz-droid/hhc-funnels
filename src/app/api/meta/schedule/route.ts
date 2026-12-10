@@ -1,4 +1,5 @@
 import { attributionFromCookieHeader } from "@/lib/attribution";
+import { hasConsent } from "@/lib/consent";
 import { rateLimit } from "@/lib/lead-pipe";
 import { readScheduleBeacon, sendMetaCapi } from "@/lib/meta-capi";
 import { refererPathname } from "@/lib/meta-match";
@@ -23,6 +24,7 @@ export async function POST(request: Request) {
   if (!event) return new Response(null, { status: 400 });
 
   const cookie = request.headers.get("cookie");
+  if (!hasConsent(cookie)) return new Response(null, { status: 204 });
   const attribution = attributionFromCookieHeader(cookie);
   await sendMetaCapi({
     eventName: "Schedule",

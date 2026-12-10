@@ -1,4 +1,5 @@
 import { attributionFromCookieHeader } from "@/lib/attribution";
+import { hasConsent } from "@/lib/consent";
 import { rateLimit, sendMetaStandardEvent } from "@/lib/lead-pipe";
 import { refererPathname } from "@/lib/meta-match";
 
@@ -23,6 +24,7 @@ export async function POST(request: Request) {
   const eventId = typeof record.eventId === "string" ? record.eventId.slice(0, 80) : "";
   if (!eventName || !eventId) return Response.json({ ok: false }, { status: 400 });
   const cookie = request.headers.get("cookie");
+  if (!hasConsent(cookie)) return Response.json({ ok: true });
   await sendMetaStandardEvent({
     eventName,
     eventId,

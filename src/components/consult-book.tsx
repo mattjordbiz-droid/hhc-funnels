@@ -9,7 +9,9 @@ import { Label } from "@/components/ui/label";
 import { site } from "@/config/site";
 import { readStoredArm, type TestArm } from "@/lib/arm-router";
 import { JANE_BOOKING_URL } from "@/config/booking";
+import { hasConsent } from "@/lib/consent";
 import { trackJaneBooking } from "@/lib/meta-browser";
+import { JANE_SCHEDULE_DELAY_MS } from "@/lib/meta-match";
 import { consultOffer, consultPaymentUrl } from "@/lib/consult-payment";
 import { validateContact, type ContactInput } from "@/lib/lead";
 import { currentAttribution, trackLead } from "@/lib/marketing";
@@ -91,11 +93,15 @@ export function ConsultBook() {
       eventId: id,
       contentName: `${angle}-${audience}`,
     });
-    trackJaneBooking(`book-${angle}-${audience}`, `${angle}-${audience}`);
-    // Old card checkout stays below, unused. Booking and payment happen in Jane.
-    window.setTimeout(() => {
+    if (hasConsent()) {
+      trackJaneBooking(`book-${angle}-${audience}`, `${angle}-${audience}`);
+      window.setTimeout(() => {
+        window.location.assign(JANE_BOOKING_URL);
+      }, JANE_SCHEDULE_DELAY_MS);
+    } else {
       window.location.assign(JANE_BOOKING_URL);
-    }, 200);
+    }
+    // Old card checkout stays below, unused. Booking and payment happen in Jane.
   }
 
   if (!ready) {

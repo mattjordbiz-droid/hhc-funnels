@@ -84,7 +84,7 @@ export function ResultView({ quiz }: { quiz: QuizConfig }) {
         <section data-testid="result-travel-no" className="mt-10 rounded-[1.5rem] border border-sage/20 bg-mist px-6 py-7 sm:px-8">
           <h2 className="font-serif text-3xl text-sage-deep">Treatment is in person in Boca Raton</h2>
           <p className="mt-4 leading-relaxed text-muted">
-            You let us know that traveling to Boca Raton isn&apos;t realistic. Because treatment happens in person there, we may not be the right fit — and we&apos;d rather say that plainly than book a consult that can&apos;t go anywhere.
+            You let us know that traveling to Boca Raton isn&apos;t realistic. Because treatment happens in person there, we may not be the right fit, and we&apos;d rather say that plainly than book a consult that can&apos;t go anywhere.
           </p>
           <p className="mt-4 leading-relaxed text-muted">
             If a trip to Boca becomes possible, you&apos;re welcome to come back and take this check again.

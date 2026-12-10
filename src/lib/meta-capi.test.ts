@@ -146,6 +146,7 @@ test("a missing CAPI token does not call Graph and is logged once", async () => 
     eventId: "11111111-2222-4333-8444-555555555555",
     origin: "https://start.example.com",
     pagePath: "/energy/quiz",
+    cookieHeader: "yhhc_consent=accepted",
   };
   try {
     await sendMetaCapi(event);
@@ -188,6 +189,7 @@ test("a set token posts to Graph v21 and stays out of the event data", async () 
       pagePath: "/energy/women",
       contentName: "energy-women",
       email: "a@example.com",
+      cookieHeader: "yhhc_consent=accepted",
     });
   } finally {
     globalThis.fetch = originalFetch;
@@ -206,4 +208,42 @@ test("a set token posts to Graph v21 and stays out of the event data", async () 
   assert.equal(JSON.stringify(body.data).includes("server-token"), false);
   assert.equal(JSON.stringify(body.data).includes("a@example.com"), false);
   assert.deepEqual(body.data[0].user_data.em, [sha("a@example.com")]);
+});
+
+test("CAPI does not post unless the request carries yhhc_consent=accepted", async () => {
+  const previousPixel = process.env.NEXT_PUBLIC_META_PIXEL_ID;
+  const previousToken = process.env.META_CAPI_TOKEN;
+  process.env.NEXT_PUBLIC_META_PIXEL_ID = "4557979454491821";
+  process.env.META_CAPI_TOKEN = "server-token-not-for-the-browser";
+  resetCapiNotice();
+  let calls = 0;
+  const originalFetch = globalThis.fetch;
+  const originalInfo = console.info;
+  globalThis.fetch = (async () => {
+    calls += 1;
+    return new Response("{}", { status: 200 });
+  }) as typeof fetch;
+  console.info = () => undefined;
+  const event = {
+    eventName: "Lead" as const,
+    eventId: "11111111-2222-4333-8444-555555555555",
+    origin: "https://start.example.com",
+    pagePath: "/energy/quiz",
+  };
+  try {
+    await sendMetaCapi(event);
+    await sendMetaCapi({ ...event, cookieHeader: "yhhc_consent=declined" });
+    await sendMetaCapi({ ...event, cookieHeader: "theme=sage" });
+    assert.equal(calls, 0);
+    await sendMetaCapi({ ...event, cookieHeader: "theme=sage; yhhc_consent=accepted" });
+    assert.equal(calls, 1);
+  } finally {
+    globalThis.fetch = originalFetch;
+    console.info = originalInfo;
+    if (previousPixel === undefined) delete process.env.NEXT_PUBLIC_META_PIXEL_ID;
+    else process.env.NEXT_PUBLIC_META_PIXEL_ID = previousPixel;
+    if (previousToken === undefined) delete process.env.META_CAPI_TOKEN;
+    else process.env.META_CAPI_TOKEN = previousToken;
+    resetCapiNotice();
+  }
 });

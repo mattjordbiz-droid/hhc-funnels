@@ -8,20 +8,8 @@ import {
   readAttribution,
   type Attribution,
 } from "@/lib/attribution";
+import { hasConsent } from "@/lib/consent";
 import { rememberMetaContact, trackMetaLead } from "@/lib/meta-browser";
-
-export const consentCookie = "yhhc_consent";
-
-export function consentChoice(): "accepted" | "declined" | null {
-  if (typeof document === "undefined") return null;
-  const match = document.cookie.match(new RegExp(`(?:^|; )${consentCookie}=(accepted|declined)`));
-  return match ? (match[1] as "accepted" | "declined") : null;
-}
-
-export function setConsent(choice: "accepted" | "declined") {
-  document.cookie = `${consentCookie}=${choice}; Path=/; Max-Age=15552000; SameSite=Lax`;
-  window.dispatchEvent(new Event("yhhc-consent"));
-}
 
 function loadScript(src: string, id: string) {
   if (document.getElementById(id)) return Promise.resolve();
@@ -48,7 +36,7 @@ function ensureGtag() {
 let tagsReady: Promise<void> | null = null;
 
 export function startMarketing() {
-  if (consentChoice() !== "accepted") return Promise.resolve();
+  if (!hasConsent()) return Promise.resolve();
   if (tagsReady) return tagsReady;
   tagsReady = (async () => {
     const ga4 = process.env.NEXT_PUBLIC_GA4_ID;
@@ -77,7 +65,7 @@ export function startMarketing() {
 }
 
 export function trackPageView() {
-  if (consentChoice() !== "accepted") return;
+  if (!hasConsent()) return;
   const ga4 = process.env.NEXT_PUBLIC_GA4_ID;
   if (!ga4 || !window.gtag) return;
   window.gtag("event", "page_view", {
@@ -87,17 +75,17 @@ export function trackPageView() {
 }
 
 export function trackQuizStart() {
-  if (consentChoice() !== "accepted" || !process.env.NEXT_PUBLIC_GA4_ID || !window.gtag) return;
+  if (!hasConsent() || !process.env.NEXT_PUBLIC_GA4_ID || !window.gtag) return;
   window.gtag("event", "quiz_start");
 }
 
 export function trackQuizComplete() {
-  if (consentChoice() !== "accepted" || !process.env.NEXT_PUBLIC_GA4_ID || !window.gtag) return;
+  if (!hasConsent() || !process.env.NEXT_PUBLIC_GA4_ID || !window.gtag) return;
   window.gtag("event", "quiz_complete");
 }
 
 export function trackConsultClick() {
-  if (consentChoice() !== "accepted" || !process.env.NEXT_PUBLIC_GA4_ID || !window.gtag) return;
+  if (!hasConsent() || !process.env.NEXT_PUBLIC_GA4_ID || !window.gtag) return;
   window.gtag("event", "consult_booking_click");
 }
 
@@ -114,7 +102,7 @@ async function postStandardEvent(body: { eventName: "Purchase" | "Schedule"; eve
 }
 
 export async function trackSchedule(eventId: string) {
-  if (!eventId || consentChoice() !== "accepted") return;
+  if (!eventId || !hasConsent()) return;
   await startMarketing();
   const pixel = process.env.NEXT_PUBLIC_META_PIXEL_ID;
   if (pixel && window.fbq) window.fbq("track", "Schedule", { content_category: "consult" }, { eventID: eventId });
@@ -124,7 +112,7 @@ export async function trackSchedule(eventId: string) {
 }
 
 export async function trackPurchase(eventId: string) {
-  if (!eventId || consentChoice() !== "accepted") return;
+  if (!eventId || !hasConsent()) return;
   await startMarketing();
   const pixel = process.env.NEXT_PUBLIC_META_PIXEL_ID;
   if (pixel && window.fbq) {
@@ -150,7 +138,7 @@ export async function trackLead(details: {
     firstName: details.firstName ?? "",
   });
   trackMetaLead({ eventId: details.eventId, contentName: details.contentName });
-  if (consentChoice() !== "accepted") return;
+  if (!hasConsent()) return;
   await startMarketing();
   const ga4 = process.env.NEXT_PUBLIC_GA4_ID;
   if (ga4 && window.gtag) window.gtag("event", "generate_lead");
@@ -170,7 +158,9 @@ export function rememberAttribution() {
   const stored = parseAttribution(window.sessionStorage.getItem(attributionStorageKey));
   const merged = mergeAttribution(stored, next);
   window.sessionStorage.setItem(attributionStorageKey, JSON.stringify(merged));
-  document.cookie = `${attributionCookie}=${encodeURIComponent(JSON.stringify(merged))}; Path=/; Max-Age=7776000; SameSite=Lax`;
+  if (hasConsent()) {
+    document.cookie = `${attributionCookie}=${encodeURIComponent(JSON.stringify(merged))}; Path=/; Max-Age=7776000; SameSite=Lax`;
+  }
   return merged;
 }
 

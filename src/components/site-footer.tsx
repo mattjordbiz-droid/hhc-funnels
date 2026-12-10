@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { CookieChoicesLink } from "@/components/cookie-choices-link";
 import { site } from "@/config/site";
 import { theme } from "@/config/theme";
 
@@ -20,13 +21,14 @@ export function SiteFooter() {
               Physician-overseen care · {site.city}
             </p>
           </div>
-          <nav className="flex gap-6 text-sm" aria-label="Legal">
+          <nav className="flex flex-wrap gap-x-6 gap-y-2 text-sm" aria-label="Legal">
             <Link href="/privacy" className="underline-offset-4 hover:underline">
               Privacy Policy
             </Link>
             <Link href="/terms" className="underline-offset-4 hover:underline">
               Terms
             </Link>
+            <CookieChoicesLink />
           </nav>
         </div>
         <p className="mt-5 max-w-3xl text-sm leading-snug text-cream/90 md:mt-8 md:leading-relaxed">{site.disclaimer}</p>

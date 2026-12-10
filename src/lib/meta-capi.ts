@@ -1,4 +1,5 @@
 import { createHash } from "node:crypto";
+import { hasConsent } from "@/lib/consent";
 import {
   capiClientIp,
   funnelContentName,
@@ -160,6 +161,7 @@ function noteMissingToken() {
 }
 
 export async function sendMetaCapi(input: CapiEventInput, fetchImpl: typeof fetch = fetch): Promise<void> {
+  if (!hasConsent(input.cookieHeader ?? null)) return;
   const pixelId = process.env.NEXT_PUBLIC_META_PIXEL_ID?.trim() ?? "";
   if (!/^\d{5,20}$/.test(pixelId)) return;
   const token = process.env.META_CAPI_TOKEN?.trim() ?? "";
