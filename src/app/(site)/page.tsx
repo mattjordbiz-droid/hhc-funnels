@@ -56,7 +56,7 @@ export default function HomePage() {
             You&apos;ve done the diets. And you&apos;re still stuck.
           </h2>
           <p className="mt-4 leading-relaxed text-muted">
-            Keto, counting, the apps. Sometimes there&apos;s more going on, and a generic plan was never going to be enough.
+            The counting, the apps. Sometimes there&apos;s more going on, and a generic plan was never going to be enough.
           </p>
           <span className="mt-8 inline-flex items-center self-center font-medium text-sage">
             Continue

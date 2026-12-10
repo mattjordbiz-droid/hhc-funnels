@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { consentChangeEvent, hasConsent } from "@/lib/consent";
 import { consumeEventSlot, leadEventKey, scheduleEventKey } from "@/lib/storage";
 
 export function NeutralEvent({ name }: { name: "lead" | "schedule" }) {
@@ -8,11 +9,19 @@ export function NeutralEvent({ name }: { name: "lead" | "schedule" }) {
 
   useEffect(() => {
     const key = name === "lead" ? leadEventKey : scheduleEventKey;
-    const frame = window.setTimeout(() => {
+    let armed = false;
+    const arm = () => {
+      if (armed || !hasConsent()) return;
       if (!consumeEventSlot(key)) return;
+      armed = true;
       setSrc(name === "lead" ? "/events/lead" : "/events/schedule");
-    }, 0);
-    return () => window.clearTimeout(frame);
+    };
+    const frame = window.setTimeout(arm, 0);
+    window.addEventListener(consentChangeEvent, arm);
+    return () => {
+      window.clearTimeout(frame);
+      window.removeEventListener(consentChangeEvent, arm);
+    };
   }, [name]);
 
   if (!src) return null;

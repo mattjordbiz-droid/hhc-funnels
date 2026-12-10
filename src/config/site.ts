@@ -5,6 +5,8 @@ export const site = {
   founder: "Liz",
   city: "Boca Raton, Florida",
   year: 2026,
+  contactEmail: "Info@yourholistichealthconcierge.com",
+  legalEffective: "December 10, 2026",
   cta: "See if a consult makes sense for you",
   disclaimer:
     "This information isn't medical advice. Plans are determined after a consult. Individual results vary.",

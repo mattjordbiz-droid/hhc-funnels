@@ -8,10 +8,10 @@ const sharedNotFor = [
 ] as const;
 
 const weightNavy =
-  'A standard checkup looks at a few numbers and stops at "in range." Liz looks at how the whole system is working: hormone balance, blood sugar and insulin, inflammation, and nutrient and gut health. It\'s usually more than one thing, which is why one more diet is rarely enough.';
+  'A standard checkup looks at a few numbers and stops at "in range." Liz looks at how the whole system is working, including what your labs show and the routine you live day to day. It\'s usually more than one thing, which is why one more diet is rarely enough.';
 
 const energyNavy =
-  'A standard checkup looks at a few numbers and stops at "in range." Liz looks at how the whole system is working: hormone balance, blood sugar and insulin, inflammation, and nutrient and gut health. It\'s usually more than one thing, which is why one more supplement is rarely enough.';
+  'A standard checkup looks at a few numbers and stops at "in range." Liz looks at how the whole system is working, including what your labs show and the routine you live day to day. It\'s usually more than one thing, which is why one more supplement is rarely enough.';
 
 const weightQuotes = [
   "I've tried everything and nothing works.",
@@ -31,7 +31,7 @@ const labs = "Your labs came back normal but you don't feel normal";
 export const idealWeightWomen: IdealPage = {
   quizHref: "/weight-loss/quiz?angle=weight-loss&audience=women",
   eyebrow: "For adults 18+. Virtual consult, in-clinic care in Boca Raton.",
-  title: "You've done the diets. Keto, calorie counting, the apps, the classes.",
+  title: "You've done the diets. Calorie counting, the apps, the classes.",
   sub: "It worked for a while. Then it stopped. That's usually not a willpower problem. It's something nobody has looked at yet.",
   familiar: [
     "You eat well, you move, and nothing changes.",

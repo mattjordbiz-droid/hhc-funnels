@@ -1,3 +1,6 @@
+import { hasConsent } from "@/lib/consent";
+import { loadMetaPixel } from "@/lib/meta-pixel-loader";
+
 type Fbq = ((...args: unknown[]) => void) & {
   callMethod?: (...args: unknown[]) => void;
   queue: unknown[][];
@@ -13,19 +16,6 @@ declare global {
     fbq?: Fbq;
     _fbq?: Fbq;
   }
-}
-
-function installFbq() {
-  if (window.fbq) return;
-  const fbq = ((...args: unknown[]) => {
-    if (typeof fbq.callMethod === "function") fbq.callMethod(...args);
-    else fbq.queue.push(args);
-  }) as Fbq;
-  fbq.queue = [];
-  fbq.loaded = true;
-  fbq.version = "2.0";
-  window.fbq = fbq;
-  window._fbq = fbq;
 }
 
 function loadScript(src: string, id: string) {
@@ -48,16 +38,13 @@ function loadScript(src: string, id: string) {
  * Do not pass quiz answers, funnel names, or health details.
  */
 export async function fireNeutralEvent(event: "Lead" | "Schedule") {
+  if (!hasConsent()) return;
   const pixelId = process.env.NEXT_PUBLIC_META_PIXEL_ID;
   const measurementId = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID;
 
   if (pixelId) {
     try {
-      installFbq();
-      window.fbq!.disablePushState = true;
-      window.fbq!("set", "autoConfig", false, pixelId);
-      window.fbq!("init", pixelId);
-      await loadScript("https://connect.facebook.net/en_US/fbevents.js", "meta-pixel");
+      await loadMetaPixel();
       window.fbq!("track", event);
     } catch {
       /* A blocked tag should not affect the page. */

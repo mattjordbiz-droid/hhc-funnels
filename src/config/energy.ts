@@ -243,8 +243,8 @@ export const energyVariants: Record<LandingVariant["id"], LandingVariant> = {
     },
     eyebrow: "Energy · Physician-overseen care",
     title: "You shouldn't be crashing at 3pm every day.",
-    sub: "Coffee for the drop-off, the meetings, and dinner. A full night, and you still wake up tired. People tell Liz, \"I'm exhausted no matter how much I sleep.\"",
-    situationIntro: "A few things people tell Liz.",
+    sub: "Coffee for the drop-off, the meetings, and dinner. A full night, and you still wake up tired.",
+    situationIntro: "A few things that might sound familiar.",
     situations: [
       "You sleep a full night and still wake up tired.",
       "Coffee gets you through drop-off, meetings and dinner.",
