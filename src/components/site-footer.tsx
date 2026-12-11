@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { CookieChoicesLink } from "@/components/cookie-choices-link";
+import { PrivacyChoices } from "@/components/privacy-choices";
 import { site } from "@/config/site";
 import { theme } from "@/config/theme";
 
@@ -28,7 +28,7 @@ export function SiteFooter() {
             <Link href="/terms" className="underline-offset-4 hover:underline">
               Terms
             </Link>
-            <CookieChoicesLink />
+            <PrivacyChoices />
           </nav>
         </div>
         <p className="mt-5 max-w-3xl text-sm leading-snug text-cream/90 md:mt-8 md:leading-relaxed">{site.disclaimer}</p>

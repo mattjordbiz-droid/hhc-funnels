@@ -210,7 +210,7 @@ test("a set token posts to Graph v21 and stays out of the event data", async () 
   assert.deepEqual(body.data[0].user_data.em, [sha("a@example.com")]);
 });
 
-test("CAPI does not post unless the request carries yhhc_consent=accepted", async () => {
+test("CAPI posts unless the visitor opted out or sent Global Privacy Control", async () => {
   const previousPixel = process.env.NEXT_PUBLIC_META_PIXEL_ID;
   const previousToken = process.env.META_CAPI_TOKEN;
   process.env.NEXT_PUBLIC_META_PIXEL_ID = "4557979454491821";
@@ -232,11 +232,13 @@ test("CAPI does not post unless the request carries yhhc_consent=accepted", asyn
   };
   try {
     await sendMetaCapi(event);
-    await sendMetaCapi({ ...event, cookieHeader: "yhhc_consent=declined" });
     await sendMetaCapi({ ...event, cookieHeader: "theme=sage" });
-    assert.equal(calls, 0);
     await sendMetaCapi({ ...event, cookieHeader: "theme=sage; yhhc_consent=accepted" });
-    assert.equal(calls, 1);
+    assert.equal(calls, 3);
+    await sendMetaCapi({ ...event, cookieHeader: "yhhc_consent=declined" });
+    await sendMetaCapi({ ...event, cookieHeader: "yhhc_consent=accepted", gpc: "1" });
+    await sendMetaCapi({ ...event, cookieHeader: null, gpc: "1" });
+    assert.equal(calls, 3);
   } finally {
     globalThis.fetch = originalFetch;
     console.info = originalInfo;

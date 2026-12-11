@@ -53,7 +53,7 @@ const sections: LegalSection[] = [
         <Link href="/privacy" className="font-medium text-sage underline-offset-4 hover:underline">
           Privacy Policy
         </Link>{" "}
-        explains what this site collects and the choices you have.
+        explains what this site collects and how opting out of ad tracking works.
       </>,
     ],
   },

@@ -72,6 +72,7 @@ export async function POST(request: Request) {
       userAgent: request.headers.get("user-agent") ?? "",
       origin,
       cookie: request.headers.get("cookie"),
+      gpc: request.headers.get("sec-gpc"),
       pagePath,
       zip,
     });

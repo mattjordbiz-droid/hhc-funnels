@@ -6,7 +6,7 @@ import { consentChangeEvent } from "@/lib/consent";
 import { loadMetaPixel } from "@/lib/meta-pixel-loader";
 
 /**
- * Site-wide Meta pixel. The bootstrap lives in the loader and runs only after Accept.
+ * Site-wide Meta pixel. The bootstrap lives in the loader and runs unless the visitor opted out.
  * The first PageView is fired there. Later route changes are tracked by MetaRouteTracker.
  */
 export function MetaPixel() {

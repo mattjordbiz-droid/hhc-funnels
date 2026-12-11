@@ -4,7 +4,6 @@ import { attributionCookie } from "@/lib/attribution";
 export const consentCookie = "yhhc_consent";
 export const CONSENT_MAX_AGE_SECONDS = 60 * 60 * 24 * 180;
 export const consentChangeEvent = "yhhc-consent";
-export const consentOpenEvent = "yhhc-consent-open";
 
 export type ConsentChoice = "accepted" | "declined";
 
@@ -18,15 +17,29 @@ export function parseConsent(cookieHeader: string | null | undefined): ConsentCh
   return null;
 }
 
+/** True when this browser sends Global Privacy Control. */
+export function hasGlobalPrivacyControl() {
+  if (typeof navigator === "undefined") return false;
+  const signal = (navigator as Navigator & { globalPrivacyControl?: boolean }).globalPrivacyControl;
+  return signal === true;
+}
+
 /**
- * True only after Accept.
- * Pass a Cookie header on the server. With no argument, the browser cookie is read.
- * A null or empty header is not consent.
+ * True unless the visitor opted out.
+ * No cookie means tracking is allowed. A declined cookie means opted out.
+ * An accepted cookie stays allowed.
+ * Pass a Cookie header on the server, plus the Sec-GPC header when the request has one.
+ * With no argument, the browser cookie and Global Privacy Control are read.
+ * Sec-GPC: 1, or navigator.globalPrivacyControl, wins over an accepted cookie.
  */
-export function hasConsent(cookieHeader?: string | null): boolean {
-  if (cookieHeader !== undefined) return parseConsent(cookieHeader) === "accepted";
+export function hasConsent(cookieHeader?: string | null, gpcHeader?: string | null): boolean {
+  if (cookieHeader !== undefined) {
+    if (gpcHeader === "1") return false;
+    return parseConsent(cookieHeader) !== "declined";
+  }
+  if (hasGlobalPrivacyControl()) return false;
   if (typeof document === "undefined") return false;
-  return parseConsent(document.cookie) === "accepted";
+  return parseConsent(document.cookie) !== "declined";
 }
 
 export function consentChoice(): ConsentChoice | null {
@@ -69,8 +82,4 @@ export function withdrawConsent() {
   expireCookie("_fbc");
   expireCookie(attributionCookie);
   announce(consentChangeEvent);
-}
-
-export function openConsentChoices() {
-  announce(consentOpenEvent);
 }

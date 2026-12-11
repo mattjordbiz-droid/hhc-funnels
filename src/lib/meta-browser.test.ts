@@ -3,13 +3,20 @@ import { readFileSync } from "node:fs";
 import test from "node:test";
 import { holdJaneNavigation, rememberMetaContact, trackJaneBooking, trackMetaLead } from "./meta-browser";
 
-function useConsent(choice: "accepted" | "declined" | null) {
+function useConsent(choice: "accepted" | "declined" | null, gpc = false) {
   const previous = globalThis.document;
+  const previousNavigator = Object.getOwnPropertyDescriptor(globalThis, "navigator");
   globalThis.document = {
     cookie: choice ? `yhhc_consent=${choice}` : "",
   } as Document;
+  Object.defineProperty(globalThis, "navigator", {
+    configurable: true,
+    enumerable: true,
+    value: { globalPrivacyControl: gpc },
+  });
   return () => {
     globalThis.document = previous;
+    if (previousNavigator) Object.defineProperty(globalThis, "navigator", previousNavigator);
   };
 }
 
@@ -31,10 +38,10 @@ test("the browser helper never reads the CAPI token or quiz answers", () => {
   assert.doesNotMatch(loader, /META_CAPI_TOKEN/);
 });
 
-test("a Jane click keeps book_click, fires Schedule, and beacons the same event id", async () => {
+test("with no consent cookie a Jane click keeps book_click, fires Schedule, and beacons the same event id", async () => {
   const previousPixel = process.env.NEXT_PUBLIC_META_PIXEL_ID;
   process.env.NEXT_PUBLIC_META_PIXEL_ID = "4557979454491821";
-  const restoreConsent = useConsent("accepted");
+  const restoreConsent = useConsent(null);
   const dataLayer: unknown[] = [];
   const fbqCalls: unknown[][] = [];
   const beacons: Array<{ url: string; data: Blob }> = [];
@@ -100,10 +107,10 @@ test("a Jane click keeps book_click, fires Schedule, and beacons the same event 
   }
 });
 
-test("without consent the Jane link opens directly and Meta stays quiet", async () => {
+test("an opt-out opens Jane directly and Meta stays quiet", async () => {
   const previousPixel = process.env.NEXT_PUBLIC_META_PIXEL_ID;
   process.env.NEXT_PUBLIC_META_PIXEL_ID = "4557979454491821";
-  const restoreConsent = useConsent(null);
+  const restoreConsent = useConsent("declined");
   const dataLayer: unknown[] = [];
   const fbqCalls: unknown[][] = [];
   const beacons: string[] = [];
@@ -177,6 +184,45 @@ test("without consent the Jane link opens directly and Meta stays quiet", async 
   assert.equal(fbqCalls.length, 0);
   assert.equal(beacons.length, 0);
   assert.deepEqual(dataLayer, [{ event: "book_click", funnel: "energy-women" }]);
+});
+
+test("Global Privacy Control blocks Schedule even when the cookie says accepted", () => {
+  const previousPixel = process.env.NEXT_PUBLIC_META_PIXEL_ID;
+  process.env.NEXT_PUBLIC_META_PIXEL_ID = "4557979454491821";
+  const restoreConsent = useConsent("accepted", true);
+  const fbqCalls: unknown[][] = [];
+  const beacons: string[] = [];
+  const previous = globalThis.window;
+  globalThis.window = {
+    dataLayer: [],
+    location: { pathname: "/energy/women" },
+    navigator: {
+      sendBeacon(url: string) {
+        beacons.push(url);
+        return true;
+      },
+    },
+    sessionStorage: {
+      getItem: () => null,
+      setItem: () => undefined,
+    },
+    dispatchEvent() {
+      return true;
+    },
+    fbq(...args: unknown[]) {
+      fbqCalls.push(args);
+    },
+  } as unknown as Window & typeof globalThis;
+  try {
+    assert.equal(trackJaneBooking("energy-women"), null);
+    assert.equal(fbqCalls.length, 0);
+    assert.equal(beacons.length, 0);
+  } finally {
+    restoreConsent();
+    globalThis.window = previous;
+    if (previousPixel === undefined) delete process.env.NEXT_PUBLIC_META_PIXEL_ID;
+    else process.env.NEXT_PUBLIC_META_PIXEL_ID = previousPixel;
+  }
 });
 
 test("the booking click waits before opening Jane in the same tab", () => {
