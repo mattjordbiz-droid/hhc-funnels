@@ -24,7 +24,8 @@ export async function POST(request: Request) {
   const eventId = typeof record.eventId === "string" ? record.eventId.slice(0, 80) : "";
   if (!eventName || !eventId) return Response.json({ ok: false }, { status: 400 });
   const cookie = request.headers.get("cookie");
-  if (!hasConsent(cookie)) return Response.json({ ok: true });
+  const gpc = request.headers.get("sec-gpc");
+  if (!hasConsent(cookie, gpc)) return Response.json({ ok: true });
   await sendMetaStandardEvent({
     eventName,
     eventId,
@@ -33,6 +34,7 @@ export async function POST(request: Request) {
       userAgent: request.headers.get("user-agent") ?? "",
       origin: new URL(request.url).origin,
       cookie,
+      gpc,
       pagePath: refererPathname(request.headers.get("referer")),
       fbclid: attributionFromCookieHeader(cookie)?.fbclid,
     },

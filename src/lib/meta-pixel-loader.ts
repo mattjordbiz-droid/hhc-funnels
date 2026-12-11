@@ -1,7 +1,7 @@
 import { hasConsent } from "@/lib/consent";
 
 /**
- * Loads fbevents.js and initializes the pixel only after Accept.
+ * Loads fbevents.js and initializes the pixel unless the visitor opted out.
  * disablePushState and autoConfig stay off so Meta does not scrape page text
  * or send a second page view on App Router changes.
  */

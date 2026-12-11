@@ -5,9 +5,7 @@ import {
   CONSENT_MAX_AGE_SECONDS,
   consentChangeEvent,
   consentCookie,
-  consentOpenEvent,
   hasConsent,
-  openConsentChoices,
   parseConsent,
   setConsent,
   withdrawConsent,
@@ -44,7 +42,19 @@ function installBrowser() {
   };
 }
 
-test("consent is accepted only when the cookie says accepted", () => {
+function installNavigator(gpc: boolean) {
+  const previous = Object.getOwnPropertyDescriptor(globalThis, "navigator");
+  Object.defineProperty(globalThis, "navigator", {
+    configurable: true,
+    enumerable: true,
+    value: { globalPrivacyControl: gpc },
+  });
+  return () => {
+    if (previous) Object.defineProperty(globalThis, "navigator", previous);
+  };
+}
+
+test("tracking is allowed unless the cookie is declined or Global Privacy Control is on", () => {
   assert.equal(parseConsent(null), null);
   assert.equal(parseConsent(""), null);
   assert.equal(parseConsent("yhhc_consent=maybe"), null);
@@ -52,21 +62,40 @@ test("consent is accepted only when the cookie says accepted", () => {
   assert.equal(parseConsent("theme=sage; yhhc_consent=accepted; other=1"), "accepted");
   assert.equal(hasConsent("theme=sage; yhhc_consent=accepted"), true);
   assert.equal(hasConsent("yhhc_consent=declined"), false);
-  assert.equal(hasConsent(null), false);
-  assert.equal(hasConsent(""), false);
+  assert.equal(hasConsent(null), true);
+  assert.equal(hasConsent(""), true);
+  assert.equal(hasConsent("theme=sage"), true);
+  assert.equal(hasConsent("yhhc_consent=accepted", "1"), false);
+  assert.equal(hasConsent("yhhc_consent=declined", "1"), false);
+  assert.equal(hasConsent(null, "1"), false);
+  assert.equal(hasConsent("yhhc_consent=accepted", "0"), true);
   assert.equal(CONSENT_MAX_AGE_SECONDS, 60 * 60 * 24 * 180);
   assert.equal(consentCookie, "yhhc_consent");
 });
 
-test("hasConsent reads the browser cookie when no header is passed", () => {
+test("hasConsent reads the browser cookie and Global Privacy Control", () => {
   const previousDocument = globalThis.document;
-  globalThis.document = { cookie: "yhhc_consent=accepted" } as Document;
+  const restoreNavigator = installNavigator(false);
+  globalThis.document = { cookie: "" } as Document;
   try {
+    assert.equal(hasConsent(), true);
+    globalThis.document = { cookie: "yhhc_consent=accepted" } as Document;
     assert.equal(hasConsent(), true);
     globalThis.document = { cookie: "yhhc_consent=declined" } as Document;
     assert.equal(hasConsent(), false);
+    restoreNavigator();
+    const restoreGpc = installNavigator(true);
+    try {
+      globalThis.document = { cookie: "yhhc_consent=accepted" } as Document;
+      assert.equal(hasConsent(), false);
+      globalThis.document = { cookie: "" } as Document;
+      assert.equal(hasConsent(), false);
+    } finally {
+      restoreGpc();
+    }
   } finally {
     globalThis.document = previousDocument;
+    restoreNavigator();
   }
 });
 
@@ -99,17 +128,6 @@ test("withdrawConsent declines and clears Meta and attribution cookies", () => {
     assert.match(joined, /Max-Age=0/);
     assert.deepEqual(browser.events, [consentChangeEvent]);
     assert.equal(hasConsent(), false);
-  } finally {
-    browser.restore();
-  }
-});
-
-test("Cookie choices asks the banner to open", () => {
-  const browser = installBrowser();
-  try {
-    openConsentChoices();
-    assert.deepEqual(browser.events, [consentOpenEvent]);
-    assert.equal(browser.writes.length, 0);
   } finally {
     browser.restore();
   }

@@ -24,7 +24,7 @@ const sections: LegalSection[] = [
       "Cookies, described in the next section.",
     ],
     after: [
-      "If you accept cookies, Meta also receives your IP address and device details, its cookie IDs, and hashed email, hashed phone, and hashed first name.",
+      "Unless you opt out, Meta also receives your IP address and device details, its cookie IDs, and hashed email, hashed phone, and hashed first name.",
       "Please don't type health details into the forms.",
     ],
   },
@@ -35,17 +35,17 @@ const sections: LegalSection[] = [
       "Replying to you and helping you book.",
       "Sending texts and emails, if you opted in.",
       "Seeing which ads bring requests.",
-      "Ad audiences and measurement, if you accept cookies.",
+      "Ad audiences and measurement, unless you opt out.",
       "Keeping the site secure.",
     ],
   },
   {
     heading: "Cookies and your choice",
     paragraphs: [
-      "The banner offers Accept or Not now. If you choose Not now, or if you haven't chosen, the Meta pixel doesn't load. Nothing is sent to Meta from your browser or from our server.",
-      "If you choose Accept, the pixel loads. It sends page view, funnel page view, request sent, and booking-link click events. Our server sends the request and booking events too.",
-      "The choice cookie, yhhc_consent, lasts 180 days. After you accept, the ad-details cookie lasts up to 90 days.",
-      "The Cookie choices link in the footer lets you change your mind. The site works without cookies.",
+      "Meta tracking is on by default. The pixel sends page view, funnel page view, request sent, and booking-link click events. Our server sends the request and booking events too.",
+      "Privacy choices in the footer lets you opt out of Meta tracking, or opt back in. Opting out stops the pixel in your browser and stops our server from sending events to Meta. It also clears Meta's cookies and our ad-details cookie on this device.",
+      "The choice cookie, yhhc_consent, lasts 180 days. Declined means you opted out. No cookie means tracking stays on. While tracking is on, the ad-details cookie lasts up to 90 days.",
+      "Global Privacy Control counts as an opt-out, and it wins over an accepted cookie.",
     ],
   },
   {
@@ -53,7 +53,7 @@ const sections: LegalSection[] = [
     paragraphs: ["We share information with the services that run this site."],
     bullets: [
       "GoHighLevel, our contact and follow-up system.",
-      "Meta, only after you choose Accept.",
+      "Meta, unless you opt out.",
       "Jane App. Its own page handles booking and payment, under its own policy.",
       "Vercel, which hosts the site.",
     ],
@@ -68,7 +68,7 @@ const sections: LegalSection[] = [
   {
     heading: "Your privacy rights",
     paragraphs: [
-      "You can ask to access, correct, or delete the personal information we have about you. You can opt out of the sale or sharing of personal information, and of targeted advertising. Choosing Not now does that. We won't treat you worse for using these rights.",
+      "You can ask to access, correct, or delete the personal information we have about you. You can opt out of the sale or sharing of personal information, and of targeted advertising, from Privacy choices in the footer. We won't treat you worse for using these rights.",
       "Send a request to the contact email below.",
     ],
   },

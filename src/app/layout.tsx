@@ -1,7 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { headers } from "next/headers";
 import { Suspense, type ReactNode } from "react";
-import { CookieConsent } from "@/components/cookie-consent";
 import { MetaPixel } from "@/components/meta-pixel";
 import { SiteTracking } from "@/components/site-tracking";
 import { theme } from "@/config/theme";
@@ -52,7 +51,6 @@ async function ThemeScope({ children }: { children: ReactNode }) {
     >
       {children}
       <SiteTracking />
-      <CookieConsent />
     </div>
   );
 }

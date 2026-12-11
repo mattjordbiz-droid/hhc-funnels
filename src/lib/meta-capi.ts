@@ -19,6 +19,8 @@ export type CapiEventInput = {
   ip?: string | null;
   userAgent?: string | null;
   cookieHeader?: string | null;
+  /** Sec-GPC header. "1" opts out and wins over an accepted cookie. */
+  gpc?: string | null;
   fbclid?: string | null;
   email?: string | null;
   phone?: string | null;
@@ -161,7 +163,7 @@ function noteMissingToken() {
 }
 
 export async function sendMetaCapi(input: CapiEventInput, fetchImpl: typeof fetch = fetch): Promise<void> {
-  if (!hasConsent(input.cookieHeader ?? null)) return;
+  if (!hasConsent(input.cookieHeader ?? null, input.gpc)) return;
   const pixelId = process.env.NEXT_PUBLIC_META_PIXEL_ID?.trim() ?? "";
   if (!/^\d{5,20}$/.test(pixelId)) return;
   const token = process.env.META_CAPI_TOKEN?.trim() ?? "";

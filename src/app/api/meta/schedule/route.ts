@@ -24,7 +24,8 @@ export async function POST(request: Request) {
   if (!event) return new Response(null, { status: 400 });
 
   const cookie = request.headers.get("cookie");
-  if (!hasConsent(cookie)) return new Response(null, { status: 204 });
+  const gpc = request.headers.get("sec-gpc");
+  if (!hasConsent(cookie, gpc)) return new Response(null, { status: 204 });
   const attribution = attributionFromCookieHeader(cookie);
   await sendMetaCapi({
     eventName: "Schedule",
@@ -39,6 +40,7 @@ export async function POST(request: Request) {
     ip,
     userAgent: request.headers.get("user-agent") ?? "",
     cookieHeader: cookie,
+    gpc,
     fbclid: attribution?.fbclid,
   });
   return new Response(null, { status: 204 });

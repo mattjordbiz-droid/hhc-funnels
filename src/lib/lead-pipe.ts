@@ -280,6 +280,7 @@ export async function sendMetaLead(
     userAgent: string;
     origin: string;
     cookie?: string | null;
+    gpc?: string | null;
     pagePath?: string | null;
     zip?: string | null;
   },
@@ -292,6 +293,7 @@ export async function sendMetaLead(
     ip: request.ip,
     userAgent: request.userAgent,
     cookieHeader: request.cookie,
+    gpc: request.gpc,
     fbclid: lead.attribution.fbclid,
     email: lead.email,
     phone: lead.phone,
@@ -309,6 +311,7 @@ export async function sendMetaStandardEvent(input: {
     userAgent: string;
     origin: string;
     cookie?: string | null;
+    gpc?: string | null;
     pagePath?: string | null;
     fbclid?: string | null;
   };
@@ -321,6 +324,7 @@ export async function sendMetaStandardEvent(input: {
     ip: input.request.ip,
     userAgent: input.request.userAgent,
     cookieHeader: input.request.cookie,
+    gpc: input.request.gpc,
     fbclid: input.request.fbclid,
   });
 }
