@@ -1,5 +1,6 @@
 import { attributionCookie, parseAttribution } from "@/lib/attribution";
 import { deliverLead, parseSafeLead, rateLimit, sendMetaLead, stripHealthFields } from "@/lib/lead-pipe";
+import { readQuizAnswers, saveQuizAnswers } from "@/lib/quiz-answers";
 import { refererPathname } from "@/lib/meta-match";
 
 function clientIp(request: Request) {
@@ -24,6 +25,9 @@ export async function POST(request: Request) {
       { status: 400 },
     );
   }
+
+  // Read the quiz answers before they are stripped from the lead. They only go to saveQuizAnswers.
+  const quizAnswers = readQuizAnswers(body);
 
   const cleaned = body && typeof body === "object" && !Array.isArray(body)
     ? stripHealthFields(body as Record<string, unknown>)
@@ -62,6 +66,13 @@ export async function POST(request: Request) {
     const result = await deliverLead(parsed.lead);
     if (!result.ok) {
       return Response.json({ ok: false, error: result.error }, { status: result.status });
+    }
+    if (quizAnswers) {
+      try {
+        await saveQuizAnswers(quizAnswers, result.contactId ?? null);
+      } catch {
+        console.error("Quiz answers were not saved");
+      }
     }
     const origin = new URL(request.url).origin;
     const record = cleaned as Record<string, unknown>;

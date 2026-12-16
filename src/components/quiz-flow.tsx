@@ -194,6 +194,8 @@ export function QuizFlow({ quiz }: { quiz: QuizConfig }) {
         audience,
         quizComplete: true,
         ctaVersion: idealCtaVersion,
+        funnel: quiz.id,
+        answers,
         eventId,
         attribution: currentAttribution(),
         pagePath: window.location.pathname,
