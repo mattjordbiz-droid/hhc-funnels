@@ -143,3 +143,44 @@ test("concierge copy makes no response-time, 24/7, or emergency-care promise", (
   );
   assert.doesNotMatch(allCopy, /\b(free|complimentary|no obligation|no cost)\b/i);
 });
+
+// Hero drafts for Liz to choose from, previewed with /concierge?hero=a|b|c.
+import { conciergeHeroDrafts, resolveConciergeHero } from "../config/concierge-heroes";
+
+const draftCopy = (d: (typeof conciergeHeroDrafts)[keyof typeof conciergeHeroDrafts]) =>
+  [d.eyebrow, d.title, d.sub, d.cta, d.note, ...d.facts].join("\n");
+
+test("hero drafts resolve only for a, b and c; the default stays the current hero", () => {
+  for (const id of ["a", "b", "c"] as const) assert.equal(resolveConciergeHero(id)?.id, id);
+  assert.equal(resolveConciergeHero(["b"])?.id, "b");
+  for (const v of [undefined, "", "d", "A", "default"]) assert.equal(resolveConciergeHero(v), null, String(v));
+});
+
+test("hero drafts follow the HHC copy rules", () => {
+  for (const d of Object.values(conciergeHeroDrafts)) {
+    const copy = draftCopy(d);
+    assert.doesNotMatch(copy, banned, d.id);
+    assert.doesNotMatch(copy, /\$\d|\bprice|\bcost\b/i, d.id);
+    assert.doesNotMatch(copy, /\b(free|complimentary|no obligation|no cost)\b/i, d.id);
+    assert.doesNotMatch(copy, /\b(team|we|our|ours|us)\b/i, d.id);
+    assert.doesNotMatch(copy, /\b(in[- ]clinic|clinic|waiting room|visit us|come in|in person|in-person|boca|office)\b/i, d.id);
+    assert.doesNotMatch(
+      copy,
+      /24\/7|24 hours|around the clock|anytime|any time|always (available|reachable)|within (an?|one|\d+)\s*(minutes?|hours?|business day)|same[- ]day|respon(d|se) (time|within)|right away|immediately|on[- ]call/i,
+      d.id,
+    );
+    assert.doesNotMatch(copy, /\bcolou?r|optimise|personalise|organised?\b/i, d.id);
+    assert.doesNotMatch(copy, /—|–/);
+    assert.match(d.cta, /introductory call/i, d.id);
+    assert.match(d.note, /Liz Suarez will get to know you and see how she can help\./, d.id);
+    assert.ok(d.facts.length >= 3, d.id);
+  }
+  const titles = Object.values(conciergeHeroDrafts).map((d) => d.title);
+  assert.equal(new Set(titles).size, 3);
+});
+
+test("hero draft photos exist", () => {
+  for (const d of Object.values(conciergeHeroDrafts)) {
+    readFileSync(new URL(`../../public${d.photo.src}`, import.meta.url));
+  }
+});

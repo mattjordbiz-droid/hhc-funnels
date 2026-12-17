@@ -11,6 +11,7 @@ import {
   conciergePageTag,
   conciergeQuizHref,
 } from "@/config/concierge-page";
+import { resolveConciergeHero } from "@/config/concierge-heroes";
 import { liz } from "@/config/site";
 import { theme, type BrandPhoto } from "@/config/theme";
 
@@ -44,45 +45,76 @@ function Eyebrow({ children, light = false }: { children: ReactNode; light?: boo
   );
 }
 
-function Cta({ inverse = false, className, testId }: { inverse?: boolean; className?: string; testId?: string }) {
+function Cta({
+  inverse = false,
+  className,
+  testId,
+  label = conciergeCta,
+}: {
+  inverse?: boolean;
+  className?: string;
+  testId?: string;
+  label?: string;
+}) {
   return (
     <Button asChild size="lg" variant={inverse ? "inverse" : "default"} className={`mx-0 ${className ?? ""}`}>
       <Link href={conciergeQuizHref} data-testid={testId}>
-        {conciergeCta}
+        {label}
       </Link>
     </Button>
   );
 }
 
-export function ConciergeLanding() {
+export function ConciergeLanding({ hero }: { hero?: string | string[] } = {}) {
   // Liz at her laptop, from the studio shoot (portrait crop of CFP04423-2).
   // Replaces the earlier portrait, which read as an in-person visit.
-  const portrait = conciergeHeroPhoto;
+  // ?hero=a|b|c previews a draft hero; anything else keeps the current hero.
+  const draft = resolveConciergeHero(hero);
+  const portrait = draft ? draft.photo : conciergeHeroPhoto;
+  const heroCopy = {
+    eyebrow: draft?.eyebrow ?? concierge.eyebrow,
+    title: draft?.title ?? concierge.title,
+    sub: draft?.sub ?? concierge.sub,
+    cta: draft?.cta ?? conciergeCta,
+    note: draft?.note ?? concierge.heroNote,
+    facts: draft?.facts ?? concierge.heroFacts,
+  };
+  // Draft B leads with the portrait on desktop, so Liz's face carries "being known".
+  const portraitFirst = draft?.id === "b";
 
   return (
     <>
       <MetaViewContent contentName={conciergeContentName} />
       <article data-page-tag={conciergePageTag}>
         {/* Hero */}
-        <section id="hero" className="border-b border-rule/80 bg-surface">
-          <div className={`${shell} grid items-center gap-8 pb-12 pt-8 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16 lg:py-20`}>
-            <div>
-              <Eyebrow>{concierge.eyebrow}</Eyebrow>
+        {/* Hero */}
+        <section id="hero" className="border-b border-rule/80 bg-surface" data-hero-draft={draft?.id ?? "default"}>
+          <div
+            className={`${shell} grid items-center gap-8 pb-12 pt-8 lg:gap-16 lg:py-20 ${
+              portraitFirst ? "lg:grid-cols-[0.9fr_1.1fr]" : "lg:grid-cols-[1.1fr_0.9fr]"
+            }`}
+          >
+            <div className={portraitFirst ? "lg:order-2" : undefined}>
+              <Eyebrow>{heroCopy.eyebrow}</Eyebrow>
               <h1 className="mt-4 max-w-[12em] font-serif text-[2.6rem] font-medium leading-[1.02] tracking-[-0.015em] text-ink sm:text-6xl lg:text-[4.75rem]">
-                {concierge.title}
+                {heroCopy.title}
               </h1>
-              <p className="mt-4 max-w-xl font-serif text-xl leading-snug text-muted lg:text-2xl">{concierge.sub}</p>
+              <p className="mt-4 max-w-xl font-serif text-xl leading-snug text-muted lg:text-2xl">{heroCopy.sub}</p>
               <div id="hero-cta" className="mt-7">
-                <Cta className="w-full sm:w-fit" testId="concierge-hero-cta" />
-                <p className="mt-3 max-w-md text-sm leading-snug text-muted">{concierge.heroNote}</p>
+                <Cta className="w-full sm:w-fit" testId="concierge-hero-cta" label={heroCopy.cta} />
+                <p className="mt-3 max-w-md text-sm leading-snug text-muted">{heroCopy.note}</p>
               </div>
               <ul className="mt-7 flex flex-wrap gap-x-5 gap-y-2 border-t border-rule/80 pt-4 text-xs uppercase tracking-[0.14em] text-muted" aria-label="At a glance">
-                {concierge.heroFacts.map((item) => (
+                {heroCopy.facts.map((item) => (
                   <li key={item}>{item}</li>
                 ))}
               </ul>
             </div>
-            <div className="relative aspect-[4/5] w-full overflow-hidden rounded-media lg:aspect-[4/5]">
+            <div
+              className={`relative aspect-[4/5] w-full overflow-hidden rounded-media lg:aspect-[4/5] ${
+                portraitFirst ? "lg:order-1" : ""
+              }`}
+            >
               <Image
                 src={portrait.src}
                 alt={portrait.alt}
