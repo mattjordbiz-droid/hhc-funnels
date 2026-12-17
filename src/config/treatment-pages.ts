@@ -49,7 +49,7 @@ export type TreatmentPage = {
   finalBody: string;
 };
 
-export const treatmentCta = "Start your 2-minute check";
+export const treatmentCta = "See how we can help";
 
 export const treatmentSteps = [
   {
@@ -118,7 +118,7 @@ export const treatmentPages: Record<TreatmentSlug, TreatmentPage> = {
       "IV vitamin therapy and NAD IV in Boca Raton, FL. Start with a virtual consult with Liz Suarez.",
     eyebrow: "IV Therapy · Physician-overseen care",
     title: "IV therapy in Boca Raton, planned around you.",
-    sub: "IV vitamin therapy and NAD IV, with formulas chosen after a health assessment. Start with a short check, then a virtual consult with Liz Suarez.",
+    sub: "IV vitamin therapy and NAD IV, with formulas chosen after a health assessment. Start with an introductory call so Liz Suarez can get to know you and see how we can help.",
     offersTitle: "IV options at our Boca Raton clinic",
     offers: [
       {
@@ -141,7 +141,7 @@ export const treatmentPages: Record<TreatmentSlug, TreatmentPage> = {
     ],
     whyTitle: "A quick appointment looks at a few numbers. We look at the whole picture.",
     why: whyCommon,
-    ctaNote: "About 2 minutes. One question at a time.",
+    ctaNote: "Introductory call with Liz Suarez. A 2-minute check first.",
     faqs: [
       ...consultFaqs,
       {
@@ -169,7 +169,7 @@ export const treatmentPages: Record<TreatmentSlug, TreatmentPage> = {
       "Comprehensive bloodwork and functional lab testing in Boca Raton, FL, read against optimized ranges. Start with a virtual consult with Liz Suarez.",
     eyebrow: "Comprehensive Bloodwork · Physician-overseen care",
     title: "Comprehensive bloodwork, read against your goals.",
-    sub: "A full panel, read against optimized ranges, so the plan isn't a guess. Start with a short check, then a virtual consult with Liz Suarez.",
+    sub: "A full panel, read against optimized ranges, so the plan isn't a guess. Start with an introductory call so Liz Suarez can get to know you and see how we can help.",
     offersTitle: "What comprehensive bloodwork covers",
     offers: [
       {
@@ -192,7 +192,7 @@ export const treatmentPages: Record<TreatmentSlug, TreatmentPage> = {
     ],
     whyTitle: "A quick appointment looks at a few numbers. We look at the whole picture.",
     why: whyCommon,
-    ctaNote: "About 2 minutes. One question at a time.",
+    ctaNote: "Introductory call with Liz Suarez. A 2-minute check first.",
     faqs: [
       ...consultFaqs,
       {
@@ -216,7 +216,7 @@ export const treatmentPages: Record<TreatmentSlug, TreatmentPage> = {
       "Hormone health and hormone replacement therapy for women in Boca Raton, FL, starting with bloodwork and a virtual consult with Liz Suarez.",
     eyebrow: "Hormone Health · Physician-overseen care",
     title: "Hormone health for women, looked at in full.",
-    sub: "Hormone replacement therapy and hormone support, guided by your history and bloodwork. Start with a short check, then a virtual consult with Liz Suarez.",
+    sub: "Hormone replacement therapy and hormone support, guided by your history and bloodwork. Start with an introductory call so Liz Suarez can get to know you and see how we can help.",
     offersTitle: "How we approach hormone health",
     offers: [
       {
@@ -239,7 +239,7 @@ export const treatmentPages: Record<TreatmentSlug, TreatmentPage> = {
     ],
     whyTitle: "A quick appointment looks at a few numbers. We look at the whole picture.",
     why: whyCommon,
-    ctaNote: "About 2 minutes. One question at a time.",
+    ctaNote: "Introductory call with Liz Suarez. A 2-minute check first.",
     faqs: [
       ...consultFaqs,
       {
@@ -264,7 +264,7 @@ export const treatmentPages: Record<TreatmentSlug, TreatmentPage> = {
     eyebrow: "Medical Weight Loss · Physician-overseen care",
     notice: "For adults 18 and older.",
     title: "Medical weight loss in Boca Raton, built around your week.",
-    sub: "When the diets, the apps, and the classes stopped working, start with the why. A short check, then a virtual consult with Liz Suarez.",
+    sub: "When the diets, the apps, and the classes stopped working, start with the why. Then an introductory call so Liz Suarez can get to know you and see how we can help.",
     offersTitle: "What medical weight loss looks like here",
     offers: [
       {
@@ -287,7 +287,7 @@ export const treatmentPages: Record<TreatmentSlug, TreatmentPage> = {
     ],
     whyTitle: "A quick appointment looks at a few numbers. We look at the whole picture.",
     why: whyCommon,
-    ctaNote: "About 2 minutes. One question at a time. Adults 18 and older.",
+    ctaNote: "Introductory call with Liz Suarez. A 2-minute check first. Adults 18 and older.",
     faqs: [
       ...consultFaqs,
       {
@@ -310,7 +310,7 @@ export const treatmentPages: Record<TreatmentSlug, TreatmentPage> = {
       "Functional lab testing in Boca Raton, FL, including heavy metal, mold exposure, and genetic health testing, read in full context. Start with a virtual consult.",
     eyebrow: "Functional Lab Testing · Physician-overseen care",
     title: "Functional lab testing, read in full context.",
-    sub: "Heavy metal, mold exposure, and genetic health testing, reviewed alongside your history and bloodwork. Start with a short check, then a virtual consult with Liz Suarez.",
+    sub: "Heavy metal, mold exposure, and genetic health testing, reviewed alongside your history and bloodwork. Start with an introductory call so Liz Suarez can get to know you and see how we can help.",
     offersTitle: "Testing we can discuss on your consult",
     offers: [
       {
@@ -333,7 +333,7 @@ export const treatmentPages: Record<TreatmentSlug, TreatmentPage> = {
     ],
     whyTitle: "A quick appointment looks at a few numbers. We look at the whole picture.",
     why: whyCommon,
-    ctaNote: "About 2 minutes. One question at a time.",
+    ctaNote: "Introductory call with Liz Suarez. A 2-minute check first.",
     faqs: [
       ...consultFaqs,
       {

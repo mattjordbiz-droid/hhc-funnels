@@ -6,7 +6,7 @@ import { site } from "@/config/site";
 
 export function StickyCta({
   href,
-  label = site.cta,
+  label = site.landingCta,
   onClick,
 }: {
   href: string;

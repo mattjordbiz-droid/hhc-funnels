@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
-import { concierge, conciergePageTag, conciergePath, conciergeQuizHref } from "../config/concierge-page";
+import { concierge, conciergeCta, conciergePageTag, conciergePath, conciergeQuizHref } from "../config/concierge-page";
 import { ghlUpsertBody, leadTags, parseSafeLead } from "./lead-pipe";
 
 const banned =
@@ -62,4 +62,18 @@ test("a lead that landed on /concierge gets the page-concierge tag", () => {
 test("concierge page is noindex", () => {
   const src = readFileSync(new URL("../app/(site)/concierge/page.tsx", import.meta.url), "utf8");
   assert.match(src, /robots: \{ index: false, follow: false \}/);
+});
+
+test("concierge hero leads with the introductory call and does not show the price", () => {
+  const hero = [concierge.eyebrow, concierge.title, concierge.sub, conciergeCta, concierge.heroNote, ...concierge.heroFacts];
+  for (const s of hero) assert.doesNotMatch(s, /\$\d|\bprice|\bcost/i, s);
+  assert.match(concierge.heroNote, /introductory call/);
+  assert.match(concierge.heroNote, /see how we can help/);
+  // The price stays disclosed further down, with the credit line.
+  assert.match(concierge.faqs.map((f) => f.answer).join("\n"), /The consult is \$150 and virtual\. Your \$150 goes toward any treatment or bloodwork if you move ahead\./);
+  const landing = readFileSync(new URL("../components/concierge-landing.tsx", import.meta.url), "utf8");
+  const start = landing.indexOf('id="hero"');
+  const heroSection = landing.slice(start, landing.indexOf("</section>", start));
+  assert.ok(start >= 0 && heroSection.length > 0);
+  assert.doesNotMatch(heroSection, /consultCost|\$150/);
 });

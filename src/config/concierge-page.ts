@@ -17,7 +17,7 @@ export const conciergeContentName = "concierge";
 /** Same quiz the energy and treatment pages use. The page tag comes from the landing path. */
 export const conciergeQuizHref = "/energy/quiz?angle=energy&audience=neutral&from=concierge";
 
-export const conciergeCta = "Request your private consult";
+export const conciergeCta = "Request an introductory call";
 
 const consultCost = "The consult is $150 and virtual. Your $150 goes toward any treatment or bloodwork if you move ahead.";
 
@@ -28,7 +28,7 @@ export const concierge = {
   eyebrow: "Holistic Health Concierge · Boca Raton",
   title: "Concierge care, built around you.",
   sub: "Personalized, integrative care with Liz Suarez, shaped by your history, your lifestyle, and your goals.",
-  heroNote: `${followUpContactStart()} will contact you to set up your one-on-one video consult.`,
+  heroNote: `Start with an introductory call. ${followUpContactStart()} will get to know you and see how we can help.`,
   consultCost,
   heroFacts: ["One on one with Liz", "Consult by video", "By appointment only", "Clinic in Boca Raton"],
 

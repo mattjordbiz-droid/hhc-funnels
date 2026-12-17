@@ -9,6 +9,13 @@ export const site = {
   contactEmail: "Info@yourholistichealthconcierge.com",
   legalEffective: "December 11, 2026",
   cta: "See if a consult makes sense for you",
+  /**
+   * Landing page hero CTA and sticky bar. Sells the introductory call first;
+   * the $150 consult price is disclosed further down (FAQ, how it begins).
+   */
+  landingCta: "See how we can help",
+  /** Line under the landing page hero CTA. */
+  landingHeroNote: "Introductory call with Liz Suarez. A 2-minute check first.",
   disclaimer:
     "This information isn't medical advice. Plans are determined after a consult. Individual results vary.",
   consult: {

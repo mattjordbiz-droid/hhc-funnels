@@ -65,7 +65,6 @@ export function ConciergeLanding() {
               <div id="hero-cta" className="mt-7">
                 <Cta className="w-full sm:w-fit" testId="concierge-hero-cta" />
                 <p className="mt-3 max-w-md text-sm leading-snug text-muted">{concierge.heroNote}</p>
-                <p className="mt-1.5 max-w-md text-sm leading-snug text-muted">{concierge.consultCost}</p>
               </div>
               <ul className="mt-7 flex flex-wrap gap-x-5 gap-y-2 border-t border-rule/80 pt-4 text-xs uppercase tracking-[0.14em] text-muted" aria-label="At a glance">
                 {concierge.heroFacts.map((item) => (

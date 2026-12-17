@@ -64,11 +64,11 @@ function CtaControl({
     <Button asChild size="lg" variant={inverse ? "inverse" : "default"} className={className}>
       {jane ? (
         <a href={href} data-testid={testId} onClick={(event) => holdJaneNavigation(event, funnel)}>
-          {site.cta}
+          {site.landingCta}
         </a>
       ) : (
         <Link href={href} data-testid={testId}>
-          {site.cta}
+          {site.landingCta}
         </Link>
       )}
     </Button>
@@ -339,7 +339,7 @@ export function LandingPage({ page, variant }: { page: LandingBase; variant: Lan
               </div>
               <div id="hero-cta" className="text-center md:col-start-1 md:row-start-2">
                 <CtaControl href={ctaHref} funnel={funnel} className="w-full sm:w-fit" testId="hero-cta" />
-                <p className="mt-2 text-center text-sm text-muted">About 2 minutes. One question at a time.</p>
+                <p className="mt-2 text-center text-sm text-muted">{site.landingHeroNote}</p>
               </div>
             </div>
           </div>

@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import {
+  treatmentCta,
   treatmentPages,
   treatmentPageTag,
   treatmentQuizHref,
@@ -78,4 +79,19 @@ test("a lead that landed on a treatment page gets that page tag", () => {
   const tags = ghlUpsertBody(parsed.lead, "loc").tags;
   assert.ok(tags.includes("page-iv-therapy"));
   assert.ok(tags.includes("src-google"));
+});
+
+test("treatment page heroes lead with the introductory call and do not show the price", () => {
+  for (const slug of treatmentSlugs) {
+    const page = treatmentPages[slug];
+    for (const s of [page.eyebrow, page.title, page.sub, treatmentCta, page.ctaNote]) {
+      assert.doesNotMatch(s, /\$\d/, slug + ": " + s);
+    }
+    assert.match(page.sub, /introductory call/, slug);
+    // The price stays disclosed in the FAQ, with the credit line.
+    assert.ok(
+      page.faqs.some((f) => f.answer.includes("The consult is $150 and virtual. Your $150 goes toward any treatment or bloodwork if you move ahead.")),
+      slug,
+    );
+  }
 });
