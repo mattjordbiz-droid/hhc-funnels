@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { conciergePath, conciergeQuizHref } from "@/config/concierge-page";
 import { treatmentPages, treatmentQuizHref, type TreatmentSlug } from "@/config/treatment-pages";
 
 const sources: Record<string, { quiz: string; angle: string; audience: string }> = {
@@ -59,11 +60,16 @@ export function HeaderQuizLink() {
   const pathname = usePathname();
   const slug = pathname.replace(/^\//, "").replace(/\/$/, "") as TreatmentSlug;
   const treatment = slug in treatmentPages ? treatmentPages[slug] : null;
+  const onConcierge = pathname.replace(/\/$/, "") === conciergePath;
   const source = treatment
     ? { quiz: treatmentQuizHref(treatment), angle: "", audience: "" }
     : sources[pathname];
-  if (!source) return null;
-  const href = treatment ? source.quiz : `${source.quiz}?angle=${source.angle}&audience=${source.audience}`;
+  if (!source && !onConcierge) return null;
+  const href = onConcierge
+    ? conciergeQuizHref
+    : treatment && source
+      ? source.quiz
+      : `${source?.quiz}?angle=${source?.angle}&audience=${source?.audience}`;
 
   return (
     <Link
