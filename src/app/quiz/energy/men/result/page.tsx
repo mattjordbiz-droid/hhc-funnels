@@ -5,7 +5,7 @@ import { energyMenQuiz } from "@/lib/direct-quizzes";
 
 export const metadata: Metadata = {
   title: "Your energy reset type",
-  description: "Your result, then a $150 virtual consult with Liz Suarez.",
+  description: "Your result, then a $150 virtual consult with Liz Suarez. Your $150 goes toward any treatment or bloodwork if you move ahead.",
   robots: { index: false, follow: false },
 };
 

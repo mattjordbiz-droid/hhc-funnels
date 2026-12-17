@@ -1,3 +1,4 @@
+import { treatmentPageTag } from "@/config/treatment-pages";
 import { sourceTag, type Attribution } from "@/lib/attribution";
 import { sendMetaCapi } from "@/lib/meta-capi";
 import { parseTestArm, armTag, type TestArm } from "@/lib/arm-router";
@@ -155,6 +156,9 @@ export function leadTags(lead: SafeLead) {
   const tags: string[] = [`cta-${lead.ctaVersion}`];
   const page = pageTag(lead.angle, lead.audience);
   if (page) tags.push(page);
+  // Treatment landing pages (Google Search). Tag by the first landing page of the visit.
+  const treatment = treatmentPageTag(lead.attribution.landing_path);
+  if (treatment && !tags.includes(treatment)) tags.push(treatment);
   const source = sourceTag(lead.attribution.utm_source);
   if (source) tags.push(source);
   if (lead.quizComplete) tags.push("quiz-complete");
