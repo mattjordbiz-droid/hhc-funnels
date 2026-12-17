@@ -12,7 +12,15 @@ import {
   conciergeQuizHref,
 } from "@/config/concierge-page";
 import { liz } from "@/config/site";
-import { theme } from "@/config/theme";
+import { theme, type BrandPhoto } from "@/config/theme";
+
+const conciergeHeroPhoto: BrandPhoto = {
+  src: "/photos/liz-laptop.webp",
+  alt: "Liz Suarez working on a laptop",
+  width: 1024,
+  height: 1280,
+  objectPosition: "center 20%",
+};
 
 /**
  * Premium concierge page draft. Editorial layout in the spirit of a private
@@ -47,7 +55,9 @@ function Cta({ inverse = false, className, testId }: { inverse?: boolean; classN
 }
 
 export function ConciergeLanding() {
-  const portrait = theme.photos.waitingRoom;
+  // Liz at her laptop, from the studio shoot (portrait crop of CFP04423-2).
+  // Replaces the earlier portrait, which read as an in-person visit.
+  const portrait = conciergeHeroPhoto;
 
   return (
     <>
@@ -150,7 +160,7 @@ export function ConciergeLanding() {
               <div className="relative aspect-[3/4] overflow-hidden rounded-media">
                 <Image
                   src={theme.photos.stepTablet.src}
-                  alt={theme.photos.stepTablet.alt}
+                  alt="Liz Suarez looking at a tablet"
                   fill
                   loading="lazy"
                   sizes="(min-width: 1024px) 16rem, 50vw"
@@ -160,13 +170,13 @@ export function ConciergeLanding() {
               </div>
               <div className="relative mt-8 aspect-[3/4] overflow-hidden rounded-media">
                 <Image
-                  src={theme.photos.withWoman.src}
-                  alt={theme.photos.withWoman.alt}
+                  src={theme.photos.stepConsult.src}
+                  alt={theme.photos.stepConsult.alt}
                   fill
                   loading="lazy"
                   sizes="(min-width: 1024px) 16rem, 50vw"
                   className="object-cover"
-                  style={{ objectPosition: theme.photos.withWoman.objectPosition }}
+                  style={{ objectPosition: theme.photos.stepConsult.objectPosition }}
                 />
               </div>
             </div>
@@ -192,6 +202,7 @@ export function ConciergeLanding() {
             <div className="self-end">
               <p className="text-base leading-relaxed text-muted lg:text-lg">{concierge.membershipBody}</p>
               <p className="mt-4 border-l-2 border-sage pl-4 font-serif text-xl text-ink lg:text-2xl">{concierge.membershipLine}</p>
+              <p className="mt-4 text-sm leading-snug text-muted">{concierge.membershipNote}</p>
             </div>
           </div>
         </section>

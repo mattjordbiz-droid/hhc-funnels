@@ -6,6 +6,13 @@ import { followUpContactStart } from "@/config/follow-up";
  * medicine homepage Matthew shared. All copy is original and PENDING LIZ'S
  * APPROVAL. Facts come only from yourholistichealthconcierge.com.
  *
+ * v2 (17 Dec 2026): rewritten after Liz's feedback to position the page as
+ * virtual care with direct access to Liz Suarez herself (members get her
+ * direct phone number and can text her), with no team framing and no
+ * come-to-the-clinic framing. Her website does not describe direct phone or
+ * text access, so that claim rests on Liz's own feedback and needs her
+ * confirmation.
+ *
  * Membership prices on Liz's site ($4,500 to $10,500 a month) are deliberately
  * left off. Matthew decides whether to show them.
  */
@@ -21,37 +28,40 @@ export const conciergeCta = "Request an introductory call";
 
 const consultCost = "The consult is $150 and virtual. Your $150 goes toward any treatment or bloodwork if you move ahead.";
 
+/** Direct access is part of the concierge membership, per Liz's feedback. */
+const emergencyNote = "Direct access isn't for emergencies. If you have a medical emergency, call 911.";
+
 export const concierge = {
-  metaTitle: "Private Concierge Care in Boca Raton",
+  metaTitle: "Virtual Concierge Care with Liz Suarez",
   metaDescription:
-    "Personalized, concierge-level care with Liz Suarez in Boca Raton, FL. Start with a virtual consult.",
-  eyebrow: "Holistic Health Concierge · Boca Raton",
-  title: "Concierge care, built around you.",
-  sub: "Personalized, integrative care with Liz Suarez, shaped by your history, your lifestyle, and your goals.",
-  heroNote: `Start with an introductory call. ${followUpContactStart()} will get to know you and see how we can help.`,
+    "Virtual concierge care with Liz Suarez, from wherever you are. Members get her direct phone number. Start with an introductory call.",
+  eyebrow: "Holistic Health Concierge · Virtual care",
+  title: "A personal practitioner, only a text away.",
+  sub: "Virtual concierge care with Liz Suarez, from wherever you are. Meet her by video, and as a member, reach her directly when you need her.",
+  heroNote: `Start with an introductory call. ${followUpContactStart()} will get to know you and see how she can help.`,
   consultCost,
-  heroFacts: ["One on one with Liz", "Consult by video", "By appointment only", "Clinic in Boca Raton"],
+  heroFacts: ["Virtual care", "Consult by video", "One on one with Liz", "Direct access for members"],
 
   pillars: [
     {
-      title: "Care that isn't rushed",
-      body: "Time to go through your history, your routine, and your questions properly.",
+      title: "Direct access to Liz",
+      body: "Members get Liz's direct phone number and can text her when they need her.",
+    },
+    {
+      title: "Virtual care, wherever you are",
+      body: "Meet Liz one on one by video, from home, work, or wherever you happen to be.",
     },
     {
       title: "A plan made for you",
       body: "Your plan is tailored to your health goals, lifestyle, and medical history.",
     },
     {
-      title: "The whole picture",
-      body: "Mind, body, lifestyle, and preventive care, considered together rather than one piece at a time.",
-    },
-    {
       title: "Ongoing support",
-      body: "Guidance and follow-through as your plan moves forward, not a single visit and goodbye.",
+      body: "Guidance and follow-through from Liz as your plan moves forward, not a single call and goodbye.",
     },
   ],
 
-  philosophyEyebrow: "Our philosophy",
+  philosophyEyebrow: "The philosophy",
   philosophyTitle: "Your vitality isn't an accident. It's a deliberate design.",
   philosophyProblems: [
     "Modern healthcare is fragmented and reactive",
@@ -60,10 +70,10 @@ export const concierge = {
     "No accountability for long-term vitality",
   ],
   philosophyBody:
-    "Holistic Health Concierge considers the connection between mind, body, lifestyle, and preventive care, then coordinates wellness strategies, lifestyle support, and integrative care into one plan tailored to your goals.",
+    "Liz looks at the connection between mind, body, lifestyle, and preventive care, then brings wellness strategies, lifestyle support, and integrative care into one plan tailored to your goals.",
 
   includesEyebrow: "Concierge care",
-  includesTitle: "What a concierge relationship can include",
+  includesTitle: "What your care with Liz can include",
   includes: [
     {
       title: "IV and NAD therapy",
@@ -93,30 +103,31 @@ export const concierge = {
   includesNote: "What belongs in your plan is decided with Liz on your consult.",
 
   lizEyebrow: "Your practitioner",
-  lizTitle: "One person who knows your story.",
+  lizTitle: "Liz, directly. One person who knows your story.",
   lizBody:
-    "From your first conversation, you work one on one with Liz Suarez. She takes the time to look at the whole picture, asks about your routine and history, and builds the plan with you.",
+    "From your first conversation, you work one on one with Liz Suarez, by video, from wherever you are. She takes the time to look at the whole picture, asks about your routine and history, and builds the plan with you. If you become a member, you get her direct phone number, so you can text her when you need her.",
 
   membershipEyebrow: "Membership",
-  membershipTitle: "Membership is optional.",
+  membershipTitle: "Membership means direct access to Liz.",
   membershipBody:
-    "Some people choose ongoing concierge-level support. Others prefer individual services without a membership commitment. Both are welcome.",
+    "Members get Liz's direct phone number and can text her when they need her: a personal practitioner, only a text away. Membership is optional. If you prefer individual services without a membership, that's welcome too.",
   membershipLine: "Membership options are discussed on your consult.",
+  membershipNote: emergencyNote,
 
   stepsEyebrow: "Getting started",
   stepsTitle: "How it begins.",
   steps: [
     {
-      title: "Take the 2-minute check",
-      body: "A few plain questions about your routine, your history, and what you want to change.",
+      title: "Request an introductory call",
+      body: "Answer a few plain questions about your routine, your history, and what you want to change. It takes about 2 minutes.",
     },
     {
       title: "Talk with Liz by video",
-      body: `${followUpContactStart()} will contact you to set up your one-on-one video consult. Plan on about an hour.`,
+      body: `${followUpContactStart()} will contact you to set up your one-on-one video consult, from wherever you are. Plan on about an hour.`,
     },
     {
       title: "Decide on your plan together",
-      body: "If you move ahead, your plan is built around your history and labs, with in-clinic visits in Boca Raton.",
+      body: "If you move ahead, Liz builds your plan around your history and labs, and walks you through your options, including membership with direct access to her.",
     },
   ],
 
@@ -124,13 +135,17 @@ export const concierge = {
   faqTitle: "Before you reach out",
   faqs: [
     {
-      question: "What does the consult cost?",
-      answer: consultCost,
+      question: "Is care virtual?",
+      answer:
+        "Yes. Your consult with Liz is one on one by video, from wherever you are. Liz will talk through how the rest of your care works on your consult.",
     },
     {
-      question: "Is the consult virtual?",
-      answer:
-        "Yes. You meet Liz one on one by video. In-clinic visits are in Boca Raton, FL, best within about a three-hour drive.",
+      question: "Will I have direct access to Liz?",
+      answer: `Members get Liz Suarez's direct phone number and can text her when they need her. ${emergencyNote}`,
+    },
+    {
+      question: "What does the consult cost?",
+      answer: consultCost,
     },
     {
       question: "Do I have to join a membership?",
@@ -138,7 +153,7 @@ export const concierge = {
         "No. Membership is completely optional, and individual services are available without a membership commitment. Membership options are discussed on your consult.",
     },
     {
-      question: "What happens after I fill in the check?",
+      question: "What happens after I request an introductory call?",
       answer: `${followUpContactStart()} will contact you about your answers and your virtual consult.`,
     },
     {
@@ -147,7 +162,6 @@ export const concierge = {
     },
   ] satisfies Faq[],
 
-  finalTitle: "Start with your private consult.",
-  finalBody: `Tell us a little about what you're looking for. ${followUpContactStart()} will contact you to set up your virtual consult.`,
+  finalTitle: "Start with an introductory call.",
+  finalBody: `Share a little about what you're looking for. ${followUpContactStart()} will contact you to set up your virtual consult, get to know you, and see how she can help.`,
 } as const;
-
