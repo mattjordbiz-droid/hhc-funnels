@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { followUpContactStepLine } from "@/config/follow-up";
 import { site } from "@/config/site";
 import type { QuizConfig, QuizQuestion } from "@/lib/content";
 import { idealCtaVersion } from "@/lib/ideal-cta";
@@ -366,7 +367,7 @@ export function QuizFlow({ quiz }: { quiz: QuizConfig }) {
             Where should we reach you?
           </h1>
           <p className="mt-3 leading-relaxed text-muted">
-            So we can follow up about your virtual consult. What you share goes to the practice. It isn't sent to advertising platforms.
+            {followUpContactStepLine()}
           </p>
           </div>
           <div className="mt-8 grid gap-5">

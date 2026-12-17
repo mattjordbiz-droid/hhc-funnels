@@ -1,3 +1,5 @@
+import { followUpResultLine } from "@/config/follow-up";
+
 /**
  * Shared direct-quiz engine. Splits stay inactive: nothing here redirects a live funnel.
  * `assignQuizSplit` is the 50/50 option for later. Pages do not call it.
@@ -19,6 +21,7 @@ export const quizResultSteps = [
   { title: "Leave with a personal next step" },
 ] as const;
 
+export const quizFollowUpLine = followUpResultLine;
 export const quizInClinicLine = "In-clinic care is in Boca Raton if you move ahead.";
 export const quizWhyBook = "Every consult is one on one with Liz.";
 export const quizBookCta = "Book my consult with Liz";

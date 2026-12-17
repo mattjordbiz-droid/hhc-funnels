@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import { JaneBookingBlock } from "@/components/jane-book-link";
 import { WhyThisWorks } from "@/components/why-this-works";
 import { Button } from "@/components/ui/button";
+import { followUpResultLine } from "@/config/follow-up";
 import { site } from "@/config/site";
 import type { QuizConfig } from "@/lib/content";
 import { buildSummary, travelChoice } from "@/lib/quiz";
@@ -100,6 +101,10 @@ export function ResultView({ quiz }: { quiz: QuizConfig }) {
               You said you might be able to get to Boca Raton. Treatment visits are in person there, so it&apos;s worth picturing the drive before you book.
             </p>
           ) : null}
+          <section data-testid="result-follow-up" className="mt-10">
+            <h2 className="font-serif text-3xl">What happens next</h2>
+            <p className="mt-4 text-lg leading-relaxed text-muted">{followUpResultLine()}</p>
+          </section>
           <section data-testid="result-price" className="mt-10 rounded-card bg-sage-deep px-6 py-7 text-cream sm:px-8">
             <p className="text-[0.72rem] font-semibold uppercase tracking-[0.16em] text-cream/70">Virtual consult</p>
             <p className="mt-3 font-serif text-5xl">{site.consult.price}</p>

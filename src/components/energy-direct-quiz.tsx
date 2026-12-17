@@ -1,5 +1,6 @@
 "use client";
 
+import { followUpDirectContactStepLine } from "@/config/follow-up";
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState, type FormEvent } from "react";
@@ -287,7 +288,7 @@ export function DirectQuizFlow({ quiz }: { quiz: DirectQuiz }) {
           </button>
           <h2 className="mt-3 font-serif text-[1.85rem] leading-tight tracking-[-0.02em]">Your result is ready</h2>
           <p className="mt-2 text-base leading-snug text-muted">
-            Add your name and how to reach you. Then we'll show your type.
+            {followUpDirectContactStepLine()}
           </p>
           <div className="mt-5 grid gap-4">
             <div className="grid gap-2">

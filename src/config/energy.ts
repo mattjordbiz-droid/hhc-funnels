@@ -1,3 +1,4 @@
+import { followUpLandingStepLine } from "@/config/follow-up";
 import type { LandingBase, LandingVariant, QuizConfig, QuizOption } from "@/lib/content";
 import { howItWorks, sharedFaqs } from "@/config/site";
 
@@ -137,7 +138,7 @@ export const energyQuiz: QuizConfig = {
   ],
 };
 
-const stepTwo = "One-on-one with Liz, by video.";
+const stepTwo = followUpLandingStepLine();
 
 const costFaq = {
   question: "What does the consult cost?",

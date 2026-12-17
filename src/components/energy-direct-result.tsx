@@ -10,6 +10,7 @@ import { Button } from "@/components/ui/button";
 import { site } from "@/config/site";
 import {
   quizBookCta,
+  quizFollowUpLine,
   quizInClinicLine,
   quizLizIntro,
   quizPractitionerName,
@@ -200,6 +201,7 @@ export function DirectQuizResult({ quiz }: { quiz: DirectQuiz }) {
 
       <section className="mt-10">
         <h2 className="font-serif text-3xl leading-tight tracking-[-0.02em]">What your first step looks like</h2>
+        <p data-testid="result-follow-up" className="mt-3 text-base leading-snug text-muted">{quizFollowUpLine()}</p>
         <ol className="mt-4 grid gap-3 md:grid-cols-3">
           {quizResultSteps.map((step, index) => (
             <li key={step.title} className="rounded-card border border-line bg-paper p-4">

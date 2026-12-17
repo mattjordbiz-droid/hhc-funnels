@@ -1,3 +1,4 @@
+import { followUpLandingStepLine } from "@/config/follow-up";
 import type { Faq } from "@/lib/content";
 
 export const site = {
@@ -61,7 +62,7 @@ export const howItWorks = [
   },
   {
     title: "Book your virtual consult",
-    body: "One-on-one with Liz, by video.",
+    body: followUpLandingStepLine(),
   },
   {
     title: "Get your physician-overseen plan",
