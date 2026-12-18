@@ -19,7 +19,7 @@ const sections: LegalSection[] = [
     paragraphs: ["Here's what the site can collect when you use it."],
     bullets: [
       "Form fields: first name, email, mobile number, and whether you opt in to texts and emails.",
-      "Quiz answers. They stay in your browser for the visit. The server checks them, and it doesn't save them or forward them. For some quizzes, a general result-type label is kept with your contact details.",
+      "Quiz answers. Your quiz answers are sent with your request and stored with your lead, so Liz Suarez can review them before she contacts you. They are not sent to Meta or Google. For some quizzes, a general result-type label is kept with your contact details.",
       "Ad and link details, including UTMs, Meta or Google click IDs, and the landing page you opened.",
       "Cookies, described in the next section.",
     ],

@@ -1,5 +1,5 @@
 import type { Faq } from "@/lib/content";
-import { followUpLandingStepLine } from "@/config/follow-up";
+import { followUpContactStart } from "@/config/follow-up";
 
 /**
  * Google Search treatment landing pages (draft, 17 Dec 2026).
@@ -9,6 +9,11 @@ import { followUpLandingStepLine } from "@/config/follow-up";
  * (no drug names), and generic hormone health / hormone replacement therapy
  * (no named hormones). Every page names a treatment, so all copy here is
  * PENDING LIZ'S APPROVAL. Keep these pages out of Meta ads.
+ *
+ * Launch pass (18 Dec 2026): same editorial design as /concierge, hero sells
+ * the introductory call with no price, one-on-one virtual care with Liz
+ * Suarez, no "we" framing, and Boca Raton only where IV therapy is given in
+ * person.
  *
  * Never mention: stem cells, exosomes, PRP, peptides, GLP-1 or other drug
  * names, methylene blue, CBD, chelation, Plaquex, EBOO, ozone, disease names.
@@ -37,32 +42,42 @@ export type TreatmentPage = {
   notice?: string;
   title: string;
   sub: string;
+  heroFacts: string[];
+  offersEyebrow: string;
   offersTitle: string;
   offers: { title: string; body: string }[];
   approachTitle: string;
   approach: string[];
   whyTitle: string;
   why: { title: string; body: string }[];
-  ctaNote: string;
+  lizBody: string;
   faqs: Faq[];
   finalTitle: string;
   finalBody: string;
 };
 
-export const treatmentCta = "See how we can help";
+export const treatmentCta = "Request an introductory call";
+
+export const treatmentHeroNote = `Start with an introductory call. ${followUpContactStart()} will get to know you and see how she can help.`;
+
+export const treatmentConsultCost =
+  "The consult is $150 and virtual. Your $150 goes toward any treatment or bloodwork if you move ahead.";
+
+export const treatmentStepsEyebrow = "Getting started";
+export const treatmentStepsTitle = "How it begins.";
 
 export const treatmentSteps = [
   {
-    title: "Take the 2-minute check",
-    body: "A few plain questions about your routine, your history, and what you want to change.",
+    title: "Request an introductory call",
+    body: "Answer a few plain questions about your routine, your history, and what you want to change. It takes about 2 minutes.",
   },
   {
     title: "Talk with Liz by video",
-    body: followUpLandingStepLine(),
+    body: `${followUpContactStart()} will contact you to set up your one-on-one video consult, from wherever you are. Plan on about an hour.`,
   },
   {
-    title: "Get your physician-overseen plan",
-    body: "If you move ahead, your plan is built around your history and labs, with in-clinic visits in Boca Raton.",
+    title: "Decide on your plan together",
+    body: "If you move ahead, Liz builds your plan around your history and labs, and walks you through your options.",
   },
 ] as const;
 
@@ -70,12 +85,11 @@ const consultFaqs: Faq[] = [
   {
     question: "Is the consult virtual?",
     answer:
-      "Yes. You meet Liz one on one by video. In-clinic visits are in Boca Raton, FL, best within about a three-hour drive.",
+      "Yes. Your first step is a virtual introductory call, and your consult with Liz is one on one by video, from wherever you are.",
   },
   {
     question: "What does the consult cost?",
-    answer:
-      "The consult is $150 and virtual. Your $150 goes toward any treatment or bloodwork if you move ahead.",
+    answer: treatmentConsultCost,
   },
   {
     question: "How long is it?",
@@ -106,6 +120,13 @@ const whyCommon = [
   },
 ];
 
+const whyTitle = "A quick appointment looks at a few numbers. Liz looks at the whole picture.";
+
+const virtualFacts = ["Virtual introductory call", "Consult by video", "One on one with Liz"];
+
+const lizIntro =
+  "From your first conversation, you work one on one with Liz Suarez, by video, from wherever you are. She takes the time to look at your routine and history, and builds the plan with you.";
+
 export const treatmentPages: Record<TreatmentSlug, TreatmentPage> = {
   "iv-therapy": {
     slug: "iv-therapy",
@@ -115,11 +136,13 @@ export const treatmentPages: Record<TreatmentSlug, TreatmentPage> = {
     quiz: "energy",
     metaTitle: "IV Therapy in Boca Raton",
     metaDescription:
-      "IV vitamin therapy and NAD IV in Boca Raton, FL. Start with a virtual consult with Liz Suarez.",
-    eyebrow: "IV Therapy · Physician-overseen care",
+      "IV vitamin therapy and NAD IV in Boca Raton, FL. Start with a virtual introductory call with Liz Suarez.",
+    eyebrow: "IV Therapy · One on one with Liz Suarez",
     title: "IV therapy in Boca Raton, planned around you.",
-    sub: "IV vitamin therapy and NAD IV, with formulas chosen after a health assessment. Start with an introductory call so Liz Suarez can get to know you and see how we can help.",
-    offersTitle: "IV options at our Boca Raton clinic",
+    sub: "IV vitamin therapy and NAD IV, with formulas chosen after a health assessment. Your first step is a virtual introductory call with Liz Suarez.",
+    heroFacts: ["Virtual introductory call", "One on one with Liz", "IV visits in Boca Raton"],
+    offersEyebrow: "IV therapy",
+    offersTitle: "IV options Liz can discuss with you",
     offers: [
       {
         title: "IV vitamin therapy",
@@ -137,16 +160,17 @@ export const treatmentPages: Record<TreatmentSlug, TreatmentPage> = {
     approachTitle: "Start with the why, not a drip.",
     approach: [
       "Many people look at IV therapy when energy, recovery, or hydration feel off.",
-      "A quick IV visit can help for a day. We start by asking what's behind how you feel, with your history and, when it makes sense, bloodwork. Then we decide together whether IV therapy belongs in your plan.",
+      "A quick IV visit can help for a day. Liz starts by asking what's behind how you feel, with your history and, when it makes sense, bloodwork. Then you decide together whether IV therapy belongs in your plan.",
     ],
-    whyTitle: "A quick appointment looks at a few numbers. We look at the whole picture.",
+    whyTitle,
     why: whyCommon,
-    ctaNote: "Introductory call with Liz Suarez. A 2-minute check first.",
+    lizBody: lizIntro,
     faqs: [
       ...consultFaqs,
       {
         question: "Where does IV therapy happen?",
-        answer: "In person at our clinic in Boca Raton, FL, if you and Liz decide it fits your plan.",
+        answer:
+          "In person in Boca Raton, FL, if you and Liz decide it fits your plan. Your first step is a virtual introductory call.",
       },
       {
         question: "How is the IV formula chosen?",
@@ -154,8 +178,8 @@ export const treatmentPages: Record<TreatmentSlug, TreatmentPage> = {
           "It starts with a health assessment. Liz reviews your history and goals, and formulas are customized from there.",
       },
     ],
-    finalTitle: "Thinking about IV therapy? Start with a conversation.",
-    finalBody: "See if a consult makes sense. About two minutes.",
+    finalTitle: "Thinking about IV therapy? Start with an introductory call.",
+    finalBody: "Share a little about what you're looking for. Liz Suarez will get to know you and see how she can help.",
   },
 
   bloodwork: {
@@ -164,12 +188,14 @@ export const treatmentPages: Record<TreatmentSlug, TreatmentPage> = {
     pageTag: "page-bloodwork",
     contentName: "treatment-bloodwork",
     quiz: "energy",
-    metaTitle: "Comprehensive Bloodwork in Boca Raton",
+    metaTitle: "Comprehensive Bloodwork with Liz Suarez",
     metaDescription:
-      "Comprehensive bloodwork and functional lab testing in Boca Raton, FL, read against optimized ranges. Start with a virtual consult with Liz Suarez.",
-    eyebrow: "Comprehensive Bloodwork · Physician-overseen care",
+      "Comprehensive bloodwork and functional lab testing, read against optimized ranges. Start with a virtual introductory call with Liz Suarez.",
+    eyebrow: "Comprehensive Bloodwork · One on one with Liz Suarez",
     title: "Comprehensive bloodwork, read against your goals.",
-    sub: "A full panel, read against optimized ranges, so the plan isn't a guess. Start with an introductory call so Liz Suarez can get to know you and see how we can help.",
+    sub: "A full panel, read against optimized ranges, so the plan isn't a guess. Start with a virtual introductory call with Liz Suarez.",
+    heroFacts: virtualFacts,
+    offersEyebrow: "Bloodwork",
     offersTitle: "What comprehensive bloodwork covers",
     offers: [
       {
@@ -190,9 +216,9 @@ export const treatmentPages: Record<TreatmentSlug, TreatmentPage> = {
       "Some people are told their labs were normal and still don't feel like themselves.",
       "Liz looks at your history, your routine, and your labs together, so the next step is based on the whole picture.",
     ],
-    whyTitle: "A quick appointment looks at a few numbers. We look at the whole picture.",
+    whyTitle,
     why: whyCommon,
-    ctaNote: "Introductory call with Liz Suarez. A 2-minute check first.",
+    lizBody: lizIntro,
     faqs: [
       ...consultFaqs,
       {
@@ -201,8 +227,8 @@ export const treatmentPages: Record<TreatmentSlug, TreatmentPage> = {
           "No. Labs are ordered only if they make sense for you, and they're billed based on what's needed.",
       },
     ],
-    finalTitle: "Want your labs read in full context? Start with a conversation.",
-    finalBody: "See if a consult makes sense. About two minutes.",
+    finalTitle: "Want your labs read in full context? Start with an introductory call.",
+    finalBody: "Share a little about what you're looking for. Liz Suarez will get to know you and see how she can help.",
   },
 
   "hormone-health": {
@@ -211,13 +237,15 @@ export const treatmentPages: Record<TreatmentSlug, TreatmentPage> = {
     pageTag: "page-hormone-health",
     contentName: "treatment-hormone-health",
     quiz: "energy",
-    metaTitle: "Hormone Health for Women in Boca Raton",
+    metaTitle: "Hormone Health for Women with Liz Suarez",
     metaDescription:
-      "Hormone health and hormone replacement therapy for women in Boca Raton, FL, starting with bloodwork and a virtual consult with Liz Suarez.",
-    eyebrow: "Hormone Health · Physician-overseen care",
+      "Hormone health and hormone replacement therapy for women, starting with bloodwork and a virtual introductory call with Liz Suarez.",
+    eyebrow: "Hormone Health · One on one with Liz Suarez",
     title: "Hormone health for women, looked at in full.",
-    sub: "Hormone replacement therapy and hormone support, guided by your history and bloodwork. Start with an introductory call so Liz Suarez can get to know you and see how we can help.",
-    offersTitle: "How we approach hormone health",
+    sub: "Hormone replacement therapy and hormone support, guided by your history and bloodwork. Start with a virtual introductory call with Liz Suarez.",
+    heroFacts: virtualFacts,
+    offersEyebrow: "Hormone health",
+    offersTitle: "How Liz approaches hormone health",
     offers: [
       {
         title: "Hormone bloodwork",
@@ -237,9 +265,9 @@ export const treatmentPages: Record<TreatmentSlug, TreatmentPage> = {
       "Changes in sleep, energy, mood, or weight can have more than one cause, and hormones are one part of the picture.",
       "Liz starts with your full history and labs, then builds one plan around what's behind how you feel.",
     ],
-    whyTitle: "A quick appointment looks at a few numbers. We look at the whole picture.",
+    whyTitle,
     why: whyCommon,
-    ctaNote: "Introductory call with Liz Suarez. A 2-minute check first.",
+    lizBody: lizIntro,
     faqs: [
       ...consultFaqs,
       {
@@ -248,8 +276,8 @@ export const treatmentPages: Record<TreatmentSlug, TreatmentPage> = {
           "Not automatically. The consult is a one-on-one conversation about your history and goals. Any care plan is decided with physician oversight.",
       },
     ],
-    finalTitle: "Want your hormone health looked at in full? Start with a conversation.",
-    finalBody: "See if a consult makes sense. About two minutes.",
+    finalTitle: "Want your hormone health looked at in full? Start with an introductory call.",
+    finalBody: "Share a little about what you're looking for. Liz Suarez will get to know you and see how she can help.",
   },
 
   "medical-weight-loss": {
@@ -258,18 +286,20 @@ export const treatmentPages: Record<TreatmentSlug, TreatmentPage> = {
     pageTag: "page-medical-weight-loss",
     contentName: "treatment-medical-weight-loss",
     quiz: "weight-loss",
-    metaTitle: "Medical Weight Loss in Boca Raton",
+    metaTitle: "Medical Weight Loss with Liz Suarez",
     metaDescription:
-      "Medical weight loss in Boca Raton, FL, with physician-overseen care from Liz Suarez. For adults 18 and older. Start with a 2-minute check.",
-    eyebrow: "Medical Weight Loss · Physician-overseen care",
+      "Medical weight loss with physician-overseen care from Liz Suarez. For adults 18 and older. Start with a virtual introductory call.",
+    eyebrow: "Medical Weight Loss · One on one with Liz Suarez",
     notice: "For adults 18 and older.",
-    title: "Medical weight loss in Boca Raton, built around your week.",
-    sub: "When the diets, the apps, and the classes stopped working, start with the why. Then an introductory call so Liz Suarez can get to know you and see how we can help.",
-    offersTitle: "What medical weight loss looks like here",
+    title: "Medical weight loss, built around your week.",
+    sub: "When the diets, the apps, and the classes stopped working, start with the why. Then a virtual introductory call so Liz Suarez can get to know you.",
+    heroFacts: virtualFacts,
+    offersEyebrow: "Medical weight loss",
+    offersTitle: "What medical weight loss looks like with Liz",
     offers: [
       {
         title: "A medically supervised plan",
-        body: "Liz looks at history, routine, sleep, stress, and labs if they make sense. The plan may combine nutrition, lifestyle, and in-clinic care.",
+        body: "Liz looks at history, routine, sleep, stress, and labs if they make sense. The plan may combine nutrition, lifestyle, and care decided with physician oversight.",
       },
       {
         title: "Comprehensive bloodwork",
@@ -285,18 +315,19 @@ export const treatmentPages: Record<TreatmentSlug, TreatmentPage> = {
       "You've done the diets, the apps, and the classes. It worked for a while, then the effort stopped showing.",
       "What your doctor calls normal isn't optimal. Liz looks at the whole picture, including why the last plan stopped working.",
     ],
-    whyTitle: "A quick appointment looks at a few numbers. We look at the whole picture.",
+    whyTitle,
     why: whyCommon,
-    ctaNote: "Introductory call with Liz Suarez. A 2-minute check first. Adults 18 and older.",
+    lizBody: lizIntro,
     faqs: [
       ...consultFaqs,
       {
         question: "Is there an age requirement?",
-        answer: "Yes. Adults 18 and older. Under 18, we stop before any contact details.",
+        answer: "Yes. Adults 18 and older. Under 18, the check stops before any contact details.",
       },
     ],
-    finalTitle: "If nothing has changed, start with a real conversation.",
-    finalBody: "See if a consult makes sense. About two minutes. Adults 18 and older.",
+    finalTitle: "If nothing has changed, start with an introductory call.",
+    finalBody:
+      "Share a little about what you're looking for. Liz Suarez will get to know you and see how she can help. Adults 18 and older.",
   },
 
   "lab-testing": {
@@ -305,13 +336,15 @@ export const treatmentPages: Record<TreatmentSlug, TreatmentPage> = {
     pageTag: "page-lab-testing",
     contentName: "treatment-lab-testing",
     quiz: "energy",
-    metaTitle: "Functional Lab Testing in Boca Raton",
+    metaTitle: "Functional Lab Testing with Liz Suarez",
     metaDescription:
-      "Functional lab testing in Boca Raton, FL, including heavy metal, mold exposure, and genetic health testing, read in full context. Start with a virtual consult.",
-    eyebrow: "Functional Lab Testing · Physician-overseen care",
+      "Functional lab testing, including heavy metal, mold exposure, and genetic health testing, read in full context. Start with a virtual introductory call with Liz Suarez.",
+    eyebrow: "Functional Lab Testing · One on one with Liz Suarez",
     title: "Functional lab testing, read in full context.",
-    sub: "Heavy metal, mold exposure, and genetic health testing, reviewed alongside your history and bloodwork. Start with an introductory call so Liz Suarez can get to know you and see how we can help.",
-    offersTitle: "Testing we can discuss on your consult",
+    sub: "Heavy metal, mold exposure, and genetic health testing, reviewed alongside your history and bloodwork. Start with a virtual introductory call with Liz Suarez.",
+    heroFacts: virtualFacts,
+    offersEyebrow: "Lab testing",
+    offersTitle: "Testing Liz can discuss on your consult",
     offers: [
       {
         title: "Heavy metal testing",
@@ -331,9 +364,9 @@ export const treatmentPages: Record<TreatmentSlug, TreatmentPage> = {
       "Liz recommends testing based on your health history and goals, then reads the results alongside your routine and bloodwork.",
       "The goal is one clear next step, not a stack of reports.",
     ],
-    whyTitle: "A quick appointment looks at a few numbers. We look at the whole picture.",
+    whyTitle,
     why: whyCommon,
-    ctaNote: "Introductory call with Liz Suarez. A 2-minute check first.",
+    lizBody: lizIntro,
     faqs: [
       ...consultFaqs,
       {
@@ -341,8 +374,8 @@ export const treatmentPages: Record<TreatmentSlug, TreatmentPage> = {
         answer: "Only the ones that make sense for you. Liz recommends testing after reviewing your history.",
       },
     ],
-    finalTitle: "Wondering which tests make sense? Start with a conversation.",
-    finalBody: "See if a consult makes sense. About two minutes.",
+    finalTitle: "Wondering which tests make sense? Start with an introductory call.",
+    finalBody: "Share a little about what you're looking for. Liz Suarez will get to know you and see how she can help.",
   },
 };
 

@@ -13,6 +13,8 @@ import { followUpContactStart } from "@/config/follow-up";
  * text access, so that claim rests on Liz's own feedback and needs her
  * confirmation.
  *
+ * 18 Dec 2026: Draft A hero locked in as the only hero ("A personal practitioner, only a text away.").
+ *
  * Membership prices on Liz's site ($4,500 to $10,500 a month) are deliberately
  * left off. Matthew decides whether to show them.
  */
@@ -37,10 +39,10 @@ export const concierge = {
     "Virtual concierge care with Liz Suarez, from wherever you are. Members get her direct phone number. Start with an introductory call.",
   eyebrow: "Holistic Health Concierge · Virtual care",
   title: "A personal practitioner, only a text away.",
-  sub: "Virtual concierge care with Liz Suarez, from wherever you are. Meet her by video, and as a member, reach her directly when you need her.",
+  sub: "Members get Liz Suarez's direct phone number and can text her when they need her. Virtual concierge care, from wherever you are.",
   heroNote: `Start with an introductory call. ${followUpContactStart()} will get to know you and see how she can help.`,
   consultCost,
-  heroFacts: ["Virtual care", "Consult by video", "One on one with Liz", "Direct access for members"],
+  heroFacts: ["Direct access for members", "Text Liz when you need her", "Consult by video", "One on one with Liz"],
 
   pillars: [
     {

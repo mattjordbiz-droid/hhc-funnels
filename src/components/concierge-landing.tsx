@@ -11,7 +11,6 @@ import {
   conciergePageTag,
   conciergeQuizHref,
 } from "@/config/concierge-page";
-import { resolveConciergeHero } from "@/config/concierge-heroes";
 import { liz } from "@/config/site";
 import { theme, type BrandPhoto } from "@/config/theme";
 
@@ -65,56 +64,35 @@ function Cta({
   );
 }
 
-export function ConciergeLanding({ hero }: { hero?: string | string[] } = {}) {
+export function ConciergeLanding() {
   // Liz at her laptop, from the studio shoot (portrait crop of CFP04423-2).
   // Replaces the earlier portrait, which read as an in-person visit.
-  // ?hero=a|b|c previews a draft hero; anything else keeps the current hero.
-  const draft = resolveConciergeHero(hero);
-  const portrait = draft ? draft.photo : conciergeHeroPhoto;
-  const heroCopy = {
-    eyebrow: draft?.eyebrow ?? concierge.eyebrow,
-    title: draft?.title ?? concierge.title,
-    sub: draft?.sub ?? concierge.sub,
-    cta: draft?.cta ?? conciergeCta,
-    note: draft?.note ?? concierge.heroNote,
-    facts: draft?.facts ?? concierge.heroFacts,
-  };
-  // Draft B leads with the portrait on desktop, so Liz's face carries "being known".
-  const portraitFirst = draft?.id === "b";
+  const portrait = conciergeHeroPhoto;
 
   return (
     <>
       <MetaViewContent contentName={conciergeContentName} />
       <article data-page-tag={conciergePageTag}>
         {/* Hero */}
-        {/* Hero */}
-        <section id="hero" className="border-b border-rule/80 bg-surface" data-hero-draft={draft?.id ?? "default"}>
-          <div
-            className={`${shell} grid items-center gap-8 pb-12 pt-8 lg:gap-16 lg:py-20 ${
-              portraitFirst ? "lg:grid-cols-[0.9fr_1.1fr]" : "lg:grid-cols-[1.1fr_0.9fr]"
-            }`}
-          >
-            <div className={portraitFirst ? "lg:order-2" : undefined}>
-              <Eyebrow>{heroCopy.eyebrow}</Eyebrow>
+        <section id="hero" className="border-b border-rule/80 bg-surface">
+          <div className={`${shell} grid items-center gap-8 pb-12 pt-8 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16 lg:py-20`}>
+            <div>
+              <Eyebrow>{concierge.eyebrow}</Eyebrow>
               <h1 className="mt-4 max-w-[12em] font-serif text-[2.6rem] font-medium leading-[1.02] tracking-[-0.015em] text-ink sm:text-6xl lg:text-[4.75rem]">
-                {heroCopy.title}
+                {concierge.title}
               </h1>
-              <p className="mt-4 max-w-xl font-serif text-xl leading-snug text-muted lg:text-2xl">{heroCopy.sub}</p>
+              <p className="mt-4 max-w-xl font-serif text-xl leading-snug text-muted lg:text-2xl">{concierge.sub}</p>
               <div id="hero-cta" className="mt-7">
-                <Cta className="w-full sm:w-fit" testId="concierge-hero-cta" label={heroCopy.cta} />
-                <p className="mt-3 max-w-md text-sm leading-snug text-muted">{heroCopy.note}</p>
+                <Cta className="w-full sm:w-fit" testId="concierge-hero-cta" />
+                <p className="mt-3 max-w-md text-sm leading-snug text-muted">{concierge.heroNote}</p>
               </div>
               <ul className="mt-7 flex flex-wrap gap-x-5 gap-y-2 border-t border-rule/80 pt-4 text-xs uppercase tracking-[0.14em] text-muted" aria-label="At a glance">
-                {heroCopy.facts.map((item) => (
+                {concierge.heroFacts.map((item) => (
                   <li key={item}>{item}</li>
                 ))}
               </ul>
             </div>
-            <div
-              className={`relative aspect-[4/5] w-full overflow-hidden rounded-media lg:aspect-[4/5] ${
-                portraitFirst ? "lg:order-1" : ""
-              }`}
-            >
+            <div className="relative aspect-[4/5] w-full overflow-hidden rounded-media lg:aspect-[4/5]">
               <Image
                 src={portrait.src}
                 alt={portrait.alt}
@@ -295,7 +273,7 @@ export function ConciergeLanding({ hero }: { hero?: string | string[] } = {}) {
           </div>
         </section>
       </article>
-      <StickyCta href={conciergeQuizHref} label={conciergeCta} />
+      <StickyCta href={conciergeQuizHref} />
     </>
   );
 }
