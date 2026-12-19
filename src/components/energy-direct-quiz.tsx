@@ -131,7 +131,7 @@ export function DirectQuizFlow({ quiz }: { quiz: DirectQuiz }) {
     if (Object.keys(errors).length > 0) return;
     const outcome = scoreDirectQuiz(quiz, answers);
     if (!outcome) {
-      setFormError("Please answer each question, then we'll show your type.");
+      setFormError("Please answer each question, then your type will show.");
       setStep(quiz.questions.findIndex((item) => !answers[item.id]));
       return;
     }
@@ -165,7 +165,7 @@ export function DirectQuizFlow({ quiz }: { quiz: DirectQuiz }) {
     const delivery = (await posted.json().catch(() => null)) as { ok?: boolean; error?: string } | null;
     if (!posted.ok || !delivery?.ok) {
       setPending(false);
-      setFormError(delivery?.error || "We couldn't send that just now. Please try again.");
+      setFormError(delivery?.error || "That didn't send just now. Please try again.");
       return;
     }
     void trackQuizComplete();
@@ -357,7 +357,7 @@ export function DirectQuizFlow({ quiz }: { quiz: DirectQuiz }) {
               </Label>
             </div>
             <p className="text-sm leading-relaxed text-muted">
-              Your details go to the practice so we can follow up about your consult. They aren't sent to advertising
+              Your details go to the practice so Liz can follow up about your consult. They aren't sent to advertising
               platforms.{" "}
               <Link href="/privacy" className="font-medium text-sage underline-offset-4 hover:underline">
                 Privacy policy

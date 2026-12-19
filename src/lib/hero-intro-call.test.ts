@@ -11,7 +11,7 @@ test("funnel landing hero CTA and note sell the introductory call without a pric
     assert.doesNotMatch(s, /\$\d/, s);
     assert.doesNotMatch(s, noFree, s);
   }
-  assert.match(site.landingCta, /see how we can help/i);
+  assert.match(site.landingCta, /see how liz can help/i);
   assert.match(site.landingHeroNote, /introductory call/i);
   const landing = read("../components/landing-page.tsx");
   assert.match(landing, /\{site\.landingHeroNote\}/);

@@ -91,7 +91,7 @@ export async function POST(request: Request) {
   } catch {
     console.error("Lead route failed");
     return Response.json(
-      { ok: false, error: "We couldn't send that just now. Please try again." },
+      { ok: false, error: "That didn't send just now. Please try again." },
       { status: 500 },
     );
   }

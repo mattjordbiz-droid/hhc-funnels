@@ -6,7 +6,7 @@ import { absoluteUrl, noindexRobots } from "@/lib/indexing";
 export const metadata: Metadata = {
   title: { absolute: "Holistic Health Concierge" },
   description:
-    "Physician-overseen care for energy and weight. Start with a virtual consult. Treatment is in person in Boca Raton, Florida.",
+    "Virtual, one-on-one care with Liz Suarez for energy and weight. Start with a virtual consult, from wherever you are.",
   robots: noindexRobots,
   alternates: { canonical: absoluteUrl("/") },
 };
@@ -16,13 +16,13 @@ export default function HomePage() {
     <article>
       <section className="mx-auto w-full max-w-6xl px-5 pb-16 pt-12 sm:px-8 md:pb-24 md:pt-20">
         <p className="text-[0.72rem] font-semibold uppercase tracking-[0.18em] text-sage">
-          Physician-overseen care · Boca Raton, Florida
+          Virtual care with Liz Suarez · Based in Boca Raton, Florida
         </p>
         <h1 className="mt-5 max-w-[12em] font-serif text-[2.7rem] leading-[1.04] tracking-[-0.02em] sm:text-6xl md:text-7xl">
           Care that starts with the whole picture.
         </h1>
         <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted md:text-xl">
-          {site.name} is for busy adults who are done with quick visits and generic plans. The first step is a one-on-one virtual consult. Treatment is in person in {site.city}.
+          {site.name} is for busy adults who are done with quick visits and generic plans. The first step is a one-on-one virtual consult with Liz, from wherever you are.
         </p>
       </section>
 

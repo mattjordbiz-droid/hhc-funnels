@@ -6,7 +6,7 @@ import {
   treatmentHeroNote,
   treatmentPages,
   treatmentPageTag,
-  treatmentQuizHref,
+  treatmentRequestHref,
   treatmentSlugs,
   treatmentSteps,
 } from "../config/treatment-pages";
@@ -59,10 +59,12 @@ test("treatment page copy follows the HHC and Google rules", () => {
   }
 });
 
-test("treatment pages route into the right quiz", () => {
-  assert.match(treatmentQuizHref(treatmentPages["medical-weight-loss"]), /^\/weight-loss\/quiz\?/);
-  assert.match(treatmentQuizHref(treatmentPages["iv-therapy"]), /^\/energy\/quiz\?/);
-  assert.match(treatmentQuizHref(treatmentPages["hormone-health"]), /audience=women/);
+test("treatment page CTAs scroll to the contact form on the page, not a quiz", () => {
+  assert.equal(treatmentRequestHref, "#request-call");
+  const landing = readFileSync(new URL("../components/treatment-landing.tsx", import.meta.url), "utf8");
+  assert.doesNotMatch(landing, /\/energy\/quiz|\/weight-loss\/quiz|quizHref/);
+  assert.match(landing, /id="request-call"/);
+  assert.match(landing, /<ContactRequestForm/);
 });
 
 test("a lead that landed on a treatment page gets that page tag", () => {
@@ -139,14 +141,10 @@ test("treatment pages make no response-time or free claims and use US spelling",
   assert.doesNotMatch(componentText, /direct (phone|access)/i);
 });
 
-test("treatment pages are noindex and keep the quiz routing and page tag", () => {
+test("treatment pages are noindex and keep the page tag", () => {
   for (const slug of treatmentSlugs) {
     const src = readFileSync(new URL(`../app/(site)/${slug}/page.tsx`, import.meta.url), "utf8");
     assert.match(src, /robots: \{ index: false, follow: false \}/, slug);
-    assert.match(treatmentQuizHref(treatmentPages[slug]), new RegExp(`from=${slug}$`), slug);
-  }
-  assert.match(treatmentQuizHref(treatmentPages["medical-weight-loss"]), /^\/weight-loss\/quiz\?/);
-  for (const slug of ["iv-therapy", "bloodwork", "hormone-health", "lab-testing"] as const) {
-    assert.match(treatmentQuizHref(treatmentPages[slug]), /^\/energy\/quiz\?/, slug);
+    assert.equal(treatmentPageTag(`/${slug}/`), `page-${slug}`);
   }
 });

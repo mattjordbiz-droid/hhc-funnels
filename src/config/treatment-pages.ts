@@ -69,7 +69,7 @@ export const treatmentStepsTitle = "How it begins.";
 export const treatmentSteps = [
   {
     title: "Request an introductory call",
-    body: "Answer a few plain questions about your routine, your history, and what you want to change. It takes about 2 minutes.",
+    body: "Leave your name, phone, and email in the form on this page. No quiz needed.",
   },
   {
     title: "Talk with Liz by video",
@@ -390,7 +390,5 @@ export function treatmentPageTag(landingPath: string): string | null {
   return null;
 }
 
-export function treatmentQuizHref(page: TreatmentPage) {
-  const audience = page.slug === "hormone-health" ? "women" : "neutral";
-  return `/${page.quiz}/quiz?angle=${page.quiz}&audience=${audience}&from=${page.slug}`;
-}
+/** The CTAs on these pages scroll to the contact form instead of opening a quiz. */
+export const treatmentRequestHref = "#request-call";

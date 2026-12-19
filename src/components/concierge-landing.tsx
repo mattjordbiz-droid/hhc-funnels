@@ -1,6 +1,6 @@
 import Image from "next/image";
-import Link from "next/link";
 import type { ReactNode } from "react";
+import { ContactRequestForm } from "@/components/contact-request-form";
 import { MetaViewContent } from "@/components/meta-view-content";
 import { StickyCta } from "@/components/sticky-cta";
 import { Button } from "@/components/ui/button";
@@ -9,10 +9,11 @@ import {
   conciergeContentName,
   conciergeCta,
   conciergePageTag,
-  conciergeQuizHref,
 } from "@/config/concierge-page";
 import { liz } from "@/config/site";
 import { theme, type BrandPhoto } from "@/config/theme";
+
+const requestHref = "#request-call";
 
 const conciergeHeroPhoto: BrandPhoto = {
   src: "/photos/liz-laptop.webp",
@@ -57,9 +58,9 @@ function Cta({
 }) {
   return (
     <Button asChild size="lg" variant={inverse ? "inverse" : "default"} className={`mx-0 ${className ?? ""}`}>
-      <Link href={conciergeQuizHref} data-testid={testId}>
+      <a href={requestHref} data-testid={testId}>
         {label}
-      </Link>
+      </a>
     </Button>
   );
 }
@@ -261,19 +262,20 @@ export function ConciergeLanding() {
           </div>
         </section>
 
-        {/* Closing */}
-        <section className="bg-sage-deep text-cream">
-          <div className={`${shell} ${sectionY} text-center`}>
-            <h2 className="font-serif text-4xl font-medium leading-[1.06] tracking-[-0.015em] lg:text-6xl">{concierge.finalTitle}</h2>
-            <p className="mx-auto mt-4 max-w-xl text-base leading-relaxed text-cream/85 lg:text-lg">{concierge.finalBody}</p>
-            <div className="mt-7 flex justify-center">
-              <Cta inverse className="w-full sm:w-fit" testId="concierge-final-cta" />
+        {/* Request an introductory call: direct contact form, no quiz */}
+        <section id="request-call" className="scroll-mt-6 bg-sage-deep text-cream">
+          <div className={`${shell} ${sectionY} grid gap-10 lg:grid-cols-[1fr_0.9fr] lg:gap-16`}>
+            <div className="lg:pt-4">
+              <Eyebrow light>Introductory call</Eyebrow>
+              <h2 className="mt-3 font-serif text-4xl font-medium leading-[1.06] tracking-[-0.015em] lg:text-6xl">{concierge.finalTitle}</h2>
+              <p className="mt-4 max-w-xl text-base leading-relaxed text-cream/85 lg:text-lg">{concierge.finalBody}</p>
+              <p className="mt-6 max-w-md border-l-2 border-cream/30 pl-4 text-sm leading-snug text-cream/80">{concierge.consultCost}</p>
             </div>
-            <p className="mx-auto mt-3 max-w-md text-sm leading-snug text-cream/80">{concierge.consultCost}</p>
+            <ContactRequestForm angle="energy" audience="neutral" contentName={conciergeContentName} />
           </div>
         </section>
       </article>
-      <StickyCta href={conciergeQuizHref} />
+      <StickyCta href={requestHref} label={conciergeCta} />
     </>
   );
 }

@@ -1,6 +1,6 @@
 import Image from "next/image";
-import Link from "next/link";
 import type { ReactNode } from "react";
+import { ContactRequestForm } from "@/components/contact-request-form";
 import { MetaViewContent } from "@/components/meta-view-content";
 import { StickyCta } from "@/components/sticky-cta";
 import { Button } from "@/components/ui/button";
@@ -10,7 +10,6 @@ import {
   treatmentConsultCost,
   treatmentCta,
   treatmentHeroNote,
-  treatmentQuizHref,
   treatmentSteps,
   treatmentStepsEyebrow,
   treatmentStepsTitle,
@@ -23,6 +22,8 @@ import {
  * priority image, native <details> FAQ, so it stays light on mobile.
  * Draft: PENDING LIZ'S APPROVAL because it names treatments.
  */
+
+const requestHref = "#request-call";
 
 const shell = "mx-auto w-full max-w-[74rem] px-5 sm:px-8";
 const sectionY = "py-12 lg:py-24";
@@ -49,27 +50,24 @@ function Eyebrow({ children, light = false }: { children: ReactNode; light?: boo
 }
 
 function Cta({
-  href,
   inverse = false,
   className,
   testId,
 }: {
-  href: string;
   inverse?: boolean;
   className?: string;
   testId?: string;
 }) {
   return (
     <Button asChild size="lg" variant={inverse ? "inverse" : "default"} className={`mx-0 ${className ?? ""}`}>
-      <Link href={href} data-testid={testId}>
+      <a href={requestHref} data-testid={testId}>
         {treatmentCta}
-      </Link>
+      </a>
     </Button>
   );
 }
 
 export function TreatmentLanding({ page }: { page: TreatmentPage }) {
-  const href = treatmentQuizHref(page);
 
   return (
     <>
@@ -90,7 +88,7 @@ export function TreatmentLanding({ page }: { page: TreatmentPage }) {
               </h1>
               <p className="mt-4 max-w-xl font-serif text-xl leading-snug text-muted lg:text-2xl">{page.sub}</p>
               <div id="hero-cta" className="mt-7">
-                <Cta href={href} className="w-full sm:w-fit" testId="treatment-hero-cta" />
+                <Cta className="w-full sm:w-fit" testId="treatment-hero-cta" />
                 <p className="mt-3 max-w-md text-sm leading-snug text-muted">{treatmentHeroNote}</p>
               </div>
               <ul
@@ -225,7 +223,7 @@ export function TreatmentLanding({ page }: { page: TreatmentPage }) {
               ))}
             </ol>
             <div className="mt-9">
-              <Cta href={href} className="w-full sm:w-fit" testId="treatment-steps-cta" />
+              <Cta className="w-full sm:w-fit" testId="treatment-steps-cta" />
               <p className="mt-3 max-w-md text-sm leading-snug text-muted">{treatmentConsultCost}</p>
             </div>
           </div>
@@ -254,19 +252,25 @@ export function TreatmentLanding({ page }: { page: TreatmentPage }) {
           </div>
         </section>
 
-        {/* Closing */}
-        <section className="bg-sage-deep text-cream">
-          <div className={`${shell} ${sectionY} text-center`}>
-            <h2 className="font-serif text-4xl font-medium leading-[1.06] tracking-[-0.015em] lg:text-6xl">{page.finalTitle}</h2>
-            <p className="mx-auto mt-4 max-w-xl text-base leading-relaxed text-cream/85 lg:text-lg">{page.finalBody}</p>
-            <div className="mt-7 flex justify-center">
-              <Cta href={href} inverse className="w-full sm:w-fit" testId="treatment-final-cta" />
+        {/* Request an introductory call: direct contact form, no quiz */}
+        <section id="request-call" className="scroll-mt-6 bg-sage-deep text-cream">
+          <div className={`${shell} ${sectionY} grid gap-10 lg:grid-cols-[1fr_0.9fr] lg:gap-16`}>
+            <div className="lg:pt-4">
+              <Eyebrow light>Introductory call</Eyebrow>
+              <h2 className="mt-3 font-serif text-4xl font-medium leading-[1.06] tracking-[-0.015em] lg:text-6xl">{page.finalTitle}</h2>
+              <p className="mt-4 max-w-xl text-base leading-relaxed text-cream/85 lg:text-lg">{page.finalBody}</p>
+              <p className="mt-6 max-w-md border-l-2 border-cream/30 pl-4 text-sm leading-snug text-cream/80">{treatmentConsultCost}</p>
             </div>
-            <p className="mx-auto mt-3 max-w-md text-sm leading-snug text-cream/80">{treatmentConsultCost}</p>
+            <ContactRequestForm
+              angle={page.quiz}
+              audience={page.slug === "hormone-health" ? "women" : "neutral"}
+              contentName={page.contentName}
+              note={page.notice}
+            />
           </div>
         </section>
       </article>
-      <StickyCta href={href} label={treatmentCta} />
+      <StickyCta href={requestHref} label={treatmentCta} />
     </>
   );
 }

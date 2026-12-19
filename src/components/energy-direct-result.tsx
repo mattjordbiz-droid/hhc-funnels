@@ -159,7 +159,7 @@ export function DirectQuizResult({ quiz }: { quiz: DirectQuiz }) {
       <div className="mx-auto w-full max-w-3xl px-5 py-10">
         <h1 className="font-serif text-4xl leading-tight tracking-[-0.02em]">Your result isn't on this device yet</h1>
         <p className="mt-3 text-base leading-snug text-muted">
-          Take the short check and we'll keep your type in this browser.
+          Take the short check and your type will stay in this browser.
         </p>
         <Button asChild size="lg" className="mt-6">
           <Link href={quiz.path}>Start the check</Link>

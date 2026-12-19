@@ -8,7 +8,7 @@ export const consultOffer = {
     "Your $150 goes toward any treatment or bloodwork if you move ahead.",
     "Plan on about an hour, one on one, by video",
     "A personal next step from that conversation",
-    "In-clinic care in Boca Raton if you move ahead",
+    "Virtual care with Liz, from wherever you are",
   ],
   policy: "[POLICY: reschedule/cancel/refund, pending Liz]",
   walletNote: "Apple Pay and Google Pay are offered by the payment provider when your device supports them.",

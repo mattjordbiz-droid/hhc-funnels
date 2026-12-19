@@ -48,7 +48,6 @@ test("energy answers are read as readable question and answer lines", () => {
     ["What have you tried on your own?", "Diets, Supplements"],
     ["What help have you had so far?", "Seen my doctor"],
     ["What would you most like to get back?", "Steady energy all day"],
-    ["Can you travel to Boca Raton, FL for in-person treatment?", "Maybe"],
   ]);
   assert.ok(record.text.startsWith("How long have you been feeling tired or drained?: A few years\n"));
 });
@@ -57,7 +56,7 @@ test("weight loss answers are read as readable question and answer lines", () =>
   const record = readQuizAnswers(weightBody);
   assert.ok(record);
   assert.equal(record.funnel, "weight-loss");
-  assert.equal(record.lines.length, 6);
+  assert.equal(record.lines.length, 5);
   assert.deepEqual(record.lines[0], {
     id: "quiz_age_confirmed",
     question: "This consult is for adults 18 and older. Please confirm.",

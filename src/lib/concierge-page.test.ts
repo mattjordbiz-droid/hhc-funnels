@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
-import { concierge, conciergeCta, conciergePageTag, conciergePath, conciergeQuizHref } from "../config/concierge-page";
+import { concierge, conciergeCta, conciergePageTag, conciergePath, conciergeRequestHref } from "../config/concierge-page";
 import { ghlUpsertBody, leadTags, parseSafeLead } from "./lead-pipe";
 
 const banned =
@@ -30,8 +30,12 @@ test("membership pricing is left off by default", () => {
   assert.match(concierge.membershipLine, /discussed on your consult/);
 });
 
-test("concierge CTA goes to the existing quiz", () => {
-  assert.match(conciergeQuizHref, /^\/energy\/quiz\?/);
+test("concierge CTA scrolls to the contact form on the page, not a quiz", () => {
+  assert.equal(conciergeRequestHref, "#request-call");
+  const landing = readFileSync(new URL("../components/concierge-landing.tsx", import.meta.url), "utf8");
+  assert.doesNotMatch(landing, /\/energy\/quiz|\/weight-loss\/quiz|quizHref/);
+  assert.match(landing, /id="request-call"/);
+  assert.match(landing, /<ContactRequestForm /);
 });
 
 test("a lead that landed on /concierge gets the page-concierge tag", () => {

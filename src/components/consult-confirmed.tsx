@@ -52,8 +52,7 @@ export function ConsultConfirmed() {
       <p className="text-[0.72rem] font-semibold uppercase tracking-[0.16em] text-sage">Virtual consult</p>
       <h1 className="mt-2 font-serif text-4xl leading-tight tracking-[-0.02em]">Pick a time with Liz</h1>
       <p className="mt-3 text-base leading-snug text-muted">
-        Your payment came through. Choose a time for the $150 virtual consult. Your $150 goes toward any treatment or bloodwork if you move ahead. In-clinic care, if you move ahead, is in
-        Boca Raton.
+        Your payment came through. Choose a time for the $150 virtual consult. Your $150 goes toward any treatment or bloodwork if you move ahead.
       </p>
       <div className="mt-6">
         <BookingEmbed onBooked={eventId ? () => void trackSchedule(eventId) : undefined} />

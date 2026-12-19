@@ -13,7 +13,7 @@ export function followUpContactStart() {
 
 /** Shown after the quiz, on both result pages. */
 export function followUpResultLine() {
-  return `${followUpContactStart()} will contact you soon to talk through your answers. Want to pick a time now? You can book your virtual consult below.`;
+  return `${followUpContactStart()} will contact you to talk through your answers. Want to pick a time now? You can book your virtual consult below.`;
 }
 
 /** Shown on the contact step of the Energy and Weight Loss quiz (/energy/quiz, /weight-loss/quiz). */

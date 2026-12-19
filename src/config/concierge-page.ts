@@ -24,7 +24,8 @@ export const conciergePageTag = "page-concierge";
 export const conciergeContentName = "concierge";
 
 /** Same quiz the energy and treatment pages use. The page tag comes from the landing path. */
-export const conciergeQuizHref = "/energy/quiz?angle=energy&audience=neutral&from=concierge";
+/** The CTAs on this page scroll to the contact form instead of opening a quiz. */
+export const conciergeRequestHref = "#request-call";
 
 export const conciergeCta = "Request an introductory call";
 
@@ -121,7 +122,7 @@ export const concierge = {
   steps: [
     {
       title: "Request an introductory call",
-      body: "Answer a few plain questions about your routine, your history, and what you want to change. It takes about 2 minutes.",
+      body: "Leave your name, phone, and email in the form on this page. No quiz needed.",
     },
     {
       title: "Talk with Liz by video",

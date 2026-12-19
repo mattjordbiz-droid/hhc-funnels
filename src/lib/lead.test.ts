@@ -4,7 +4,7 @@ import test from "node:test";
 import { energyQuiz } from "../config/energy";
 import { weightLossQuiz } from "../config/weight-loss";
 import { buildGhlPayload } from "./lead";
-import { buildSummary, toggleMulti, travelChoice } from "./quiz";
+import { buildSummary, toggleMulti } from "./quiz";
 import { isScheduleMessage } from "./schedule";
 
 const energyAnswers = {
@@ -37,7 +37,7 @@ test("empty tries and help get their own sentences", () => {
   );
 });
 
-test("weight summary and travel choice", () => {
+test("weight summary", () => {
   const answers = {
     quiz_age_confirmed: "18_or_older",
     quiz_duration: "adult-life",
@@ -46,7 +46,6 @@ test("weight summary and travel choice", () => {
     quiz_goal: "clothes",
     quiz_can_travel: "no",
   };
-  assert.equal(travelChoice(answers), "no");
   assert.equal(
     buildSummary(weightLossQuiz, answers, "Sam"),
     "Sam, you've been working on your weight for most of your adult life. On your own, you've tried calorie counting and apps or programs. Along the way you've had a dietitian or nutritionist. What you most want back is clothes that fit again.",
@@ -86,7 +85,6 @@ test("energy payload uses labels and the documented keys only", () => {
     "quiz_tried_self",
     "quiz_help_so_far",
     "quiz_goal",
-    "quiz_can_travel",
   ]);
   assert.equal(built.payload.email, "alex@example.com");
   assert.equal(built.payload.consent_sms_email, "no");
@@ -96,7 +94,7 @@ test("energy payload uses labels and the documented keys only", () => {
   assert.equal(built.payload.quiz_angle, "energy");
   assert.equal(built.payload.quiz_duration, "A few years");
   assert.equal(built.payload.quiz_tried_self, "Diets, Supplements");
-  assert.equal(built.payload.quiz_can_travel, "Yes");
+  assert.equal("quiz_can_travel" in built.payload, false);
   assert.equal("quiz_age_confirmed" in built.payload, false);
 });
 

@@ -256,7 +256,7 @@ export async function deliverLead(lead: SafeLead, fetchImpl: FetchLike = fetch) 
   });
   if (!contactResponse.ok) {
     console.error("GHL contact upsert failed", contactResponse.status);
-    return { ok: false as const, error: "We couldn't send that just now. Please try again.", status: 502 };
+    return { ok: false as const, error: "That didn't send just now. Please try again.", status: 502 };
   }
   const contactBody = (await contactResponse.json()) as { contact?: { id?: string }; id?: string };
   const contactId = contactBody.contact?.id || contactBody.id;

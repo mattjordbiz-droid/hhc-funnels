@@ -65,7 +65,9 @@ export function readQuizAnswers(body: unknown): QuizAnswerRecord | null {
   }
   // Reject unknown question ids so stray health text cannot ride along.
   const known = new Set(config.questions.map((question) => question.id as string));
-  if (Object.keys(body.answers).some((key) => !known.has(key))) return null;
+  // quiz_can_travel was removed on 19 Dec 2026. A quiz opened before then can still
+  // send it from the browser, so ignore that one retired id instead of rejecting.
+  if (Object.keys(body.answers).some((key) => !known.has(key) && key !== "quiz_can_travel")) return null;
 
   const audience = typeof body.audience === "string" ? body.audience.slice(0, 20) : "";
   return {

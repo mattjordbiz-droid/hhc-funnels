@@ -2,8 +2,8 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { conciergePath, conciergeQuizHref } from "@/config/concierge-page";
-import { treatmentPages, treatmentQuizHref, type TreatmentSlug } from "@/config/treatment-pages";
+import { conciergePath } from "@/config/concierge-page";
+import { treatmentPages, type TreatmentSlug } from "@/config/treatment-pages";
 
 const sources: Record<string, { quiz: string; angle: string; audience: string }> = {
   "/energy": { quiz: "/energy/quiz", angle: "energy", audience: "neutral" },
@@ -59,17 +59,22 @@ const sources: Record<string, { quiz: string; angle: string; audience: string }>
 export function HeaderQuizLink() {
   const pathname = usePathname();
   const slug = pathname.replace(/^\//, "").replace(/\/$/, "") as TreatmentSlug;
-  const treatment = slug in treatmentPages ? treatmentPages[slug] : null;
+  const treatment = slug in treatmentPages;
   const onConcierge = pathname.replace(/\/$/, "") === conciergePath;
-  const source = treatment
-    ? { quiz: treatmentQuizHref(treatment), angle: "", audience: "" }
-    : sources[pathname];
+  const source = sources[pathname];
   if (!source && !onConcierge) return null;
-  const href = onConcierge
-    ? conciergeQuizHref
-    : treatment && source
-      ? source.quiz
-      : `${source?.quiz}?angle=${source?.angle}&audience=${source?.audience}`;
+  // /concierge and the treatment pages use a contact form on the page, not the quiz.
+  if (onConcierge || treatment) {
+    return (
+      <a
+        href="#request-call"
+        className="hidden shrink-0 rounded-button bg-button px-4 py-2 text-sm font-medium text-white hover:bg-button-hover sm:inline-flex"
+      >
+        Request a call
+      </a>
+    );
+  }
+  const href = `${source.quiz}?angle=${source.angle}&audience=${source.audience}`;
 
   return (
     <Link
