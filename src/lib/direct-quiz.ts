@@ -1,3 +1,5 @@
+import { followUpResultLine } from "@/config/follow-up";
+
 /**
  * Shared direct-quiz engine. Splits stay inactive: nothing here redirects a live funnel.
  * `assignQuizSplit` is the 50/50 option for later. Pages do not call it.
@@ -19,7 +21,8 @@ export const quizResultSteps = [
   { title: "Leave with a personal next step" },
 ] as const;
 
-export const quizInClinicLine = "In-clinic care is in Boca Raton if you move ahead.";
+export const quizFollowUpLine = followUpResultLine;
+export const quizInClinicLine = "Your care with Liz starts one on one, by video.";
 export const quizWhyBook = "Every consult is one on one with Liz.";
 export const quizBookCta = "Book my consult with Liz";
 export const quizPractitionerName = "Liz Suarez";
@@ -99,7 +102,7 @@ export function quizLizIntro() {
 
 export function quizResultFaqs() {
   const virtual =
-    "Yes. You meet Liz one on one by video. If you move ahead, in-clinic care is in Boca Raton.";
+    "Yes. You meet Liz Suarez one on one by video, from wherever you are.";
   const cost = quizResultFacts.showCredit
     ? `The consult is $150 and virtual. ${quizResultFacts.credit}`
     : "The consult is $150.";
@@ -109,7 +112,7 @@ export function quizResultFaqs() {
     { question: "What does it cost?", answer: cost },
     {
       question: "What happens after?",
-      answer: "You leave with a personal next step. If you move ahead, care is in-clinic in Boca Raton.",
+      answer: "You leave with a personal next step. Liz will talk through how the rest of your care works on your consult.",
     },
   ] as const;
 }

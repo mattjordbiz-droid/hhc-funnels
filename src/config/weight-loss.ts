@@ -1,3 +1,4 @@
+import { followUpLandingStepLine } from "@/config/follow-up";
 import type { LandingBase, LandingVariant, QuizConfig, QuizOption } from "@/lib/content";
 import { howItWorks, sharedFaqs } from "@/config/site";
 
@@ -63,7 +64,7 @@ export const weightLossQuiz: QuizConfig = {
     {
       id: "quiz_age_confirmed",
       prompt: "This consult is for adults 18 and older. Please confirm.",
-      hint: "If you're under 18, we'll stop here. We won't ask for your details.",
+      hint: "If you're under 18, the check stops here, before any contact details.",
       type: "single",
       options: [
         {
@@ -127,17 +128,6 @@ export const weightLossQuiz: QuizConfig = {
         },
       ],
     },
-    {
-      id: "quiz_can_travel",
-      prompt: "Can you travel to Boca Raton, FL for in-person treatment?",
-      hint: "The consult itself is virtual. Treatment visits are in person.",
-      type: "single",
-      options: [
-        { value: "yes", label: "Yes", summary: "yes" },
-        { value: "maybe", label: "Maybe", summary: "maybe" },
-        { value: "no", label: "No", summary: "no" },
-      ],
-    },
   ],
 };
 
@@ -149,7 +139,7 @@ const weightVideo = {
 
 const weightNotice = "For adults 18 and older.";
 
-const stepTwo = "One-on-one with Liz, by video.";
+const stepTwo = followUpLandingStepLine();
 
 const costFaq = {
   question: "What does the consult cost?",
@@ -160,7 +150,7 @@ const costFaq = {
 const virtualFaq = {
   question: "Is the consult virtual?",
   answer:
-    "Yes. You meet Liz one on one by video. In-clinic visits are in Boca Raton, FL, best within about a three-hour drive.",
+    "Yes. You meet Liz Suarez one on one by video, from wherever you are.",
 };
 
 export const weightLossPage: LandingBase = {
@@ -190,14 +180,14 @@ export const weightLossPage: LandingBase = {
       },
       {
         title: "A plan built around you",
-        body: "A physician-overseen plan from Liz. Treatment is in person in Boca Raton.",
+        body: "A physician-overseen plan from Liz, built around your history and labs.",
       },
     ],
   },
   steps: howItWorks.map((step) => ({ ...step })),
   visit: {
-    title: "Virtual first. In person in Boca Raton.",
-    body: "Adults 18 and older can take the consult from home. Treatment happens at the clinic in Boca Raton, Florida, which works well for people within about a three-hour drive.",
+    title: "Virtual first, wherever you are.",
+    body: "Adults 18 and older meet Liz one on one by video, from home or wherever you happen to be.",
   },
   finalCta: {
     title: "If the plans keep restarting, start with a real conversation.",
@@ -207,12 +197,12 @@ export const weightLossPage: LandingBase = {
     ...sharedFaqs,
     {
       question: "Is there an age requirement?",
-      answer: "Yes. Adults 18 and older. Under 18, we stop before any contact details.",
+      answer: "Yes. Adults 18 and older. Under 18, the check stops before any contact details.",
     },
     {
       question: "What does a plan involve?",
       answer:
-        "Liz looks at history, routine, sleep, stress, and labs if they make sense. Then she builds a medically supervised plan that may combine nutrition, lifestyle, and in-clinic care.",
+        "Liz looks at history, routine, sleep, stress, and labs if they make sense. Then she builds a medically supervised plan that may combine nutrition, lifestyle, and care decided with physician oversight.",
     },
   ],
 };
@@ -225,13 +215,13 @@ export const weightLossVariants: Record<LandingVariant["id"], LandingVariant> = 
     meta: {
       title: "When the diets were never the whole picture",
       description:
-        "A physician-overseen virtual consult for adults 18 and older. Whole-picture weight care, with treatment in person in Boca Raton, Florida.",
+        "A physician-overseen virtual consult for adults 18 and older. Whole-picture weight care with Liz Suarez, one on one by video.",
     },
     eyebrow: "Weight · Physician-overseen care",
     title: "You've done the diets. Calorie counting, the apps. And you're still stuck.",
     sub: "The diets and the apps worked for a while. A generic plan was never the whole picture.",
     notice: weightNotice,
-    situationIntro: "A few situations we hear. Not a diagnosis.",
+    situationIntro: "A few situations that might sound familiar. Not a diagnosis.",
     situations: [
       "Monday keeps arriving with a new set of rules.",
       "A careful few weeks goes well. Then an ordinary week shows up.",
@@ -302,7 +292,7 @@ export const weightLossVariants: Record<LandingVariant["id"], LandingVariant> = 
     stepBodies: [
       "The full history first: diet, sleep, stress, what has already been tried, and where the week stands.",
       stepTwo,
-      "Comprehensive bloodwork, read against optimized ranges, then one personalized, monitored plan for those drivers together. Many people notice steadier energy and fewer cravings first. In-clinic visits are in Boca Raton.",
+      "Comprehensive bloodwork, read against optimized ranges, then one personalized, monitored plan for those drivers together. Many people notice steadier energy and fewer cravings first.",
     ],
     extraFaqs: [
       {
@@ -311,12 +301,12 @@ export const weightLossVariants: Record<LandingVariant["id"], LandingVariant> = 
           "A comprehensive blood panel, including hormones, thyroid, metabolic, and nutrient markers, read against optimized ranges. Liz looks for the drivers together, usually more than one, then builds one personalized, monitored plan. Many people notice steadier energy and fewer cravings first. Labs are ordered when they make sense.",
       },
       {
-        question: "Where are in-clinic visits?",
-        answer: "In Boca Raton, FL. Best within about a three-hour drive. The consult itself is by video.",
+        question: "Is care virtual?",
+        answer: "Yes. Your consult with Liz is one on one by video, from wherever you are. Liz will talk through how the rest of your care works on your consult.",
       },
     ],
     faqOverrides: [costFaq, virtualFaq],
-    omitFaqs: ["Where is treatment?"],
+    omitFaqs: ["Who will I talk with?"],
     heroPhoto: "waitingRoom",
     carePhoto: "withWoman",
     images: [
@@ -382,7 +372,7 @@ export const weightLossVariants: Record<LandingVariant["id"], LandingVariant> = 
     stepBodies: [
       "The full history first: diet, training, sleep, stress, what has already been tried, and where the week stands.",
       stepTwo,
-      "Comprehensive bloodwork, read against optimized ranges, then one personalized, monitored plan for those drivers together. Many people notice steadier energy and better recovery first. In-clinic visits are in Boca Raton.",
+      "Comprehensive bloodwork, read against optimized ranges, then one personalized, monitored plan for those drivers together. Many people notice steadier energy and better recovery first.",
     ],
     extraFaqs: [
       {
@@ -391,12 +381,12 @@ export const weightLossVariants: Record<LandingVariant["id"], LandingVariant> = 
           "A comprehensive blood panel, including hormones, thyroid, metabolic, and nutrient markers, read against optimized ranges. Liz looks for the drivers together, usually more than one, then builds one personalized, monitored plan. Many people notice steadier energy and better recovery first. Labs are ordered when they make sense.",
       },
       {
-        question: "Where are in-clinic visits?",
-        answer: "In Boca Raton, FL. Best within about a three-hour drive. The consult itself is by video.",
+        question: "Is care virtual?",
+        answer: "Yes. Your consult with Liz is one on one by video, from wherever you are. Liz will talk through how the rest of your care works on your consult.",
       },
     ],
     faqOverrides: [costFaq, virtualFaq],
-    omitFaqs: ["Where is treatment?"],
+    omitFaqs: ["Who will I talk with?"],
     heroPhoto: "waitingRoom",
     carePhoto: "withMan",
     images: [

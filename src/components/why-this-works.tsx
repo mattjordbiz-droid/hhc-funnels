@@ -1,6 +1,6 @@
 const cards = [
   {
-    title: "We look for the why.",
+    title: "Liz looks for the why.",
     body: "Liz starts with your routine, your history and what you want, so the plan is built around what's behind how you feel, not a guess.",
   },
   {

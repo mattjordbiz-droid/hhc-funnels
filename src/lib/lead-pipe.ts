@@ -1,3 +1,5 @@
+import { conciergePageTag, conciergePath } from "@/config/concierge-page";
+import { treatmentPageTag } from "@/config/treatment-pages";
 import { sourceTag, type Attribution } from "@/lib/attribution";
 import { sendMetaCapi } from "@/lib/meta-capi";
 import { parseTestArm, armTag, type TestArm } from "@/lib/arm-router";
@@ -155,6 +157,12 @@ export function leadTags(lead: SafeLead) {
   const tags: string[] = [`cta-${lead.ctaVersion}`];
   const page = pageTag(lead.angle, lead.audience);
   if (page) tags.push(page);
+  // Treatment landing pages (Google Search). Tag by the first landing page of the visit.
+  const treatment = treatmentPageTag(lead.attribution.landing_path);
+  if (treatment && !tags.includes(treatment)) tags.push(treatment);
+  // Premium concierge page (draft). Tag by the first landing page of the visit.
+  const landing = lead.attribution.landing_path.split("?")[0]?.replace(/\/+$/, "") ?? "";
+  if (landing === conciergePath && !tags.includes(conciergePageTag)) tags.push(conciergePageTag);
   const source = sourceTag(lead.attribution.utm_source);
   if (source) tags.push(source);
   if (lead.quizComplete) tags.push("quiz-complete");
@@ -248,7 +256,7 @@ export async function deliverLead(lead: SafeLead, fetchImpl: FetchLike = fetch) 
   });
   if (!contactResponse.ok) {
     console.error("GHL contact upsert failed", contactResponse.status);
-    return { ok: false as const, error: "We couldn't send that just now. Please try again.", status: 502 };
+    return { ok: false as const, error: "That didn't send just now. Please try again.", status: 502 };
   }
   const contactBody = (await contactResponse.json()) as { contact?: { id?: string }; id?: string };
   const contactId = contactBody.contact?.id || contactBody.id;

@@ -1,3 +1,4 @@
+import { followUpLandingStepLine } from "@/config/follow-up";
 import type { Faq } from "@/lib/content";
 
 export const site = {
@@ -8,6 +9,13 @@ export const site = {
   contactEmail: "Info@yourholistichealthconcierge.com",
   legalEffective: "December 11, 2026",
   cta: "See if a consult makes sense for you",
+  /**
+   * Landing page hero CTA and sticky bar. Sells the introductory call first;
+   * the $150 consult price is disclosed further down (FAQ, how it begins).
+   */
+  landingCta: "See how Liz can help",
+  /** Line under the landing page hero CTA. */
+  landingHeroNote: "Introductory call with Liz Suarez. A 2-minute check first.",
   disclaimer:
     "This information isn't medical advice. Plans are determined after a consult. Individual results vary.",
   consult: {
@@ -31,12 +39,12 @@ export const sharedFaqs: Faq[] = [
   {
     question: "Is the consult virtual?",
     answer:
-      "Yes. You meet Liz one on one by video. Treatment is in person in Boca Raton, FL, best within about a three-hour drive.",
+      "Yes. You meet Liz Suarez one on one by video, from wherever you are.",
   },
   {
-    question: "Where is treatment?",
+    question: "Who will I talk with?",
     answer:
-      "In person in Boca Raton, FL. The consult is virtual. Best within about a three-hour drive.",
+      "Liz Suarez, one on one. She'll get to know you, look at your history and routine, and see how she can help.",
   },
   {
     question: "What does the consult cost?",
@@ -61,10 +69,10 @@ export const howItWorks = [
   },
   {
     title: "Book your virtual consult",
-    body: "One-on-one with Liz, by video.",
+    body: followUpLandingStepLine(),
   },
   {
     title: "Get your physician-overseen plan",
-    body: "A physician-overseen plan. Treatment is in person in Boca Raton.",
+    body: "A physician-overseen plan from Liz, built around your history and labs.",
   },
 ] as const;

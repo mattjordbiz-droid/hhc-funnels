@@ -30,7 +30,7 @@ const labs = "Your labs came back normal but you don't feel normal";
 
 export const idealWeightWomen: IdealPage = {
   quizHref: "/weight-loss/quiz?angle=weight-loss&audience=women",
-  eyebrow: "For adults 18+. Virtual consult, in-clinic care in Boca Raton.",
+  eyebrow: "For adults 18+. Virtual consult, one on one with Liz Suarez.",
   title: "You've done the diets. Calorie counting, the apps, the classes.",
   sub: "It worked for a while. Then it stopped. That's usually not a willpower problem. It's something nobody has looked at yet.",
   familiar: [
@@ -55,7 +55,7 @@ export const idealWeightWomen: IdealPage = {
 
 export const idealEnergyWomen: IdealPage = {
   quizHref: "/energy/quiz?angle=energy&audience=women",
-  eyebrow: "Virtual consult, in-clinic care in Boca Raton.",
+  eyebrow: "Virtual consult, one on one with Liz Suarez.",
   title: "You shouldn't be crashing at 3pm every day.",
   sub: "You sleep, you try the coffee and the supplements, and you're still running on empty. That's usually not a you problem. It's something nobody has looked at yet.",
   familiar: [
@@ -80,7 +80,7 @@ export const idealEnergyWomen: IdealPage = {
 
 export const idealEnergyMen: IdealPage = {
   quizHref: "/energy/quiz?angle=energy&audience=men",
-  eyebrow: "Virtual consult, in-clinic care in Boca Raton.",
+  eyebrow: "Virtual consult, one on one with Liz Suarez.",
   title: "Running on fumes by mid-afternoon?",
   sub: "You sleep, you push through, and the energy still isn't there. That's usually not a willpower problem. It's something nobody has looked at yet.",
   familiar: [
@@ -105,7 +105,7 @@ export const idealEnergyMen: IdealPage = {
 
 export const idealWeightMen: IdealPage = {
   quizHref: "/weight-loss/quiz?angle=weight-loss&audience=men",
-  eyebrow: "For adults 18+. Virtual consult, in-clinic care in Boca Raton.",
+  eyebrow: "For adults 18+. Virtual consult, one on one with Liz Suarez.",
   title: "You've done the diets. The scale still won't move.",
   sub: "You're putting in the effort. It still doesn't show. That's usually not a willpower problem. It's something nobody has looked at yet.",
   familiar: [

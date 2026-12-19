@@ -18,7 +18,7 @@ export const metadata: Metadata = {
     template: "%s · Holistic Health Concierge",
   },
   description:
-    "Physician-overseen care for energy and weight. Virtual consults, with treatment in person in Boca Raton, Florida.",
+    "Virtual, one-on-one care with Liz Suarez for energy and weight. Start with a virtual consult, from wherever you are.",
   applicationName: "Holistic Health Concierge",
   openGraph: {
     siteName: "Holistic Health Concierge",

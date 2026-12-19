@@ -30,7 +30,7 @@ const offer = [
 const faqs: Faq[] = [
   {
     question: "Is the consult virtual?",
-    answer: "Yes. You meet Liz one on one by video. In-clinic care is in Boca Raton.",
+    answer: "Yes. You meet Liz Suarez one on one by video, from wherever you are.",
   },
   {
     question: "What does it cost?",
@@ -43,9 +43,9 @@ const faqs: Faq[] = [
       "No. Bring any labs you already have. Liz orders new ones only when they make sense for you.",
   },
   {
-    question: "Where is in-clinic care?",
+    question: "Is care virtual?",
     answer:
-      "In Boca Raton, FL. The consult itself is by video. In-clinic visits work best within about a three-hour drive.",
+      "Yes. Your consult with Liz is one on one by video, from wherever you are. Liz will talk through how the rest of your care works on your consult.",
   },
   {
     question: "What happens after the consult?",

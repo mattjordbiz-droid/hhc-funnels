@@ -81,7 +81,7 @@ export function ConsultBook() {
     const delivery = (await posted.json().catch(() => null)) as { ok?: boolean; error?: string } | null;
     if (!posted.ok || !delivery?.ok) {
       setPending(false);
-      setFormError(delivery?.error || "We couldn't send that just now. Please try again.");
+      setFormError(delivery?.error || "That didn't send just now. Please try again.");
       return;
     }
     sessionStorage.setItem(payEventKey, id);
@@ -151,7 +151,7 @@ export function ConsultBook() {
 
   return (
     <form onSubmit={onSubmit} className="mx-auto w-full max-w-xl px-5 py-8" noValidate>
-      <h1 className="font-serif text-4xl leading-tight tracking-[-0.02em]">Where should we reach you?</h1>
+      <h1 className="font-serif text-4xl leading-tight tracking-[-0.02em]">Where should Liz reach you?</h1>
       <p className="mt-3 text-base leading-snug text-muted">
         Then you&apos;ll book and pay for the $150 virtual consult. Your $150 goes toward any treatment or bloodwork if you move ahead.
       </p>

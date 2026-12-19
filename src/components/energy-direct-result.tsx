@@ -10,6 +10,7 @@ import { Button } from "@/components/ui/button";
 import { site } from "@/config/site";
 import {
   quizBookCta,
+  quizFollowUpLine,
   quizInClinicLine,
   quizLizIntro,
   quizPractitionerName,
@@ -158,7 +159,7 @@ export function DirectQuizResult({ quiz }: { quiz: DirectQuiz }) {
       <div className="mx-auto w-full max-w-3xl px-5 py-10">
         <h1 className="font-serif text-4xl leading-tight tracking-[-0.02em]">Your result isn't on this device yet</h1>
         <p className="mt-3 text-base leading-snug text-muted">
-          Take the short check and we'll keep your type in this browser.
+          Take the short check and your type will stay in this browser.
         </p>
         <Button asChild size="lg" className="mt-6">
           <Link href={quiz.path}>Start the check</Link>
@@ -200,6 +201,7 @@ export function DirectQuizResult({ quiz }: { quiz: DirectQuiz }) {
 
       <section className="mt-10">
         <h2 className="font-serif text-3xl leading-tight tracking-[-0.02em]">What your first step looks like</h2>
+        <p data-testid="result-follow-up" className="mt-3 text-base leading-snug text-muted">{quizFollowUpLine()}</p>
         <ol className="mt-4 grid gap-3 md:grid-cols-3">
           {quizResultSteps.map((step, index) => (
             <li key={step.title} className="rounded-card border border-line bg-paper p-4">

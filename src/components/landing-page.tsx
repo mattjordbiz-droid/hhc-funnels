@@ -64,11 +64,11 @@ function CtaControl({
     <Button asChild size="lg" variant={inverse ? "inverse" : "default"} className={className}>
       {jane ? (
         <a href={href} data-testid={testId} onClick={(event) => holdJaneNavigation(event, funnel)}>
-          {site.cta}
+          {site.landingCta}
         </a>
       ) : (
         <Link href={href} data-testid={testId}>
-          {site.cta}
+          {site.landingCta}
         </Link>
       )}
     </Button>
@@ -158,9 +158,9 @@ export function LandingPage({ page, variant }: { page: LandingBase; variant: Lan
   const whyDifferent = (index: string, className: string) => (
     <section className={className}>
       <div className={`${shell} ${sectionY}`}>
-        <Eyebrow index={index}>Why we&apos;re different</Eyebrow>
+        <Eyebrow index={index}>Why Liz is different</Eyebrow>
         <h2 className="mt-2 max-w-3xl font-serif text-3xl leading-[1.1] tracking-[-0.02em] lg:text-4xl">
-          A quick appointment looks at a few numbers. We look at the whole picture.
+          A quick appointment looks at a few numbers. Liz looks at the whole picture.
         </h2>
         <p className="mt-2 max-w-2xl text-base leading-snug text-muted lg:text-lg">{different.lede}</p>
         <ol className="mt-4 grid gap-2 md:grid-cols-2 lg:mt-5 lg:gap-3">
@@ -265,7 +265,7 @@ export function LandingPage({ page, variant }: { page: LandingBase; variant: Lan
           Notes from people in care
         </h2>
         <p className="mt-2 max-w-2xl text-base leading-snug text-muted lg:text-lg">
-          We don&apos;t publish stories we don&apos;t have. Real notes will sit in cards like these.
+          Real notes from people in care will sit in cards like these.
         </p>
         <SnapCarousel label="Testimonials" className="mt-4 lg:mt-5" gridClassName="md:grid-cols-3 md:gap-4 lg:gap-3">
           {variant.testimonials.map((slot) => (
@@ -339,7 +339,7 @@ export function LandingPage({ page, variant }: { page: LandingBase; variant: Lan
               </div>
               <div id="hero-cta" className="text-center md:col-start-1 md:row-start-2">
                 <CtaControl href={ctaHref} funnel={funnel} className="w-full sm:w-fit" testId="hero-cta" />
-                <p className="mt-2 text-center text-sm text-muted">About 2 minutes. One question at a time.</p>
+                <p className="mt-2 text-center text-sm text-muted">{site.landingHeroNote}</p>
               </div>
             </div>
           </div>

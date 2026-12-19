@@ -18,7 +18,7 @@ export function SiteFooter() {
               className="h-12 w-auto"
             />
             <p className="mt-3 text-sm text-cream/80">
-              Physician-overseen care · {site.city}
+              Virtual care with Liz Suarez · Based in {site.city}
             </p>
           </div>
           <nav className="flex flex-wrap gap-x-6 gap-y-2 text-sm" aria-label="Legal">

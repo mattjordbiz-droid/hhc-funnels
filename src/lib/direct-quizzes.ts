@@ -111,7 +111,7 @@ export const energyWomenQuiz = {
       options: [
         one("video-day", "By video, from wherever my day already is.", "running-on-empty"),
         one("video-quiet", "By video, somewhere quiet, so I can talk.", "restless-rester"),
-        one("virtual-first", "Virtual first. In-clinic care in Boca Raton only if it fits.", "ready-rebuilder"),
+        one("virtual-first", "Virtual first, from wherever I am.", "ready-rebuilder"),
         mix("either", "Either way, as long as it's one-on-one with Liz.", "running-on-empty", "ready-rebuilder"),
       ],
     },
@@ -238,7 +238,7 @@ export const energyMenQuiz = {
       options: [
         one("video-day", "By video, from wherever the day already is.", "full-calendar"),
         one("quiet", "By video, somewhere quiet, so I can talk straight.", "off-switch"),
-        one("virtual-first", "Virtual first. In-clinic care in Boca Raton only if it fits.", "week-rebuilder"),
+        one("virtual-first", "Virtual first, from wherever I am.", "week-rebuilder"),
         mix("either", "Either way, as long as it's one on one with Liz.", "full-calendar", "week-rebuilder"),
       ],
     },
@@ -365,7 +365,7 @@ export const weightWomenQuiz = {
       options: [
         one("video-day", "By video, from wherever my day already is.", "steady-keeper"),
         one("honest", "By video, so I can talk through the week honestly.", "fresh-start"),
-        one("virtual-first", "Virtual first. In-clinic care in Boca Raton only if it fits.", "at-home"),
+        one("virtual-first", "Virtual first, from wherever I am.", "at-home"),
         mix("either", "Either way, as long as it's one on one with Liz.", "fresh-start", "at-home"),
       ],
     },
@@ -473,7 +473,7 @@ export const weightMenQuiz = {
         one("calendar", "Around my calendar, not a generic list.", "schedule-first"),
         one("checkins", "With check-ins so it doesn't fall off.", "no-restart"),
         one("liz", "One on one with Liz, practical and personal.", "straight-plan"),
-        mix("adjust", "A first pass I can adjust once we talk.", "schedule-first", "straight-plan"),
+        mix("adjust", "A first pass I can adjust once Liz and I talk.", "schedule-first", "straight-plan"),
       ],
     },
     {
@@ -492,7 +492,7 @@ export const weightMenQuiz = {
       options: [
         one("video-day", "By video, from wherever the day already is.", "schedule-first"),
         one("straight", "By video, straight talk about the week.", "no-restart"),
-        one("virtual-first", "Virtual first. In-clinic care in Boca Raton only if it fits.", "straight-plan"),
+        one("virtual-first", "Virtual first, from wherever I am.", "straight-plan"),
         mix("either", "Either way, as long as it's one on one with Liz.", "schedule-first", "straight-plan"),
       ],
     },

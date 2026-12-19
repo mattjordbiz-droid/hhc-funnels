@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { followUpContactStepLine } from "@/config/follow-up";
 import { site } from "@/config/site";
 import type { QuizConfig, QuizQuestion } from "@/lib/content";
 import { idealCtaVersion } from "@/lib/ideal-cta";
@@ -194,6 +195,8 @@ export function QuizFlow({ quiz }: { quiz: QuizConfig }) {
         audience,
         quizComplete: true,
         ctaVersion: idealCtaVersion,
+        funnel: quiz.id,
+        answers,
         eventId,
         attribution: currentAttribution(),
         pagePath: window.location.pathname,
@@ -202,7 +205,7 @@ export function QuizFlow({ quiz }: { quiz: QuizConfig }) {
     const delivery = (await posted.json().catch(() => null)) as { ok?: boolean; error?: string } | null;
     if (!posted.ok || !delivery?.ok) {
       setPending(false);
-      setFormError(delivery?.error || "We couldn't send that just now. Please try again.");
+      setFormError(delivery?.error || "That didn't send just now. Please try again.");
       return;
     }
     void trackQuizComplete();
@@ -258,10 +261,10 @@ export function QuizFlow({ quiz }: { quiz: QuizConfig }) {
       {step.kind === "stopped" ? (
         <div data-testid="age-stop" className="min-h-[28rem]">
           <h1 className="font-serif text-4xl leading-tight tracking-[-0.02em]">
-            We can&apos;t continue this check
+            This check can&apos;t continue
           </h1>
           <p className="mt-5 text-lg leading-relaxed text-muted">
-            This consult is for adults 18 and older. If you&apos;re under 18, a parent or guardian and your own clinician are the right people to talk with. We won&apos;t take your details or go further.
+            This consult is for adults 18 and older. If you&apos;re under 18, a parent or guardian and your own clinician are the right people to talk with. No details are taken and the check ends here.
           </p>
           <div className="mt-8 flex flex-col items-center gap-3 sm:flex-row sm:justify-center">
             <Button asChild className="w-full sm:mx-0 sm:w-fit">
@@ -363,10 +366,10 @@ export function QuizFlow({ quiz }: { quiz: QuizConfig }) {
           </div>
           <div aria-live="polite">
           <h1 className="font-serif text-[2rem] leading-[1.15] tracking-[-0.02em] sm:text-4xl">
-            Where should we reach you?
+            Where should Liz reach you?
           </h1>
           <p className="mt-3 leading-relaxed text-muted">
-            So we can follow up about your virtual consult. What you share goes to the practice. It isn't sent to advertising platforms.
+            {followUpContactStepLine()}
           </p>
           </div>
           <div className="mt-8 grid gap-5">

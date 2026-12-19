@@ -1,3 +1,4 @@
+import { followUpLandingStepLine } from "@/config/follow-up";
 import type { LandingBase, LandingVariant, QuizConfig, QuizOption } from "@/lib/content";
 import { howItWorks, sharedFaqs } from "@/config/site";
 
@@ -123,21 +124,10 @@ export const energyQuiz: QuizConfig = {
         },
       ],
     },
-    {
-      id: "quiz_can_travel",
-      prompt: "Can you travel to Boca Raton, FL for in-person treatment?",
-      hint: "The consult itself is virtual. Treatment visits are in person.",
-      type: "single",
-      options: [
-        { value: "yes", label: "Yes", summary: "yes" },
-        { value: "maybe", label: "Maybe", summary: "maybe" },
-        { value: "no", label: "No", summary: "no" },
-      ],
-    },
   ],
 };
 
-const stepTwo = "One-on-one with Liz, by video.";
+const stepTwo = followUpLandingStepLine();
 
 const costFaq = {
   question: "What does the consult cost?",
@@ -148,7 +138,7 @@ const costFaq = {
 const virtualFaq = {
   question: "Is the consult virtual?",
   answer:
-    "Yes. You meet Liz one on one by video. In-clinic visits are in Boca Raton, FL, best within about a three-hour drive.",
+    "Yes. You meet Liz Suarez one on one by video, from wherever you are.",
 };
 
 const energyVideo = {
@@ -184,14 +174,14 @@ export const energyPage: LandingBase = {
       },
       {
         title: "A plan built around you",
-        body: "A physician-overseen plan from Liz. Treatment is in person in Boca Raton.",
+        body: "A physician-overseen plan from Liz, built around your history and labs.",
       },
     ],
   },
   steps: howItWorks.map((step) => ({ ...step })),
   visit: {
-    title: "Virtual first. In person in Boca Raton.",
-    body: "You can take the consult from home. Treatment happens at the clinic in Boca Raton, Florida, which works well for people within about a three-hour drive.",
+    title: "Virtual first, wherever you are.",
+    body: "You meet Liz one on one by video, from home or wherever you happen to be.",
   },
   finalCta: {
     title: "If the afternoon crash has become the plan, start with a conversation.",
@@ -214,12 +204,12 @@ export const energyVariants: Record<LandingVariant["id"], LandingVariant> = {
     meta: {
       title: "Tired of the 3pm crash",
       description:
-        "A physician-overseen virtual consult for busy adults near Boca Raton who are tired of running on coffee, earlier nights, and another round of supplements.",
+        "A physician-overseen virtual consult for busy adults who are tired of running on coffee, earlier nights, and another round of supplements.",
     },
     eyebrow: "Energy · Physician-overseen care",
     title: "You shouldn't be crashing at 3pm every day.",
     sub: "Coffee gets you through the day. You still wake up exhausted.",
-    situationIntro: "A few situations we hear. Not a diagnosis.",
+    situationIntro: "A few situations that might sound familiar. Not a diagnosis.",
     situations: neutralSituations,
     heroPhoto: "waitingRoom",
     carePhoto: "withPatient",
@@ -239,7 +229,7 @@ export const energyVariants: Record<LandingVariant["id"], LandingVariant> = {
     meta: {
       title: "Tired of the 3pm crash",
       description:
-        "A physician-overseen virtual consult for women near Boca Raton who are getting through the drop-off, the meetings, and dinner on coffee.",
+        "A physician-overseen virtual consult for women who are getting through the drop-off, the meetings, and dinner on coffee.",
     },
     eyebrow: "Energy · Physician-overseen care",
     title: "You shouldn't be crashing at 3pm every day.",
@@ -285,7 +275,7 @@ export const energyVariants: Record<LandingVariant["id"], LandingVariant> = {
     stepBodies: [
       "The full history first: diet, sleep, stress, and what has already been tried.",
       stepTwo,
-      "Comprehensive bloodwork, read against optimized ranges, then one personalized, monitored plan for those drivers together. Many people notice steadier afternoons first. In-clinic visits are in Boca Raton.",
+      "Comprehensive bloodwork, read against optimized ranges, then one personalized, monitored plan for those drivers together. Many people notice steadier afternoons first.",
     ],
     extraFaqs: [
       {
@@ -294,12 +284,12 @@ export const energyVariants: Record<LandingVariant["id"], LandingVariant> = {
           "A comprehensive blood panel, including hormones, thyroid, metabolic, and nutrient markers, read against optimized ranges. Liz looks for the drivers together, usually more than one, then builds one personalized, monitored plan. Many people notice steadier energy first. Labs are ordered when they make sense.",
       },
       {
-        question: "Where are in-clinic visits?",
-        answer: "In Boca Raton, FL. Best within about a three-hour drive. The consult itself is by video.",
+        question: "Is care virtual?",
+        answer: "Yes. Your consult with Liz is one on one by video, from wherever you are. Liz will talk through how the rest of your care works on your consult.",
       },
     ],
     faqOverrides: [costFaq, virtualFaq],
-    omitFaqs: ["Where is treatment?"],
+    omitFaqs: ["Who will I talk with?"],
     heroPhoto: "waitingRoom",
     carePhoto: "withWoman",
     images: [
@@ -318,7 +308,7 @@ export const energyVariants: Record<LandingVariant["id"], LandingVariant> = {
     meta: {
       title: "Running on fumes by mid-afternoon",
       description:
-        "A physician-overseen virtual consult for men near Boca Raton who are running on fumes by mid-afternoon, with long hours and people counting on them.",
+        "A physician-overseen virtual consult for men who are running on fumes by mid-afternoon, with long hours and people counting on them.",
     },
     eyebrow: "Energy · Physician-overseen care",
     title: "Running on fumes by mid-afternoon?",
@@ -364,7 +354,7 @@ export const energyVariants: Record<LandingVariant["id"], LandingVariant> = {
     stepBodies: [
       "The full history first: diet, sleep, stress, long hours, and what has already been tried.",
       stepTwo,
-      "Comprehensive bloodwork, read against optimized ranges, then one personalized, monitored plan for those drivers together. Many people notice steadier afternoons and better recovery first. In-clinic visits are in Boca Raton.",
+      "Comprehensive bloodwork, read against optimized ranges, then one personalized, monitored plan for those drivers together. Many people notice steadier afternoons and better recovery first.",
     ],
     extraFaqs: [
       {
@@ -373,12 +363,12 @@ export const energyVariants: Record<LandingVariant["id"], LandingVariant> = {
           "A comprehensive blood panel, including hormones, thyroid, metabolic, and nutrient markers, read against optimized ranges. Liz looks for the drivers together, usually more than one, then builds one personalized, monitored plan. Many people notice steadier energy and better recovery first. Labs are ordered when they make sense.",
       },
       {
-        question: "Where are in-clinic visits?",
-        answer: "In Boca Raton, FL. Best within about a three-hour drive. The consult itself is by video.",
+        question: "Is care virtual?",
+        answer: "Yes. Your consult with Liz is one on one by video, from wherever you are. Liz will talk through how the rest of your care works on your consult.",
       },
     ],
     faqOverrides: [costFaq, virtualFaq],
-    omitFaqs: ["Where is treatment?"],
+    omitFaqs: ["Who will I talk with?"],
     heroPhoto: "waitingRoom",
     carePhoto: "withMan",
     images: [

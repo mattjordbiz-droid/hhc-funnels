@@ -22,7 +22,7 @@ export const dismissedVariants = {
     meta: {
       title: "Labs were normal. You still don't feel right",
       description:
-        "A longer virtual consult with Liz in Boca Raton for women who were told the labs look normal and still don't feel like themselves.",
+        "A longer virtual consult, one on one with Liz, for women who were told the labs look normal and still don't feel like themselves.",
     },
     eyebrow: "Dismissed · Physician-overseen care",
     title: "Your labs came back normal. You still don't feel right.",
@@ -61,7 +61,7 @@ export const dismissedVariants = {
     meta: {
       title: "Labs were normal. You still don't feel right",
       description:
-        "A longer virtual consult with Liz in Boca Raton for men who were told the labs look normal and still don't feel like themselves.",
+        "A longer virtual consult, one on one with Liz, for men who were told the labs look normal and still don't feel like themselves.",
     },
     eyebrow: "Dismissed · Physician-overseen care",
     title: "Your labs came back normal. You still don't feel right.",
@@ -103,7 +103,7 @@ export const brainFogVariants = {
     meta: {
       title: "Rereading the same email",
       description:
-        "A physician-overseen virtual consult with Liz for women near Boca Raton who are rereading the same email and losing words mid-sentence.",
+        "A physician-overseen virtual consult with Liz for women who are rereading the same email and losing words mid-sentence.",
     },
     eyebrow: "Focus · Physician-overseen care",
     title: "Rereading the same email three times isn't normal.",
@@ -142,7 +142,7 @@ export const brainFogVariants = {
     meta: {
       title: "When the names stop sticking",
       description:
-        "A physician-overseen virtual consult with Liz for men near Boca Raton who need a clear head through long days and big decisions.",
+        "A physician-overseen virtual consult with Liz for men who need a clear head through long days and big decisions.",
     },
     eyebrow: "Focus · Physician-overseen care",
     title: "The name, the number, the next decision. They aren't sticking.",
