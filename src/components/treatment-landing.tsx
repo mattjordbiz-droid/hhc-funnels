@@ -7,7 +7,6 @@ import { Button } from "@/components/ui/button";
 import { liz } from "@/config/site";
 import { theme, type BrandPhoto } from "@/config/theme";
 import {
-  treatmentConsultCost,
   treatmentCta,
   treatmentHeroNote,
   treatmentSteps,
@@ -224,7 +223,6 @@ export function TreatmentLanding({ page }: { page: TreatmentPage }) {
             </ol>
             <div className="mt-9">
               <Cta className="w-full sm:w-fit" testId="treatment-steps-cta" />
-              <p className="mt-3 max-w-md text-sm leading-snug text-muted">{treatmentConsultCost}</p>
             </div>
           </div>
         </section>
@@ -259,7 +257,6 @@ export function TreatmentLanding({ page }: { page: TreatmentPage }) {
               <Eyebrow light>Complimentary call</Eyebrow>
               <h2 className="mt-3 font-serif text-4xl font-medium leading-[1.06] tracking-[-0.015em] lg:text-6xl">{page.finalTitle}</h2>
               <p className="mt-4 max-w-xl text-base leading-relaxed text-cream/85 lg:text-lg">{page.finalBody}</p>
-              <p className="mt-6 max-w-md border-l-2 border-cream/30 pl-4 text-sm leading-snug text-cream/80">{treatmentConsultCost}</p>
             </div>
             <ContactRequestForm
               angle={page.quiz}

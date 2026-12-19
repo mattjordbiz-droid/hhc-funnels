@@ -19,15 +19,11 @@ test("concierge copy follows the HHC rules", () => {
     else if (v && typeof v === "object") Object.values(v).forEach(walk);
   };
   walk(concierge);
-  const mentions = strings.filter((s) => s.includes("$150"));
-  assert.ok(mentions.length > 0);
-  for (const s of mentions) {
-    assert.match(s, /Your \$150 goes toward any treatment or bloodwork if you move ahead\./, s);
-  }
+  assert.equal(strings.filter((s) => s.includes("$150") || /\b150\b/.test(s)).length, 0);
 });
 
 test("membership pricing is left off by default", () => {
-  assert.match(concierge.membershipLine, /discussed on your consult/);
+  assert.match(concierge.membershipLine, /discussed with Liz on your call/);
 });
 
 test("concierge CTA scrolls to the contact form on the page, not a quiz", () => {
@@ -73,13 +69,13 @@ test("concierge hero leads with the introductory call and does not show the pric
   for (const s of hero) assert.doesNotMatch(s, /\$\d|\bprice|\bcost/i, s);
   assert.match(concierge.heroNote, /complimentary call/);
   assert.equal(concierge.heroNote, "Get a complimentary call with Liz Suarez to make sure concierge care is the right fit for you.");
-  // The price stays disclosed further down, with the credit line.
-  assert.match(concierge.faqs.map((f) => f.answer).join("\n"), /The consult is \$150 and virtual\. Your \$150 goes toward any treatment or bloodwork if you move ahead\./);
+  // No $150 consult price anywhere on /concierge (Matthew, 19 Dec 2026).
+  assert.doesNotMatch(conciergeStrings.join("\n"), /\$150|\b150\b/);
   const landing = readFileSync(new URL("../components/concierge-landing.tsx", import.meta.url), "utf8");
   const start = landing.indexOf('id="hero"');
   const heroSection = landing.slice(start, landing.indexOf("</section>", start));
   assert.ok(start >= 0 && heroSection.length > 0);
-  assert.doesNotMatch(heroSection, /consultCost|\$150/);
+  assert.doesNotMatch(heroSection, /\$150/);
 });
 
 const conciergeStrings = (() => {
@@ -101,16 +97,19 @@ test("concierge hero has no price and keeps the introductory call CTA", () => {
   assert.match(concierge.heroNote, /right fit for you/);
 });
 
-test("every concierge $150 mention keeps the credit line", () => {
-  const mentions = conciergeStrings.filter((s) => s.includes("$150"));
-  assert.ok(mentions.length >= 1);
-  for (const s of mentions) {
-    assert.ok(s.includes("Your $150 goes toward any treatment or bloodwork if you move ahead."), s);
-  }
-  // Disclosed lower down: FAQ and the steps and closing sections.
-  assert.ok(concierge.faqs.some((f) => f.answer.includes("$150")));
+test("concierge page has zero $150 consult mentions", () => {
+  assert.equal(conciergeStrings.filter((s) => s.includes("$150") || /\b150\b/.test(s)).length, 0);
+  assert.doesNotMatch(conciergeStrings.join("\n"), /goes toward/i);
   const landing = readFileSync(new URL("../components/concierge-landing.tsx", import.meta.url), "utf8");
-  assert.ok((landing.match(/\{concierge\.consultCost\}/g) ?? []).length >= 2);
+  const page = readFileSync(new URL("../app/(site)/concierge/page.tsx", import.meta.url), "utf8");
+  const form = readFileSync(new URL("../components/contact-request-form.tsx", import.meta.url), "utf8");
+  assert.doesNotMatch(landing + page + form, /\$150|consultCost/);
+  // Cost FAQ answers honestly without a price.
+  const cost = concierge.faqs.find((f) => /cost/i.test(f.question));
+  assert.ok(cost);
+  assert.match(cost!.answer, /complimentary/i);
+  assert.match(cost!.answer, /consultation is included when you move forward/);
+  assert.deepEqual(concierge.steps.map((x) => x.title), ["Request a complimentary call", "Speak with Liz Suarez personally", "Move forward at your own pace"]);
 });
 
 test("concierge copy has no team or 'we' framing", () => {
@@ -163,7 +162,7 @@ test("concierge hero is Draft A and the preview query param is removed", () => {
     concierge.sub,
     "Members get Liz Suarez's direct phone number and can text her when they need her. Virtual concierge care, from wherever you are.",
   );
-  assert.deepEqual([...concierge.heroFacts], ["Direct access for members", "Text Liz when you need her", "Consult by video", "One on one with Liz"]);
+  assert.deepEqual([...concierge.heroFacts], ["Direct access for members", "Text Liz when you need her", "Virtual care", "One on one with Liz"]);
   const page = readFileSync(new URL("../app/(site)/concierge/page.tsx", import.meta.url), "utf8");
   const landing = readFileSync(new URL("../components/concierge-landing.tsx", import.meta.url), "utf8");
   assert.doesNotMatch(page + landing, /searchParams|concierge-heroes|hero-draft/);

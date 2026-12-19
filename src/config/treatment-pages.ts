@@ -60,8 +60,6 @@ export const treatmentCta = "Request a complimentary call";
 
 export const treatmentHeroNote = `Get a complimentary call with ${followUpContactStart()} to make sure this is the right treatment for you.`;
 
-export const treatmentConsultCost =
-  "The consult is $150 and virtual. Your $150 goes toward any treatment or bloodwork if you move ahead.";
 
 export const treatmentStepsEyebrow = "Getting started";
 export const treatmentStepsTitle = "How it begins.";
@@ -69,31 +67,27 @@ export const treatmentStepsTitle = "How it begins.";
 export const treatmentSteps = [
   {
     title: "Request a complimentary call",
-    body: "Leave your name, phone, and email in the form on this page. No quiz needed. Liz Suarez calls you for a complimentary call to make sure this is the right treatment for you.",
+    body: "Leave your name, phone, and email in the form on this page. No quiz needed.",
   },
   {
-    title: "Your full virtual consultation",
-    body: `If you decide to move forward, you meet Liz one on one by video for your full consultation, from wherever you are. Plan on about an hour. ${treatmentConsultCost}`,
+    title: "Speak with Liz Suarez personally",
+    body: "Liz calls you for a complimentary call to talk through your goals, make sure this is the right treatment for you, and walk you through your options and pricing. Her consultation is included when you move forward with treatment.",
   },
   {
-    title: "Decide on your plan together",
-    body: "If you move ahead, Liz builds your plan around your history and labs, and walks you through your options.",
+    title: "Move forward at your own pace",
+    body: "If you'd like to move ahead, Liz builds a plan around your history and labs, and walks you through your next steps.",
   },
 ] as const;
 
 const consultFaqs: Faq[] = [
   {
-    question: "Is the consult virtual?",
+    question: "What happens on the complimentary call?",
     answer:
-      "Yes. Your first step is a complimentary call with Liz Suarez to make sure this is the right treatment for you. If you decide to move forward, your full consultation with Liz is one on one by video, from wherever you are.",
+      "Liz Suarez calls you personally to talk through your goals, make sure this is the right treatment for you, and walk you through your options. Ongoing care is virtual, one on one with Liz, from wherever you are.",
   },
   {
-    question: "What does the consult cost?",
-    answer: treatmentConsultCost,
-  },
-  {
-    question: "How long is it?",
-    answer: "Plan on about an hour.",
+    question: "What does it cost?",
+    answer: "Your first call with Liz is a complimentary call. On the call, she talks through your goals, walks you through clear treatment options and pricing, and explains that her consultation is included when you move forward with treatment. You decide whether you'd like to move forward after you speak with her.",
   },
   {
     question: "Do I need labs?",
@@ -122,7 +116,7 @@ const whyCommon = [
 
 const whyTitle = "A quick appointment looks at a few numbers. Liz looks at the whole picture.";
 
-const virtualFacts = ["Complimentary call with Liz", "Consult by video", "One on one with Liz"];
+const virtualFacts = ["Complimentary call with Liz", "Virtual care", "One on one with Liz"];
 
 const lizIntro =
   "From your first conversation, you work one on one with Liz Suarez, by video, from wherever you are. She takes the time to look at your routine and history, and builds the plan with you.";
@@ -150,7 +144,7 @@ export const treatmentPages: Record<TreatmentSlug, TreatmentPage> = {
       },
       {
         title: "NAD IV therapy",
-        body: "An NAD infusion, discussed during your consult to see whether it fits your goals.",
+        body: "An NAD infusion, discussed with Liz to see whether it fits your goals.",
       },
       {
         title: "High-dose vitamin C IV",
@@ -222,7 +216,7 @@ export const treatmentPages: Record<TreatmentSlug, TreatmentPage> = {
     faqs: [
       ...consultFaqs,
       {
-        question: "Is bloodwork included in the consult?",
+        question: "Is bloodwork included?",
         answer:
           "No. Labs are ordered only if they make sense for you, and they're billed based on what's needed.",
       },
@@ -253,7 +247,7 @@ export const treatmentPages: Record<TreatmentSlug, TreatmentPage> = {
       },
       {
         title: "Hormone replacement therapy",
-        body: "Discussed on your consult. Whether it's right for you is decided with Liz and physician oversight, after your history and labs are reviewed.",
+        body: "Discussed with Liz on your call. Whether it's right for you is decided with Liz and physician oversight, after your history and labs are reviewed.",
       },
       {
         title: "Lifestyle support",
@@ -271,9 +265,9 @@ export const treatmentPages: Record<TreatmentSlug, TreatmentPage> = {
     faqs: [
       ...consultFaqs,
       {
-        question: "Will I be prescribed something on the consult?",
+        question: "Will I be prescribed something?",
         answer:
-          "Not automatically. The consult is a one-on-one conversation about your history and goals. Any care plan is decided with physician oversight.",
+          "Not automatically. Liz starts with a one-on-one conversation about your history and goals. Any care plan is decided with physician oversight.",
       },
     ],
     finalTitle: "Want your hormone health looked at in full? Get a complimentary call.",
@@ -344,7 +338,7 @@ export const treatmentPages: Record<TreatmentSlug, TreatmentPage> = {
     sub: "Heavy metal, mold exposure, and genetic health testing, reviewed alongside your history and bloodwork. Start with a complimentary call with Liz Suarez.",
     heroFacts: virtualFacts,
     offersEyebrow: "Lab testing",
-    offersTitle: "Testing Liz can discuss on your consult",
+    offersTitle: "Testing Liz can discuss with you",
     offers: [
       {
         title: "Heavy metal testing",

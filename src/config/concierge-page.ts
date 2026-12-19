@@ -29,8 +29,6 @@ export const conciergeRequestHref = "#request-call";
 
 export const conciergeCta = "Request a complimentary call";
 
-const consultCost = "The consult is $150 and virtual. Your $150 goes toward any treatment or bloodwork if you move ahead.";
-
 /** Direct access is part of the concierge membership, per Liz's feedback. */
 const emergencyNote = "Direct access isn't for emergencies. If you have a medical emergency, call 911.";
 
@@ -42,8 +40,7 @@ export const concierge = {
   title: "A personal practitioner, only a text away.",
   sub: "Members get Liz Suarez's direct phone number and can text her when they need her. Virtual concierge care, from wherever you are.",
   heroNote: `Get a complimentary call with ${followUpContactStart()} to make sure concierge care is the right fit for you.`,
-  consultCost,
-  heroFacts: ["Direct access for members", "Text Liz when you need her", "Consult by video", "One on one with Liz"],
+  heroFacts: ["Direct access for members", "Text Liz when you need her", "Virtual care", "One on one with Liz"],
 
   pillars: [
     {
@@ -103,7 +100,7 @@ export const concierge = {
       body: "Support with nutrition, sleep, stress, and daily habits, with accountability along the way.",
     },
   ],
-  includesNote: "What belongs in your plan is decided with Liz on your consult.",
+  includesNote: "What belongs in your plan is decided with Liz.",
 
   lizEyebrow: "Your practitioner",
   lizTitle: "Liz, directly. One person who knows your story.",
@@ -114,7 +111,7 @@ export const concierge = {
   membershipTitle: "Membership means direct access to Liz.",
   membershipBody:
     "Members get Liz's direct phone number and can text her when they need her: a personal practitioner, only a text away. Membership is optional. If you prefer individual services without a membership, that's welcome too.",
-  membershipLine: "Membership options are discussed on your consult.",
+  membershipLine: "Membership options are discussed with Liz on your call.",
   membershipNote: emergencyNote,
 
   stepsEyebrow: "Getting started",
@@ -122,15 +119,15 @@ export const concierge = {
   steps: [
     {
       title: "Request a complimentary call",
-      body: "Leave your name, phone, and email in the form on this page. No quiz needed. Liz Suarez calls you for a complimentary call to make sure concierge care is the right fit for you.",
+      body: "Leave your name, phone, and email in the form on this page. No quiz needed.",
     },
     {
-      title: "Your full virtual consultation",
-      body: `If you decide to move forward, you meet Liz one on one by video for your full consultation, from wherever you are. Plan on about an hour. ${consultCost}`,
+      title: "Speak with Liz Suarez personally",
+      body: "Liz calls you for a complimentary call to talk through your goals, make sure concierge care is the right fit for you, and walk you through your options and pricing. Her consultation is included when you move forward with care.",
     },
     {
-      title: "Decide on your plan together",
-      body: "If you move ahead, Liz builds your plan around your history and labs, and walks you through your options, including membership with direct access to her.",
+      title: "Move forward at your own pace",
+      body: "If you'd like to move ahead, Liz builds a plan around your history and labs, and walks you through your options, including membership with direct access to her.",
     },
   ],
 
@@ -140,24 +137,25 @@ export const concierge = {
     {
       question: "Is care virtual?",
       answer:
-        "Yes. Your consult with Liz is one on one by video, from wherever you are. Liz will talk through how the rest of your care works on your consult.",
+        "Yes. Your care with Liz is one on one and virtual, from wherever you are. Liz will talk through how the rest of your care works on your complimentary call.",
     },
     {
       question: "Will I have direct access to Liz?",
       answer: `Members get Liz Suarez's direct phone number and can text her when they need her. ${emergencyNote}`,
     },
     {
-      question: "What does the consult cost?",
-      answer: consultCost,
+      question: "What does it cost?",
+      answer:
+        "Your first call with Liz is a complimentary call. On the call, she talks through your goals, walks you through clear treatment options and pricing, and explains that her consultation is included when you move forward with care. You decide whether you'd like to move forward after you speak with her.",
     },
     {
       question: "Do I have to join a membership?",
       answer:
-        "No. Membership is completely optional, and individual services are available without a membership commitment. Membership options are discussed on your consult.",
+        "No. Membership is completely optional, and individual services are available without a membership commitment. Membership options are discussed with Liz on your call.",
     },
     {
       question: "What happens after I request a complimentary call?",
-      answer: `${followUpContactStart()} will call you for a complimentary call to make sure concierge care is the right fit for you. If you decide to move forward, she will set up your full virtual consultation.`,
+      answer: `${followUpContactStart()} will call you for a complimentary call to make sure concierge care is the right fit for you. If you decide to move forward, she will walk you through your options and pricing, and her consultation is included when you move forward with care.`,
     },
     {
       question: "Do I need labs?",

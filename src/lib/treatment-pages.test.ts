@@ -1,7 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import {
-  treatmentConsultCost,
   treatmentCta,
   treatmentHeroNote,
   treatmentPages,
@@ -49,13 +48,8 @@ test("treatment page copy follows the HHC and Google rules", () => {
   for (const slug of treatmentSlugs) {
     const text = visibleText(treatmentPages[slug]);
     assert.doesNotMatch(text, banned, slug);
-    // Every $150 mention carries the credit line.
-    const pieces = text.split("\n");
-    for (const piece of pieces) {
-      if (piece.includes("$150")) {
-        assert.match(piece, /Your \$150 goes toward any treatment or bloodwork if you move ahead\./, `${slug}: ${piece}`);
-      }
-    }
+    // No $150 consult price anywhere on the treatment pages (Matthew, 19 Dec 2026).
+    assert.doesNotMatch(text, /\$150|\b150\b|goes toward/i, slug);
   }
 });
 
@@ -93,13 +87,7 @@ test("treatment page heroes lead with the introductory call and do not show the 
     assert.match(page.sub, /complimentary call/, slug);
     assert.equal(treatmentCta, "Request a complimentary call");
     assert.equal(treatmentHeroNote, "Get a complimentary call with Liz Suarez to make sure this is the right treatment for you.");
-    // The price is disclosed in How it begins and the closing section too.
-    assert.equal(treatmentConsultCost, "The consult is $150 and virtual. Your $150 goes toward any treatment or bloodwork if you move ahead.");
-    // The price stays disclosed in the FAQ, with the credit line.
-    assert.ok(
-      page.faqs.some((f) => f.answer.includes("The consult is $150 and virtual. Your $150 goes toward any treatment or bloodwork if you move ahead.")),
-      slug,
-    );
+    assert.doesNotMatch(visibleText(page), /\$150/, slug);
   }
 });
 
@@ -109,7 +97,6 @@ const componentText = [
   ...treatmentSlugs.map((slug) => visibleText(treatmentPages[slug])),
   treatmentCta,
   treatmentHeroNote,
-  treatmentConsultCost,
 ].join("\n");
 
 test("treatment pages have no team or 'we' framing", () => {
@@ -149,8 +136,8 @@ test("treatment pages are noindex and keep the page tag", () => {
   }
 });
 
-test("only the initial call is complimentary; the $150 consultation never is", () => {
-  const strings: string[] = [treatmentCta, treatmentHeroNote, treatmentConsultCost, ...treatmentSteps.flatMap((s) => [s.title, s.body])];
+test("only the initial call is complimentary; treatment pages show no $150 consult", () => {
+  const strings: string[] = [treatmentCta, treatmentHeroNote, ...treatmentSteps.flatMap((s) => [s.title, s.body])];
   const walk = (v: unknown) => {
     if (typeof v === "string") strings.push(v);
     else if (Array.isArray(v)) v.forEach(walk);
@@ -162,9 +149,16 @@ test("only the initial call is complimentary; the $150 consultation never is", (
   for (const m of all.matchAll(/complimentary/gi)) {
     assert.match(all.slice(m.index, m.index + 18), /^complimentary call/i, all.slice(Math.max(0, m.index - 60), m.index + 40));
   }
-  for (const s of strings.filter((x) => x.includes("$150"))) assert.doesNotMatch(s, /free|complimentary|no cost/i, s);
-  assert.equal(treatmentSteps[0].title, "Request a complimentary call");
-  assert.match(treatmentSteps[1].title, /full virtual consultation/i);
-  assert.match(treatmentSteps[1].body, /If you decide to move forward/);
-  assert.ok(treatmentSteps[1].body.includes("The consult is $150 and virtual. Your $150 goes toward any treatment or bloodwork if you move ahead."));
+  assert.equal(strings.filter((x) => x.includes("$150") || /\b150\b/.test(x)).length, 0);
+  assert.doesNotMatch(all, /goes toward/i);
+  const landing = readFileSync(new URL("../components/treatment-landing.tsx", import.meta.url), "utf8");
+  const form = readFileSync(new URL("../components/contact-request-form.tsx", import.meta.url), "utf8");
+  assert.doesNotMatch(landing + form, /\$150|ConsultCost/);
+  assert.deepEqual(treatmentSteps.map((x) => x.title), ["Request a complimentary call", "Speak with Liz Suarez personally", "Move forward at your own pace"]);
+  for (const slug of treatmentSlugs) {
+    const cost = treatmentPages[slug].faqs.find((f) => /cost/i.test(f.question));
+    assert.ok(cost, slug);
+    assert.match(cost!.answer, /complimentary/i, slug);
+    assert.match(cost!.answer, /consultation is included when you move forward with treatment/, slug);
+  }
 });
