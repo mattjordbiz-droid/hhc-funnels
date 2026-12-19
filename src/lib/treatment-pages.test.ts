@@ -90,9 +90,9 @@ test("treatment page heroes lead with the introductory call and do not show the 
     for (const s of [page.eyebrow, page.title, page.sub, treatmentCta, treatmentHeroNote, ...page.heroFacts]) {
       assert.doesNotMatch(s, /\$\d/, slug + ": " + s);
     }
-    assert.match(page.sub, /introductory call/, slug);
-    assert.equal(treatmentCta, "Request an introductory call");
-    assert.match(treatmentHeroNote, /Start with an introductory call\. Liz Suarez will get to know you and see how she can help\./);
+    assert.match(page.sub, /complimentary call/, slug);
+    assert.equal(treatmentCta, "Request a complimentary call");
+    assert.equal(treatmentHeroNote, "Get a complimentary call with Liz Suarez to make sure this is the right treatment for you.");
     // The price is disclosed in How it begins and the closing section too.
     assert.equal(treatmentConsultCost, "The consult is $150 and virtual. Your $150 goes toward any treatment or bloodwork if you move ahead.");
     // The price stays disclosed in the FAQ, with the credit line.
@@ -128,13 +128,13 @@ test("treatment pages keep Boca Raton only for in-person IV therapy", () => {
   }
   const iv = visibleText(treatmentPages["iv-therapy"]);
   assert.match(iv, /Boca Raton/);
-  assert.match(iv, /virtual introductory call/i);
+  assert.match(iv, /complimentary call with Liz Suarez/i);
 });
 
 test("treatment pages make no response-time or free claims and use US spelling", () => {
   assert.doesNotMatch(
     componentText,
-    /24\/7|24 hours|around the clock|anytime|always (available|reachable)|within (an?|one|\d+)\s*(minutes?|hours?)|same[- ]day|right away|immediately|\b(complimentary|no obligation)\b/i,
+    /24\/7|24 hours|around the clock|anytime|always (available|reachable)|within (an?|one|\d+)\s*(minutes?|hours?)|same[- ]day|right away|immediately|\bno obligation\b/i,
   );
   assert.doesNotMatch(componentText, /\bcolou?r|optimise|personalise|organised?\b/i);
   // No direct-access claim on these pages, so no 911 note is required.
@@ -147,4 +147,24 @@ test("treatment pages are noindex and keep the page tag", () => {
     assert.match(src, /robots: \{ index: false, follow: false \}/, slug);
     assert.equal(treatmentPageTag(`/${slug}/`), `page-${slug}`);
   }
+});
+
+test("only the initial call is complimentary; the $150 consultation never is", () => {
+  const strings: string[] = [treatmentCta, treatmentHeroNote, treatmentConsultCost, ...treatmentSteps.flatMap((s) => [s.title, s.body])];
+  const walk = (v: unknown) => {
+    if (typeof v === "string") strings.push(v);
+    else if (Array.isArray(v)) v.forEach(walk);
+    else if (v && typeof v === "object") Object.values(v).forEach(walk);
+  };
+  for (const slug of treatmentSlugs) walk(treatmentPages[slug]);
+  const all = strings.join("\n");
+  assert.doesNotMatch(all, /\bfree\b/i);
+  for (const m of all.matchAll(/complimentary/gi)) {
+    assert.match(all.slice(m.index, m.index + 18), /^complimentary call/i, all.slice(Math.max(0, m.index - 60), m.index + 40));
+  }
+  for (const s of strings.filter((x) => x.includes("$150"))) assert.doesNotMatch(s, /free|complimentary|no cost/i, s);
+  assert.equal(treatmentSteps[0].title, "Request a complimentary call");
+  assert.match(treatmentSteps[1].title, /full virtual consultation/i);
+  assert.match(treatmentSteps[1].body, /If you decide to move forward/);
+  assert.ok(treatmentSteps[1].body.includes("The consult is $150 and virtual. Your $150 goes toward any treatment or bloodwork if you move ahead."));
 });

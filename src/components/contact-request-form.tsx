@@ -101,8 +101,7 @@ export function ContactRequestForm({
           Thank you{fields.firstName.trim() ? `, ${fields.firstName.trim()}` : ""}.
         </h3>
         <p className="mt-3 text-base leading-relaxed text-muted">
-          {followUpContactStart()} will contact you personally to set up your introductory call, get to know you, and see
-          how she can help.
+          Thank you. {followUpContactStart()} will contact you personally for your complimentary call.
         </p>
       </div>
     );
@@ -190,7 +189,7 @@ export function ContactRequestForm({
         </p>
       ) : null}
       <Button type="submit" size="lg" className="mx-0 mt-6 w-full" disabled={pending} data-testid="contact-request-submit">
-        {pending ? "Sending…" : "Request an introductory call"}
+        {pending ? "Sending…" : "Request a complimentary call"}
       </Button>
       <p className="mt-4 text-xs leading-relaxed text-muted">
         Your details go to the practice so Liz Suarez can contact you. They aren&apos;t sent to advertising platforms.{" "}

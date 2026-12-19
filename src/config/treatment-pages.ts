@@ -56,9 +56,9 @@ export type TreatmentPage = {
   finalBody: string;
 };
 
-export const treatmentCta = "Request an introductory call";
+export const treatmentCta = "Request a complimentary call";
 
-export const treatmentHeroNote = `Start with an introductory call. ${followUpContactStart()} will get to know you and see how she can help.`;
+export const treatmentHeroNote = `Get a complimentary call with ${followUpContactStart()} to make sure this is the right treatment for you.`;
 
 export const treatmentConsultCost =
   "The consult is $150 and virtual. Your $150 goes toward any treatment or bloodwork if you move ahead.";
@@ -68,12 +68,12 @@ export const treatmentStepsTitle = "How it begins.";
 
 export const treatmentSteps = [
   {
-    title: "Request an introductory call",
-    body: "Leave your name, phone, and email in the form on this page. No quiz needed.",
+    title: "Request a complimentary call",
+    body: "Leave your name, phone, and email in the form on this page. No quiz needed. Liz Suarez calls you for a complimentary call to make sure this is the right treatment for you.",
   },
   {
-    title: "Talk with Liz by video",
-    body: `${followUpContactStart()} will contact you to set up your one-on-one video consult, from wherever you are. Plan on about an hour.`,
+    title: "Your full virtual consultation",
+    body: `If you decide to move forward, you meet Liz one on one by video for your full consultation, from wherever you are. Plan on about an hour. ${treatmentConsultCost}`,
   },
   {
     title: "Decide on your plan together",
@@ -85,7 +85,7 @@ const consultFaqs: Faq[] = [
   {
     question: "Is the consult virtual?",
     answer:
-      "Yes. Your first step is a virtual introductory call, and your consult with Liz is one on one by video, from wherever you are.",
+      "Yes. Your first step is a complimentary call with Liz Suarez to make sure this is the right treatment for you. If you decide to move forward, your full consultation with Liz is one on one by video, from wherever you are.",
   },
   {
     question: "What does the consult cost?",
@@ -122,7 +122,7 @@ const whyCommon = [
 
 const whyTitle = "A quick appointment looks at a few numbers. Liz looks at the whole picture.";
 
-const virtualFacts = ["Virtual introductory call", "Consult by video", "One on one with Liz"];
+const virtualFacts = ["Complimentary call with Liz", "Consult by video", "One on one with Liz"];
 
 const lizIntro =
   "From your first conversation, you work one on one with Liz Suarez, by video, from wherever you are. She takes the time to look at your routine and history, and builds the plan with you.";
@@ -136,11 +136,11 @@ export const treatmentPages: Record<TreatmentSlug, TreatmentPage> = {
     quiz: "energy",
     metaTitle: "IV Therapy in Boca Raton",
     metaDescription:
-      "IV vitamin therapy and NAD IV in Boca Raton, FL. Start with a virtual introductory call with Liz Suarez.",
+      "IV vitamin therapy and NAD IV in Boca Raton, FL. Start with a complimentary call with Liz Suarez.",
     eyebrow: "IV Therapy · One on one with Liz Suarez",
     title: "IV therapy in Boca Raton, planned around you.",
-    sub: "IV vitamin therapy and NAD IV, with formulas chosen after a health assessment. Your first step is a virtual introductory call with Liz Suarez.",
-    heroFacts: ["Virtual introductory call", "One on one with Liz", "IV visits in Boca Raton"],
+    sub: "IV vitamin therapy and NAD IV, with formulas chosen after a health assessment. Your first step is a complimentary call with Liz Suarez.",
+    heroFacts: ["Complimentary call with Liz", "One on one with Liz", "IV visits in Boca Raton"],
     offersEyebrow: "IV therapy",
     offersTitle: "IV options Liz can discuss with you",
     offers: [
@@ -170,7 +170,7 @@ export const treatmentPages: Record<TreatmentSlug, TreatmentPage> = {
       {
         question: "Where does IV therapy happen?",
         answer:
-          "In person in Boca Raton, FL, if you and Liz decide it fits your plan. Your first step is a virtual introductory call.",
+          "In person in Boca Raton, FL, if you and Liz decide it fits your plan. Your first step is a complimentary call with Liz Suarez.",
       },
       {
         question: "How is the IV formula chosen?",
@@ -178,8 +178,8 @@ export const treatmentPages: Record<TreatmentSlug, TreatmentPage> = {
           "It starts with a health assessment. Liz reviews your history and goals, and formulas are customized from there.",
       },
     ],
-    finalTitle: "Thinking about IV therapy? Start with an introductory call.",
-    finalBody: "Share a little about what you're looking for. Liz Suarez will get to know you and see how she can help.",
+    finalTitle: "Thinking about IV therapy? Get a complimentary call.",
+    finalBody: "Leave your details below. Liz Suarez will call you for a complimentary call to get to know you and make sure this is the right treatment for you.",
   },
 
   bloodwork: {
@@ -190,10 +190,10 @@ export const treatmentPages: Record<TreatmentSlug, TreatmentPage> = {
     quiz: "energy",
     metaTitle: "Comprehensive Bloodwork with Liz Suarez",
     metaDescription:
-      "Comprehensive bloodwork and functional lab testing, read against optimized ranges. Start with a virtual introductory call with Liz Suarez.",
+      "Comprehensive bloodwork and functional lab testing, read against optimized ranges. Start with a complimentary call with Liz Suarez.",
     eyebrow: "Comprehensive Bloodwork · One on one with Liz Suarez",
     title: "Comprehensive bloodwork, read against your goals.",
-    sub: "A full panel, read against optimized ranges, so the plan isn't a guess. Start with a virtual introductory call with Liz Suarez.",
+    sub: "A full panel, read against optimized ranges, so the plan isn't a guess. Start with a complimentary call with Liz Suarez.",
     heroFacts: virtualFacts,
     offersEyebrow: "Bloodwork",
     offersTitle: "What comprehensive bloodwork covers",
@@ -227,8 +227,8 @@ export const treatmentPages: Record<TreatmentSlug, TreatmentPage> = {
           "No. Labs are ordered only if they make sense for you, and they're billed based on what's needed.",
       },
     ],
-    finalTitle: "Want your labs read in full context? Start with an introductory call.",
-    finalBody: "Share a little about what you're looking for. Liz Suarez will get to know you and see how she can help.",
+    finalTitle: "Want your labs read in full context? Get a complimentary call.",
+    finalBody: "Leave your details below. Liz Suarez will call you for a complimentary call to get to know you and make sure this is the right treatment for you.",
   },
 
   "hormone-health": {
@@ -239,10 +239,10 @@ export const treatmentPages: Record<TreatmentSlug, TreatmentPage> = {
     quiz: "energy",
     metaTitle: "Hormone Health for Women with Liz Suarez",
     metaDescription:
-      "Hormone health and hormone replacement therapy for women, starting with bloodwork and a virtual introductory call with Liz Suarez.",
+      "Hormone health and hormone replacement therapy for women, starting with bloodwork and a complimentary call with Liz Suarez.",
     eyebrow: "Hormone Health · One on one with Liz Suarez",
     title: "Hormone health for women, looked at in full.",
-    sub: "Hormone replacement therapy and hormone support, guided by your history and bloodwork. Start with a virtual introductory call with Liz Suarez.",
+    sub: "Hormone replacement therapy and hormone support, guided by your history and bloodwork. Start with a complimentary call with Liz Suarez.",
     heroFacts: virtualFacts,
     offersEyebrow: "Hormone health",
     offersTitle: "How Liz approaches hormone health",
@@ -276,8 +276,8 @@ export const treatmentPages: Record<TreatmentSlug, TreatmentPage> = {
           "Not automatically. The consult is a one-on-one conversation about your history and goals. Any care plan is decided with physician oversight.",
       },
     ],
-    finalTitle: "Want your hormone health looked at in full? Start with an introductory call.",
-    finalBody: "Share a little about what you're looking for. Liz Suarez will get to know you and see how she can help.",
+    finalTitle: "Want your hormone health looked at in full? Get a complimentary call.",
+    finalBody: "Leave your details below. Liz Suarez will call you for a complimentary call to get to know you and make sure this is the right treatment for you.",
   },
 
   "medical-weight-loss": {
@@ -288,11 +288,11 @@ export const treatmentPages: Record<TreatmentSlug, TreatmentPage> = {
     quiz: "weight-loss",
     metaTitle: "Medical Weight Loss with Liz Suarez",
     metaDescription:
-      "Medical weight loss with physician-overseen care from Liz Suarez. For adults 18 and older. Start with a virtual introductory call.",
+      "Medical weight loss with physician-overseen care from Liz Suarez. For adults 18 and older. Start with a complimentary call with Liz Suarez.",
     eyebrow: "Medical Weight Loss · One on one with Liz Suarez",
     notice: "For adults 18 and older.",
     title: "Medical weight loss, built around your week.",
-    sub: "When the diets, the apps, and the classes stopped working, start with the why. Then a virtual introductory call so Liz Suarez can get to know you.",
+    sub: "When the diets, the apps, and the classes stopped working, start with the why. Then a complimentary call with Liz Suarez to make sure this is the right treatment for you.",
     heroFacts: virtualFacts,
     offersEyebrow: "Medical weight loss",
     offersTitle: "What medical weight loss looks like with Liz",
@@ -325,9 +325,9 @@ export const treatmentPages: Record<TreatmentSlug, TreatmentPage> = {
         answer: "Yes. Adults 18 and older. Under 18, the check stops before any contact details.",
       },
     ],
-    finalTitle: "If nothing has changed, start with an introductory call.",
+    finalTitle: "If nothing has changed, start with a complimentary call.",
     finalBody:
-      "Share a little about what you're looking for. Liz Suarez will get to know you and see how she can help. Adults 18 and older.",
+      "Leave your details below. Liz Suarez will call you for a complimentary call to get to know you and make sure this is the right treatment for you. Adults 18 and older.",
   },
 
   "lab-testing": {
@@ -338,10 +338,10 @@ export const treatmentPages: Record<TreatmentSlug, TreatmentPage> = {
     quiz: "energy",
     metaTitle: "Functional Lab Testing with Liz Suarez",
     metaDescription:
-      "Functional lab testing, including heavy metal, mold exposure, and genetic health testing, read in full context. Start with a virtual introductory call with Liz Suarez.",
+      "Functional lab testing, including heavy metal, mold exposure, and genetic health testing, read in full context. Start with a complimentary call with Liz Suarez.",
     eyebrow: "Functional Lab Testing · One on one with Liz Suarez",
     title: "Functional lab testing, read in full context.",
-    sub: "Heavy metal, mold exposure, and genetic health testing, reviewed alongside your history and bloodwork. Start with a virtual introductory call with Liz Suarez.",
+    sub: "Heavy metal, mold exposure, and genetic health testing, reviewed alongside your history and bloodwork. Start with a complimentary call with Liz Suarez.",
     heroFacts: virtualFacts,
     offersEyebrow: "Lab testing",
     offersTitle: "Testing Liz can discuss on your consult",
@@ -374,8 +374,8 @@ export const treatmentPages: Record<TreatmentSlug, TreatmentPage> = {
         answer: "Only the ones that make sense for you. Liz recommends testing after reviewing your history.",
       },
     ],
-    finalTitle: "Wondering which tests make sense? Start with an introductory call.",
-    finalBody: "Share a little about what you're looking for. Liz Suarez will get to know you and see how she can help.",
+    finalTitle: "Wondering which tests make sense? Get a complimentary call.",
+    finalBody: "Leave your details below. Liz Suarez will call you for a complimentary call to get to know you and make sure this is the right treatment for you.",
   },
 };
 

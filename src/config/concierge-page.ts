@@ -27,7 +27,7 @@ export const conciergeContentName = "concierge";
 /** The CTAs on this page scroll to the contact form instead of opening a quiz. */
 export const conciergeRequestHref = "#request-call";
 
-export const conciergeCta = "Request an introductory call";
+export const conciergeCta = "Request a complimentary call";
 
 const consultCost = "The consult is $150 and virtual. Your $150 goes toward any treatment or bloodwork if you move ahead.";
 
@@ -37,11 +37,11 @@ const emergencyNote = "Direct access isn't for emergencies. If you have a medica
 export const concierge = {
   metaTitle: "Virtual Concierge Care with Liz Suarez",
   metaDescription:
-    "Virtual concierge care with Liz Suarez, from wherever you are. Members get her direct phone number. Start with an introductory call.",
+    "Virtual concierge care with Liz Suarez, from wherever you are. Members get her direct phone number. Start with a complimentary call.",
   eyebrow: "Holistic Health Concierge · Virtual care",
   title: "A personal practitioner, only a text away.",
   sub: "Members get Liz Suarez's direct phone number and can text her when they need her. Virtual concierge care, from wherever you are.",
-  heroNote: `Start with an introductory call. ${followUpContactStart()} will get to know you and see how she can help.`,
+  heroNote: `Get a complimentary call with ${followUpContactStart()} to make sure concierge care is the right fit for you.`,
   consultCost,
   heroFacts: ["Direct access for members", "Text Liz when you need her", "Consult by video", "One on one with Liz"],
 
@@ -121,12 +121,12 @@ export const concierge = {
   stepsTitle: "How it begins.",
   steps: [
     {
-      title: "Request an introductory call",
-      body: "Leave your name, phone, and email in the form on this page. No quiz needed.",
+      title: "Request a complimentary call",
+      body: "Leave your name, phone, and email in the form on this page. No quiz needed. Liz Suarez calls you for a complimentary call to make sure concierge care is the right fit for you.",
     },
     {
-      title: "Talk with Liz by video",
-      body: `${followUpContactStart()} will contact you to set up your one-on-one video consult, from wherever you are. Plan on about an hour.`,
+      title: "Your full virtual consultation",
+      body: `If you decide to move forward, you meet Liz one on one by video for your full consultation, from wherever you are. Plan on about an hour. ${consultCost}`,
     },
     {
       title: "Decide on your plan together",
@@ -156,8 +156,8 @@ export const concierge = {
         "No. Membership is completely optional, and individual services are available without a membership commitment. Membership options are discussed on your consult.",
     },
     {
-      question: "What happens after I request an introductory call?",
-      answer: `${followUpContactStart()} will contact you about your answers and your virtual consult.`,
+      question: "What happens after I request a complimentary call?",
+      answer: `${followUpContactStart()} will call you for a complimentary call to make sure concierge care is the right fit for you. If you decide to move forward, she will set up your full virtual consultation.`,
     },
     {
       question: "Do I need labs?",
@@ -165,6 +165,6 @@ export const concierge = {
     },
   ] satisfies Faq[],
 
-  finalTitle: "Start with an introductory call.",
-  finalBody: `Share a little about what you're looking for. ${followUpContactStart()} will contact you to set up your virtual consult, get to know you, and see how she can help.`,
+  finalTitle: "Start with a complimentary call.",
+  finalBody: `Leave your details below. ${followUpContactStart()} will call you for a complimentary call to get to know you and make sure concierge care is the right fit for you.`,
 } as const;

@@ -262,11 +262,11 @@ export function ConciergeLanding() {
           </div>
         </section>
 
-        {/* Request an introductory call: direct contact form, no quiz */}
+        {/* Request a complimentary call: direct contact form, no quiz */}
         <section id="request-call" className="scroll-mt-6 bg-sage-deep text-cream">
           <div className={`${shell} ${sectionY} grid gap-10 lg:grid-cols-[1fr_0.9fr] lg:gap-16`}>
             <div className="lg:pt-4">
-              <Eyebrow light>Introductory call</Eyebrow>
+              <Eyebrow light>Complimentary call</Eyebrow>
               <h2 className="mt-3 font-serif text-4xl font-medium leading-[1.06] tracking-[-0.015em] lg:text-6xl">{concierge.finalTitle}</h2>
               <p className="mt-4 max-w-xl text-base leading-relaxed text-cream/85 lg:text-lg">{concierge.finalBody}</p>
               <p className="mt-6 max-w-md border-l-2 border-cream/30 pl-4 text-sm leading-snug text-cream/80">{concierge.consultCost}</p>
