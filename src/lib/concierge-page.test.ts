@@ -5,7 +5,7 @@ import { concierge, conciergeCta, conciergePageTag, conciergePath, conciergeRequ
 import { ghlUpsertBody, leadTags, parseSafeLead } from "./lead-pipe";
 
 const banned =
-  /\b(stem cells?|exosomes?|prp|peptides?|glp-?1|semaglutide|tirzepatide|ozempic|wegovy|mounjaro|zepbound|methylene blue|cbd|chelation|plaquex|eboo|ozone|lyme|testosterone|estradiol|progesterone|cure|cures|guarantee|guaranteed|free|rn|testimonial|testimonials)\b|—|–|\$[0-9,]{4,}/i;
+  /\b(stem cells?|exosomes?|prp|glp-?1|semaglutide|tirzepatide|ozempic|wegovy|mounjaro|zepbound|methylene blue|cbd|chelation|plaquex|nad|ozone|lyme|testosterone|estradiol|progesterone|cure|cures|guarantee|guaranteed|free|rn|testimonial|testimonials)\b|—|–|\$[0-9,]{4,}/i;
 
 const text = JSON.stringify(concierge);
 
@@ -23,7 +23,7 @@ test("concierge copy follows the HHC rules", () => {
 });
 
 test("membership pricing is left off by default", () => {
-  assert.match(concierge.membershipLine, /discussed with Liz on your call/);
+  assert.match(concierge.membershipLine, /discussed with Liz/);
 });
 
 test("concierge CTA scrolls to the contact form on the page, not a quiz", () => {
@@ -68,7 +68,7 @@ test("concierge hero leads with the introductory call and does not show the pric
   const hero = [concierge.eyebrow, concierge.title, concierge.sub, conciergeCta, concierge.heroNote, ...concierge.heroFacts];
   for (const s of hero) assert.doesNotMatch(s, /\$\d|\bprice|\bcost/i, s);
   assert.match(concierge.heroNote, /complimentary call/);
-  assert.equal(concierge.heroNote, "Get a complimentary call with Liz Suarez to make sure concierge care is the right fit for you.");
+  assert.equal(concierge.heroNote, "Request a complimentary call with a staff member. It's a fit call, not a medical consultation. It's to make sure this is the right fit for you.");
   // No $150 consult price anywhere on /concierge (Matthew, 19 Dec 2026).
   assert.doesNotMatch(conciergeStrings.join("\n"), /\$150|\b150\b/);
   const landing = readFileSync(new URL("../components/concierge-landing.tsx", import.meta.url), "utf8");
@@ -108,8 +108,8 @@ test("concierge page has zero $150 consult mentions", () => {
   const cost = concierge.faqs.find((f) => /cost/i.test(f.question));
   assert.ok(cost);
   assert.match(cost!.answer, /complimentary/i);
-  assert.match(cost!.answer, /consultation is included when you move forward/);
-  assert.deepEqual(concierge.steps.map((x) => x.title), ["Request a complimentary call", "Speak with Liz Suarez personally", "Move forward at your own pace"]);
+  assert.match(cost!.answer, /consultation is included/);
+  assert.deepEqual(concierge.steps.map((x) => x.title), ["Request a complimentary call", "A complimentary call with a staff member", "Move forward at your own pace"]);
 });
 
 test("concierge copy has no team or 'we' framing", () => {
@@ -117,13 +117,15 @@ test("concierge copy has no team or 'we' framing", () => {
   assert.doesNotMatch(allCopy, /\bwe'(re|ll|ve)\b/i);
 });
 
-test("concierge copy has no in-clinic or local-only framing", () => {
+test("concierge copy has no in-clinic framing and offers virtual & in-person care", () => {
   assert.doesNotMatch(
     allCopy,
-    /\b(in[- ]clinic|clinic|waiting room|visit us|come in|in person|in-person|three-hour|drive|boca|office|directions)\b/i,
+    /\b(in[- ]clinic|clinic|waiting room|visit us|come in|three-hour|drive|boca|office|directions)\b/i,
   );
-  assert.match(allCopy, /virtual/i);
-  assert.match(allCopy, /wherever you are/i);
+  // Liz (25 Dec 2026): brick-and-mortar is involved; virtual & in-person care.
+  assert.match(allCopy, /virtual & in-person care/i);
+  assert.match(allCopy, /brick-and-mortar/i);
+  assert.doesNotMatch(allCopy, /virtual care|virtual concierge|wherever you are|by video/i);
   const landing = readFileSync(new URL("../components/concierge-landing.tsx", import.meta.url), "utf8");
   assert.doesNotMatch(landing, /waitingRoom|withWoman|clinic/i);
 });
@@ -160,9 +162,9 @@ test("concierge hero is Draft A and the preview query param is removed", () => {
   assert.equal(concierge.title, "A personal practitioner, only a text away.");
   assert.equal(
     concierge.sub,
-    "Members get Liz Suarez's direct phone number and can text her when they need her. Virtual concierge care, from wherever you are.",
+    "Members get Liz Suarez's direct phone number and can text her when they need her. Concierge care with virtual & in-person care and direct treatment with physicians.",
   );
-  assert.deepEqual([...concierge.heroFacts], ["Direct access for members", "Text Liz when you need her", "Virtual care", "One on one with Liz"]);
+  assert.deepEqual([...concierge.heroFacts], ["Direct access for members", "Virtual & in-person care", "Direct treatment with physicians", "One on one with Liz"]);
   const page = readFileSync(new URL("../app/(site)/concierge/page.tsx", import.meta.url), "utf8");
   const landing = readFileSync(new URL("../components/concierge-landing.tsx", import.meta.url), "utf8");
   assert.doesNotMatch(page + landing, /searchParams|concierge-heroes|hero-draft/);

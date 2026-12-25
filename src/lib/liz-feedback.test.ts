@@ -1,0 +1,251 @@
+import assert from "node:assert/strict";
+import { existsSync, readFileSync } from "node:fs";
+import test from "node:test";
+import { concierge, conciergeCta } from "../config/concierge-page";
+import {
+  fitCallNote,
+  ivOptionsMenu,
+  testingOptionsMenu,
+  treatmentCta,
+  treatmentHeroNote,
+  treatmentPages,
+  treatmentPageTag,
+  treatmentSlugs,
+  treatmentSteps,
+} from "../config/treatment-pages";
+import { leadTags, parseSafeLead } from "./lead-pipe";
+
+/** Liz's feedback via Matthew, 25 Dec 2026, across /concierge and the six treatment pages. */
+
+const read = (p: string) => readFileSync(new URL(p, import.meta.url), "utf8");
+
+function strings(v: unknown, out: string[] = []): string[] {
+  if (typeof v === "string") out.push(v);
+  else if (Array.isArray(v)) v.forEach((x) => strings(x, out));
+  else if (v && typeof v === "object") Object.values(v).forEach((x) => strings(x, out));
+  return out;
+}
+
+const sevenPages = ["/concierge", ...treatmentSlugs.map((s) => `/${s}`)];
+
+const treatmentCopy = [
+  ...strings(treatmentPages),
+  ...strings(ivOptionsMenu),
+  ...strings(testingOptionsMenu),
+  ...treatmentSteps.flatMap((s) => [s.title, s.body]),
+  treatmentCta,
+  treatmentHeroNote,
+  fitCallNote,
+].join("\n");
+const conciergeCopy = [...strings(concierge), conciergeCta].join("\n");
+const form = read("../components/contact-request-form.tsx");
+
+test("seven Google pages: /concierge plus six treatment pages including /peptide-therapy", () => {
+  assert.equal(sevenPages.length, 7);
+  assert.ok(treatmentSlugs.includes("peptide-therapy"));
+  for (const slug of treatmentSlugs) {
+    assert.ok(existsSync(new URL(`../app/(site)/${slug}/page.tsx`, import.meta.url)), slug);
+  }
+  const peptide = read("../app/(site)/peptide-therapy/page.tsx");
+  assert.match(peptide, /treatmentPages\["peptide-therapy"\]/);
+  assert.match(peptide, /robots: \{ index: false, follow: false \}/);
+  assert.equal(treatmentPages["peptide-therapy"].path, "/peptide-therapy");
+});
+
+test("a contact form lead from /peptide-therapy gets the page-peptide-therapy tag", () => {
+  assert.equal(treatmentPageTag("/peptide-therapy"), "page-peptide-therapy");
+  const parsed = parseSafeLead({
+    firstName: "HHC Test",
+    lastName: "",
+    email: "hhc-test@example.com",
+    phone: "(561) 555-0100",
+    angle: "energy",
+    audience: "neutral",
+    quizComplete: false,
+    attribution: { utm_source: "google", landing_path: "/peptide-therapy" },
+    pagePath: "/peptide-therapy",
+  });
+  assert.equal(parsed.ok, true);
+  if (parsed.ok) assert.ok(leadTags(parsed.lead).includes("page-peptide-therapy"));
+});
+
+test("zero $150 across all 7 pages, including the shared form and modals", () => {
+  for (const text of [treatmentCopy, conciergeCopy, form]) assert.doesNotMatch(text, /\$\s?150|\b150\b/);
+  for (const slug of treatmentSlugs) {
+    assert.doesNotMatch(read(`../app/(site)/${slug}/page.tsx`), /\$150/);
+  }
+});
+
+test("zero NAD on /concierge and /iv-therapy, including the IV options popup", () => {
+  assert.doesNotMatch(conciergeCopy, /nad/i);
+  const iv = [...strings(treatmentPages["iv-therapy"]), ...strings(ivOptionsMenu)].join("\n");
+  assert.doesNotMatch(iv, /nad/i);
+  assert.doesNotMatch(treatmentCopy, /\bnad\b/i);
+});
+
+test("complimentary call copy is a non-medical fit call with a staff member and never names Liz", () => {
+  // Hero note
+  for (const note of [treatmentHeroNote, concierge.heroNote]) {
+    assert.match(note, /staff member/);
+    assert.match(note, /not a medical consultation/);
+    assert.match(note, /right fit for you/);
+    assert.doesNotMatch(note, /Liz/);
+  }
+  // Steps
+  for (const steps of [treatmentSteps, concierge.steps]) {
+    const call = steps[1];
+    assert.match(call.title, /staff member/);
+    assert.match(call.body, /not a medical consultation/);
+    assert.doesNotMatch(`${call.title} ${call.body}`, /Liz/);
+  }
+  // Form section copy on each page
+  for (const slug of treatmentSlugs) {
+    const page = treatmentPages[slug];
+    assert.match(page.finalBody, /staff member/, slug);
+    assert.match(page.finalBody, /not a medical consultation/, slug);
+    assert.match(page.finalBody, /right fit for you/, slug);
+    assert.doesNotMatch(`${page.finalTitle} ${page.finalBody}`, /Liz/, slug);
+    for (const faq of page.faqs.filter((f) => /complimentary call/i.test(`${f.question} ${f.answer}`))) {
+      assert.doesNotMatch(faq.answer, /Liz/, `${slug}: ${faq.question}`);
+    }
+    assert.doesNotMatch(page.sub, /Liz/, slug);
+  }
+  assert.match(concierge.finalBody, /staff member/);
+  assert.match(concierge.finalBody, /not a medical consultation/);
+  assert.doesNotMatch(`${concierge.finalTitle} ${concierge.finalBody}`, /Liz/);
+  for (const faq of concierge.faqs.filter((f) => /complimentary call/i.test(`${f.question} ${f.answer}`))) {
+    assert.doesNotMatch(faq.answer, /Liz/, faq.question);
+  }
+  // Form and confirmation state (shared by all 7 pages)
+  assert.match(form, /data-testid="contact-request-form"/);
+  const from = form.indexOf("contact-request-confirmation");
+  const confirmation = form.slice(from, form.indexOf("</div>", from));
+  assert.match(confirmation, /A staff member will contact you for your complimentary call/);
+  assert.match(confirmation, /not a medical consultation/);
+  assert.match(confirmation, /right fit for you/);
+  assert.doesNotMatch(form, /Liz/);
+  // No quiz on any of the 7 pages
+  for (const file of ["../components/concierge-landing.tsx", "../components/treatment-landing.tsx"]) {
+    assert.match(read(file), /<ContactRequestForm/, file);
+    assert.doesNotMatch(read(file), /\/quiz/, file);
+  }
+});
+
+test("/concierge: OPTIONAL membership, EBOO, peptide therapy in hormones, virtual & in-person, physicians", () => {
+  assert.equal(concierge.membershipEyebrow, "OPTIONAL");
+  const landing = read("../components/concierge-landing.tsx");
+  assert.match(landing, /concierge-membership-optional/);
+  const iv = concierge.includes.find((i) => /IV/.test(i.title));
+  assert.ok(iv);
+  assert.match(`${iv!.title} ${iv!.body}`, /EBOO/);
+  assert.doesNotMatch(`${iv!.title} ${iv!.body}`, /NAD/i);
+  const hormones = concierge.includes.find((i) => /hormone/i.test(i.title));
+  assert.ok(hormones);
+  assert.match(hormones!.title, /peptide therapy/i);
+  assert.equal((hormones as { href?: string }).href, "/peptide-therapy");
+  assert.match(conciergeCopy, /virtual & in-person care/i);
+  assert.match(conciergeCopy, /direct treatment with physicians/i);
+  assert.match(conciergeCopy, /brick-and-mortar/i);
+  const direct = concierge.pillars.find((p) => /Direct access/.test(p.title));
+  assert.match(direct!.body, /virtual & in-person care/i);
+  assert.doesNotMatch(conciergeCopy, /virtual care|virtual-only|wherever you are/i);
+});
+
+test("/iv-therapy and /bloodwork have a Show all options popup with real options from Liz's site", () => {
+  const iv = treatmentPages["iv-therapy"];
+  assert.equal(iv.optionsMenu?.buttonLabel, "Show all IV options");
+  assert.equal(ivOptionsMenu.options.length, 10);
+  assert.deepEqual(
+    ivOptionsMenu.options.map((o) => o.title),
+    [
+      "IV Vitamin Therapy",
+      "High-Dose Vitamin C IV Therapy",
+      "EBOO IV Therapy (Extracorporeal Blood Oxygenation and Ozonation)",
+      "IV Ozone Therapy",
+      "Plaquex IV Therapy",
+      "IV Chelation Therapy",
+      "Methylene Blue IV Therapy",
+      "CBD IV Therapy",
+      "Procaine IV Therapy",
+      "Exosomes IV Therapy",
+    ],
+  );
+  assert.ok(iv.offers.some((o) => /EBOO/.test(o.title)));
+
+  const bw = treatmentPages.bloodwork;
+  assert.equal(bw.optionsMenu?.buttonLabel, "Show all testing options");
+  assert.equal(testingOptionsMenu.options.length, 7);
+  const names = testingOptionsMenu.options.map((o) => o.title).join("\n");
+  for (const n of ["Heavy metal", "Mold", "Lyme disease", "Genetic", "Advanced lab testing"]) assert.match(names, new RegExp(n));
+
+  const landing = read("../components/treatment-landing.tsx");
+  assert.match(landing, /<OptionsModal \{\.\.\.page\.optionsMenu\} \/>/);
+  const modal = read("../components/options-modal.tsx");
+  assert.match(modal, /role="dialog"/);
+  assert.match(modal, /aria-modal="true"/);
+  assert.match(modal, /aria-labelledby/);
+  assert.match(modal, /event\.key === "Escape"/);
+  assert.match(modal, /event\.target === event\.currentTarget/);
+  assert.match(modal, /aria-label="Close"/);
+  assert.match(modal, /overflow-y-auto/);
+  assert.match(modal, /font-serif/);
+});
+
+test("/bloodwork: normal ranges are not optimized, more markers, environmental testing", () => {
+  const text = strings(treatmentPages.bloodwork).join("\n");
+  assert.match(text, /"Normal" ranges are not optimized/);
+  assert.match(text, /More markers than most physicians ever run/);
+  assert.match(text, /Environmental testing for heavy metals, diseases, and parasites/);
+});
+
+test("/medical-weight-loss: first-month check-in and ongoing supervision", () => {
+  const text = strings(treatmentPages["medical-weight-loss"]).join("\n");
+  assert.match(text, /Everyone is prescribing Ozempic/);
+  assert.match(text, /no ongoing help, support, or management/);
+  assert.match(text, /losing weight too fast or not at all/);
+  assert.match(text, /negative impact on the body/);
+  assert.match(text, /first month/);
+  assert.match(text, /tailored plan that won't harm/);
+  assert.match(text, /supervised appropriately by a physician/);
+});
+
+test("/hormone-health links to /peptide-therapy and mentions the quarterly follow-up hormone panel", () => {
+  const page = treatmentPages["hormone-health"];
+  assert.equal(page.related?.href, "/peptide-therapy");
+  const text = strings(page).join("\n");
+  assert.match(text, /quarterly follow-up hormone panel/);
+  assert.match(text, /dosed appropriately/);
+  assert.match(text, /no ongoing help, support, or management/);
+  assert.match(read("../components/treatment-landing.tsx"), /href=\{page\.related\.href\}/);
+});
+
+test("/peptide-therapy uses the same ongoing supervision framing", () => {
+  const text = strings(treatmentPages["peptide-therapy"]).join("\n");
+  assert.match(text, /no ongoing help, support, or (management|monitoring)/);
+  assert.match(text, /supervised appropriately/);
+  assert.match(text, /BPC-157/);
+  assert.match(text, /follow-up/);
+});
+
+test("/lab-testing mentions Lyme disease and environmental testing", () => {
+  const text = strings(treatmentPages["lab-testing"]).join("\n");
+  assert.match(text, /Lyme disease/);
+  assert.match(text, /[Ee]nvironmental testing/);
+  assert.ok(treatmentPages["lab-testing"].offers.some((o) => /Lyme disease/.test(o.title)));
+  assert.ok(treatmentPages["lab-testing"].offers.some((o) => /Environmental/.test(o.title)));
+});
+
+test("all 7 pages: brick-and-mortar framing, US spelling, no em dashes, never RN", () => {
+  for (const slug of treatmentSlugs) {
+    const text = strings(treatmentPages[slug]).join("\n");
+    assert.match(text, /virtual & in-person care/i, slug);
+    assert.match(text, /physicians?/i, slug);
+    assert.doesNotMatch(text, /virtual care|wherever you are|by video/i, slug);
+  }
+  const all = `${treatmentCopy}\n${conciergeCopy}\n${form}`;
+  assert.doesNotMatch(all, /—|–/);
+  assert.doesNotMatch(all, /\bRN\b/);
+  assert.doesNotMatch(all, /optimis|personalis|organis|colour/i);
+  const footer = read("../components/footer-tagline.tsx");
+  assert.match(footer, /Virtual & in-person care · Direct treatment with physicians/);
+});

@@ -14,6 +14,7 @@ const pages: [string, string, string, string][] = [
   ["/medical-weight-loss", "page-medical-weight-loss", "weight-loss", "neutral"],
   ["/hormone-health", "page-hormone-health", "energy", "women"],
   ["/lab-testing", "page-lab-testing", "energy", "neutral"],
+  ["/peptide-therapy", "page-peptide-therapy", "energy", "neutral"],
 ];
 
 test("a contact form lead from each direct page gets its page tag", () => {
@@ -51,10 +52,11 @@ test("the contact form posts the lead API fields, sets landing_path to its page,
   for (const label of ["First name", "Phone", "Email"]) assert.ok(form.includes(`>${label}</Label>`), label);
 });
 
-test("the confirmation is personal to Liz, with no team, we, or response time", () => {
+test("the confirmation is a staff member fit call, with no Liz, team, we, or response time", () => {
   const form = read("../components/contact-request-form.tsx");
   assert.match(form, /contact-request-confirmation/);
-  assert.match(form, /\{followUpContactStart\(\)\} will contact you personally/);
+  assert.match(form, /A staff member will contact you for your complimentary call/);
+  assert.doesNotMatch(form, /Liz|followUpContact/);
   const from = form.indexOf("contact-request-confirmation");
   const confirmation = form.slice(from, form.indexOf("</div>", from));
   assert.doesNotMatch(confirmation, /\b(team|we|our|us)\b/i);
@@ -106,6 +108,7 @@ test("funnel, quiz, result, booking, root, and footer copy follows the personali
     "../components/ideal-funnel.tsx",
     "../components/ideal-weight-women.tsx",
     "../components/contact-request-form.tsx",
+    "../components/footer-tagline.tsx",
     "../lib/direct-quiz.ts",
     "../lib/direct-quizzes.ts",
     "../lib/consult-payment.ts",
@@ -120,5 +123,5 @@ test("funnel, quiz, result, booking, root, and footer copy follows the personali
     assert.doesNotMatch(src, bannedEverywhere, file);
     assert.doesNotMatch(src, /—/, file);
   }
-  assert.match(read("../components/site-footer.tsx"), /Virtual care with Liz Suarez · Based in \{site\.city\}/);
+  assert.match(read("../components/footer-tagline.tsx"), /Virtual care with Liz Suarez · Based in \$\{site\.city\}/);
 });

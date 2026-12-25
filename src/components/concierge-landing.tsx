@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import type { ReactNode } from "react";
 import { ContactRequestForm } from "@/components/contact-request-form";
 import { MetaViewContent } from "@/components/meta-view-content";
@@ -156,6 +157,16 @@ export function ConciergeLanding() {
                   <div>
                     <h3 className="font-serif text-2xl leading-tight">{item.title}</h3>
                     <p className="mt-1.5 text-sm leading-relaxed text-muted lg:text-base">{item.body}</p>
+                    {item.href && item.linkLabel ? (
+                      <Link
+                        href={item.href}
+                        data-testid="concierge-include-link"
+                        className="mt-2 inline-flex items-center gap-2 border-b border-sage pb-0.5 text-sm font-medium text-sage hover:text-sage-deep"
+                      >
+                        {item.linkLabel}
+                        <span aria-hidden="true">&rarr;</span>
+                      </Link>
+                    ) : null}
                   </div>
                 </li>
               ))}
@@ -207,7 +218,12 @@ export function ConciergeLanding() {
         <section id="membership" className="border-y border-rule/80 bg-surface-alt">
           <div className={`${shell} ${sectionY} grid gap-6 lg:grid-cols-[1fr_1fr] lg:gap-16`}>
             <div>
-              <Eyebrow>{concierge.membershipEyebrow}</Eyebrow>
+              <p
+                data-testid="concierge-membership-optional"
+                className="inline-flex rounded-button bg-clay-soft px-3 py-1 text-[0.72rem] font-semibold uppercase tracking-[0.24em] text-clay-deep"
+              >
+                {concierge.membershipEyebrow}
+              </p>
               <h2 className="mt-3 font-serif text-4xl font-medium leading-[1.06] tracking-[-0.015em] lg:text-5xl">{concierge.membershipTitle}</h2>
             </div>
             <div className="self-end">

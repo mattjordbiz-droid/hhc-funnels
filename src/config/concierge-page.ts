@@ -1,19 +1,22 @@
 import type { Faq } from "@/lib/content";
-import { followUpContactStart } from "@/config/follow-up";
+import { fitCallNote } from "@/config/treatment-pages";
 
 /**
  * Premium concierge page draft (17 Dec 2026), modeled in spirit on a private
  * medicine homepage Matthew shared. All copy is original and PENDING LIZ'S
  * APPROVAL. Facts come only from yourholistichealthconcierge.com.
  *
- * v2 (17 Dec 2026): rewritten after Liz's feedback to position the page as
- * virtual care with direct access to Liz Suarez herself (members get her
- * direct phone number and can text her), with no team framing and no
- * come-to-the-clinic framing. Her website does not describe direct phone or
- * text access, so that claim rests on Liz's own feedback and needs her
- * confirmation.
- *
  * 18 Dec 2026: Draft A hero locked in as the only hero ("A personal practitioner, only a text away.").
+ *
+ * Liz's feedback via Matthew (25 Dec 2026):
+ * - Remove virtual-only care framing: brick-and-mortar is involved, with
+ *   virtual & in-person care and direct treatment with physicians.
+ * - The complimentary call is a non-medical fit call with a staff member, to
+ *   make sure it's the right fit. The call copy does not name Liz.
+ * - Direct access for members: virtual & in-person care.
+ * - "What your care with Liz can include": IV therapy drops NAD and adds
+ *   EBOO; the hormone item adds peptide therapy (linked to /peptide-therapy).
+ * - The membership section starts with OPTIONAL.
  *
  * Membership prices on Liz's site ($4,500 to $10,500 a month) are deliberately
  * left off. Matthew decides whether to show them.
@@ -23,7 +26,6 @@ export const conciergePath = "/concierge";
 export const conciergePageTag = "page-concierge";
 export const conciergeContentName = "concierge";
 
-/** Same quiz the energy and treatment pages use. The page tag comes from the landing path. */
 /** The CTAs on this page scroll to the contact form instead of opening a quiz. */
 export const conciergeRequestHref = "#request-call";
 
@@ -33,27 +35,27 @@ export const conciergeCta = "Request a complimentary call";
 const emergencyNote = "Direct access isn't for emergencies. If you have a medical emergency, call 911.";
 
 export const concierge = {
-  metaTitle: "Virtual Concierge Care with Liz Suarez",
+  metaTitle: "Concierge Care with Liz Suarez: Virtual & In-Person",
   metaDescription:
-    "Virtual concierge care with Liz Suarez, from wherever you are. Members get her direct phone number. Start with a complimentary call.",
-  eyebrow: "Holistic Health Concierge · Virtual care",
+    "Concierge care with Liz Suarez, with virtual & in-person care and direct treatment with physicians. Members get her direct phone number. Start with a complimentary call with a staff member.",
+  eyebrow: "Holistic Health Concierge · Virtual & in-person care",
   title: "A personal practitioner, only a text away.",
-  sub: "Members get Liz Suarez's direct phone number and can text her when they need her. Virtual concierge care, from wherever you are.",
-  heroNote: `Get a complimentary call with ${followUpContactStart()} to make sure concierge care is the right fit for you.`,
-  heroFacts: ["Direct access for members", "Text Liz when you need her", "Virtual care", "One on one with Liz"],
+  sub: "Members get Liz Suarez's direct phone number and can text her when they need her. Concierge care with virtual & in-person care and direct treatment with physicians.",
+  heroNote: `Request a complimentary call with a staff member. ${fitCallNote.replace("This is a complimentary call with a staff member, not", "It's a fit call, not")}`,
+  heroFacts: ["Direct access for members", "Virtual & in-person care", "Direct treatment with physicians", "One on one with Liz"],
 
   pillars: [
     {
       title: "Direct access to Liz",
-      body: "Members get Liz's direct phone number and can text her when they need her.",
+      body: "Members get Liz's direct phone number and can text her when they need her, with virtual & in-person care.",
     },
     {
-      title: "Virtual care, wherever you are",
-      body: "Meet Liz one on one by video, from home, work, or wherever you happen to be.",
+      title: "Virtual & in-person care",
+      body: "A brick-and-mortar practice, so your care can happen virtually or in person, whichever fits you.",
     },
     {
-      title: "A plan made for you",
-      body: "Your plan is tailored to your health goals, lifestyle, and medical history.",
+      title: "Direct treatment with physicians",
+      body: "Your treatment is led by physicians who review your history and labs and stay involved as your plan moves forward.",
     },
     {
       title: "Ongoing support",
@@ -76,8 +78,8 @@ export const concierge = {
   includesTitle: "What your care with Liz can include",
   includes: [
     {
-      title: "IV and NAD therapy",
-      body: "Vitamin, mineral, and hydration infusions, plus NAD IV, with formulas chosen after a health assessment.",
+      title: "IV therapy and EBOO",
+      body: "Vitamin, mineral, and hydration infusions, plus EBOO (Extracorporeal Blood Oxygenation and Ozonation), with options chosen after a health assessment.",
     },
     {
       title: "Comprehensive and functional bloodwork",
@@ -88,8 +90,10 @@ export const concierge = {
       body: "Testing that looks at environmental exposures and inherited factors that may affect your health.",
     },
     {
-      title: "Hormone health",
-      body: "Hormone support guided by your history and bloodwork, decided with Liz.",
+      title: "Hormone health and peptide therapy",
+      body: "Hormone support and peptide therapy guided by your history and bloodwork, decided with Liz and your physicians.",
+      href: "/peptide-therapy",
+      linkLabel: "Learn about peptide therapy",
     },
     {
       title: "Medical weight loss",
@@ -99,19 +103,19 @@ export const concierge = {
       title: "Lifestyle and supplement coaching",
       body: "Support with nutrition, sleep, stress, and daily habits, with accountability along the way.",
     },
-  ],
-  includesNote: "What belongs in your plan is decided with Liz.",
+  ] as { title: string; body: string; href?: string; linkLabel?: string }[],
+  includesNote: "What belongs in your plan is decided with Liz and your physicians.",
 
   lizEyebrow: "Your practitioner",
   lizTitle: "Liz, directly. One person who knows your story.",
   lizBody:
-    "From your first conversation, you work one on one with Liz Suarez, by video, from wherever you are. She takes the time to look at the whole picture, asks about your routine and history, and builds the plan with you. If you become a member, you get her direct phone number, so you can text her when you need her.",
+    "From your first conversation, you work one on one with Liz Suarez, with virtual & in-person care. She takes the time to look at the whole picture, asks about your routine and history, and builds the plan with you and your physicians. If you become a member, you get her direct phone number, so you can text her when you need her.",
 
-  membershipEyebrow: "Membership",
+  membershipEyebrow: "OPTIONAL",
   membershipTitle: "Membership means direct access to Liz.",
   membershipBody:
-    "Members get Liz's direct phone number and can text her when they need her: a personal practitioner, only a text away. Membership is optional. If you prefer individual services without a membership, that's welcome too.",
-  membershipLine: "Membership options are discussed with Liz on your call.",
+    "Members get Liz's direct phone number and can text her when they need her, with virtual & in-person care: a personal practitioner, only a text away. Membership is optional. If you prefer individual services without a membership, that's welcome too.",
+  membershipLine: "Membership options are discussed with Liz if you decide to move forward.",
   membershipNote: emergencyNote,
 
   stepsEyebrow: "Getting started",
@@ -122,12 +126,12 @@ export const concierge = {
       body: "Leave your name, phone, and email in the form on this page. No quiz needed.",
     },
     {
-      title: "Speak with Liz Suarez personally",
-      body: "Liz calls you for a complimentary call to talk through your goals, make sure concierge care is the right fit for you, and walk you through your options and pricing. Her consultation is included when you move forward with care.",
+      title: "A complimentary call with a staff member",
+      body: "A staff member calls you for a complimentary call to talk through what you're looking for and make sure concierge care is the right fit for you. The fit call is not a medical consultation. If you move forward with care, the consultation is included.",
     },
     {
       title: "Move forward at your own pace",
-      body: "If you'd like to move ahead, Liz builds a plan around your history and labs, and walks you through your options, including membership with direct access to her.",
+      body: "If you'd like to move ahead, your plan is built around your history and labs, and your options are walked through with you, including optional membership with direct access to Liz.",
     },
   ],
 
@@ -135,27 +139,28 @@ export const concierge = {
   faqTitle: "Before you reach out",
   faqs: [
     {
-      question: "Is care virtual?",
+      question: "Is care only virtual?",
       answer:
-        "Yes. Your care with Liz is one on one and virtual, from wherever you are. Liz will talk through how the rest of your care works on your complimentary call.",
+        "No. The practice is brick-and-mortar, and your care includes virtual & in-person care, with direct treatment with physicians. A staff member will talk through how your care works on your complimentary call.",
     },
     {
       question: "Will I have direct access to Liz?",
-      answer: `Members get Liz Suarez's direct phone number and can text her when they need her. ${emergencyNote}`,
+      answer: `Members get Liz Suarez's direct phone number and can text her when they need her, with virtual & in-person care. ${emergencyNote}`,
     },
     {
       question: "What does it cost?",
       answer:
-        "Your first call with Liz is a complimentary call. On the call, she talks through your goals, walks you through clear treatment options and pricing, and explains that her consultation is included when you move forward with care. You decide whether you'd like to move forward after you speak with her.",
+        "Your first call is a complimentary call with a staff member, not a medical consultation. On the call, a staff member talks through what you're looking for and makes sure concierge care is the right fit for you. If you move forward with care, the consultation is included, and your options and pricing are walked through with you. You decide whether you'd like to move forward after the call.",
     },
     {
       question: "Do I have to join a membership?",
       answer:
-        "No. Membership is completely optional, and individual services are available without a membership commitment. Membership options are discussed with Liz on your call.",
+        "No. Membership is completely optional, and individual services are available without a membership commitment. Membership options are discussed with Liz if you decide to move forward.",
     },
     {
       question: "What happens after I request a complimentary call?",
-      answer: `${followUpContactStart()} will call you for a complimentary call to make sure concierge care is the right fit for you. If you decide to move forward, she will walk you through your options and pricing, and her consultation is included when you move forward with care.`,
+      answer:
+        "A staff member will call you for a complimentary call to make sure concierge care is the right fit for you. The fit call is not a medical consultation. If you decide to move forward, your options and pricing are walked through with you, and the consultation is included when you move forward with care.",
     },
     {
       question: "Do I need labs?",
@@ -164,5 +169,5 @@ export const concierge = {
   ] satisfies Faq[],
 
   finalTitle: "Start with a complimentary call.",
-  finalBody: `Leave your details below. ${followUpContactStart()} will call you for a complimentary call to get to know you and make sure concierge care is the right fit for you.`,
+  finalBody: `Leave your details below. A staff member will call you for a complimentary call to get to know what you're looking for and make sure concierge care is the right fit for you. ${fitCallNote}`,
 } as const;

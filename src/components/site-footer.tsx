@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { FooterTagline } from "@/components/footer-tagline";
 import { PrivacyChoices } from "@/components/privacy-choices";
 import { site } from "@/config/site";
 import { theme } from "@/config/theme";
@@ -17,9 +18,7 @@ export function SiteFooter() {
               height={theme.logo.whiteHeight}
               className="h-12 w-auto"
             />
-            <p className="mt-3 text-sm text-cream/80">
-              Virtual care with Liz Suarez · Based in {site.city}
-            </p>
+            <FooterTagline />
           </div>
           <nav className="flex flex-wrap gap-x-6 gap-y-2 text-sm" aria-label="Legal">
             <Link href="/privacy" className="underline-offset-4 hover:underline">
