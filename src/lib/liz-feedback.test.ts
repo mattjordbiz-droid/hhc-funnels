@@ -145,7 +145,7 @@ test("/concierge: OPTIONAL membership, EBOO, peptide therapy in hormones, virtua
   assert.equal((hormones as { href?: string }).href, "/peptide-therapy");
   assert.match(conciergeCopy, /virtual & in-person care/i);
   assert.match(conciergeCopy, /direct treatment with physicians/i);
-  assert.match(conciergeCopy, /brick-and-mortar/i);
+  assert.doesNotMatch(conciergeCopy, /brick[- ]and[- ]mortar/i);
   const direct = concierge.pillars.find((p) => /Direct access/.test(p.title));
   assert.match(direct!.body, /virtual & in-person care/i);
   assert.doesNotMatch(conciergeCopy, /virtual care|virtual-only|wherever you are/i);
@@ -235,12 +235,13 @@ test("/lab-testing mentions Lyme disease and environmental testing", () => {
   assert.ok(treatmentPages["lab-testing"].offers.some((o) => /Environmental/.test(o.title)));
 });
 
-test("all 7 pages: brick-and-mortar framing, US spelling, no em dashes, never RN", () => {
+test("all 7 pages: virtual & in-person framing, US spelling, no em dashes, never RN", () => {
   for (const slug of treatmentSlugs) {
     const text = strings(treatmentPages[slug]).join("\n");
     assert.match(text, /virtual & in-person care/i, slug);
     assert.match(text, /physicians?/i, slug);
     assert.doesNotMatch(text, /virtual care|wherever you are|by video/i, slug);
+    assert.doesNotMatch(text, /brick[- ]and[- ]mortar/i, slug);
   }
   const all = `${treatmentCopy}\n${conciergeCopy}\n${form}`;
   assert.doesNotMatch(all, /—|–/);

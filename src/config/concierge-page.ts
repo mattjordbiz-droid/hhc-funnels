@@ -9,7 +9,7 @@ import { fitCallNote } from "@/config/treatment-pages";
  * 18 Dec 2026: Draft A hero locked in as the only hero ("A personal practitioner, only a text away.").
  *
  * Liz's feedback via Matthew (25 Dec 2026):
- * - Remove virtual-only care framing: brick-and-mortar is involved, with
+ * - Remove virtual-only care framing, with
  *   virtual & in-person care and direct treatment with physicians.
  * - The complimentary call is a non-medical fit call with a staff member, to
  *   make sure it's the right fit. The call copy does not name Liz.
@@ -51,7 +51,7 @@ export const concierge = {
     },
     {
       title: "Virtual & in-person care",
-      body: "A brick-and-mortar practice, so your care can happen virtually or in person, whichever fits you.",
+      body: "Your care can happen virtually or in person, whichever fits you.",
     },
     {
       title: "Direct treatment with physicians",
@@ -141,7 +141,7 @@ export const concierge = {
     {
       question: "Is care only virtual?",
       answer:
-        "No. The practice is brick-and-mortar, and your care includes virtual & in-person care, with direct treatment with physicians. A staff member will talk through how your care works on your complimentary call.",
+        "No. Your care includes virtual & in-person care, with direct treatment with physicians. A staff member will talk through how your care works on your complimentary call.",
     },
     {
       question: "Will I have direct access to Liz?",

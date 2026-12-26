@@ -7,7 +7,7 @@ import type { Faq } from "@/lib/content";
  * the introductory call with no price.
  *
  * Liz's feedback via Matthew (25 Dec 2026):
- * - Care is brick-and-mortar plus virtual: virtual & in-person care, with
+ * - Care is not virtual-only: virtual & in-person care, with
  *   direct treatment with physicians. No virtual-only framing.
  * - The complimentary call is a non-medical fit call with a staff member, to
  *   make sure this is the right fit. The call copy does not name Liz.
@@ -138,7 +138,7 @@ const whyCommon = [
   },
   {
     title: "Virtual & in-person care",
-    body: "A brick-and-mortar practice with virtual & in-person care, so follow-up fits your life.",
+    body: "Virtual & in-person care, so follow-up fits your life.",
   },
 ];
 

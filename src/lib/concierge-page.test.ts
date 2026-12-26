@@ -122,9 +122,9 @@ test("concierge copy has no in-clinic framing and offers virtual & in-person car
     allCopy,
     /\b(in[- ]clinic|clinic|waiting room|visit us|come in|three-hour|drive|boca|office|directions)\b/i,
   );
-  // Liz (25 Dec 2026): brick-and-mortar is involved; virtual & in-person care.
+  // Liz (25 Dec 2026): not virtual-only; virtual & in-person care.
   assert.match(allCopy, /virtual & in-person care/i);
-  assert.match(allCopy, /brick-and-mortar/i);
+  assert.doesNotMatch(allCopy, /brick[- ]and[- ]mortar/i);
   assert.doesNotMatch(allCopy, /virtual care|virtual concierge|wherever you are|by video/i);
   const landing = readFileSync(new URL("../components/concierge-landing.tsx", import.meta.url), "utf8");
   assert.doesNotMatch(landing, /waitingRoom|withWoman|clinic/i);
