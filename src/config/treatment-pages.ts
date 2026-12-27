@@ -277,8 +277,8 @@ export const treatmentPages: Record<TreatmentSlug, TreatmentPage> = {
         body: "Extracorporeal Blood Oxygenation and Ozonation, an advanced detoxification and oxygenation treatment, discussed with a physician to see whether it fits your goals.",
       },
       {
-        title: "High-dose vitamin C IV",
-        body: "A vitamin C infusion, considered as part of your plan when it makes sense for you.",
+        title: "Methylene blue IV therapy",
+        body: "A carefully controlled methylene blue infusion, discussed with a physician to see whether it fits your goals.",
       },
     ],
     optionsMenu: ivOptionsMenu,

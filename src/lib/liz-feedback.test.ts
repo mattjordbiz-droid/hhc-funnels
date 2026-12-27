@@ -171,6 +171,9 @@ test("/iv-therapy and /bloodwork have a Show all options popup with real options
     ],
   );
   assert.ok(iv.offers.some((o) => /EBOO/.test(o.title)));
+  // Featured cards: vitamin C is covered by IV vitamin therapy, so the third card is Methylene blue.
+  assert.deepEqual(iv.offers.map((o) => o.title), ["IV vitamin therapy", "EBOO IV therapy", "Methylene blue IV therapy"]);
+  assert.ok(!iv.offers.some((o) => /vitamin C/i.test(o.title + " " + o.body)));
 
   const bw = treatmentPages.bloodwork;
   assert.equal(bw.optionsMenu?.buttonLabel, "Show all testing options");
