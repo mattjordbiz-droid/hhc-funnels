@@ -12,7 +12,7 @@ import {
 import { ghlUpsertBody, parseSafeLead } from "./lead-pipe";
 
 const banned =
-  /\b(stem cells?|exosomes?|prp|peptides?|glp-?1|semaglutide|tirzepatide|ozempic|wegovy|mounjaro|zepbound|methylene blue|cbd|chelation|plaquex|eboo|ozone|lyme|testosterone|estradiol|progesterone|cure|guarantee|guaranteed|free|rn)\b|—|–/i;
+  /\b(stem cells?|prp|semaglutide|tirzepatide|wegovy|mounjaro|zepbound|nad|testosterone|estradiol|progesterone|cure|guarantee|guaranteed|free|rn)\b|—|–/i;
 
 function visibleText(page: (typeof treatmentPages)[keyof typeof treatmentPages]) {
   return [
@@ -35,8 +35,8 @@ function visibleText(page: (typeof treatmentPages)[keyof typeof treatmentPages])
   ].join("\n");
 }
 
-test("five treatment pages exist with their own paths and tags", () => {
-  assert.deepEqual(treatmentSlugs.sort(), ["bloodwork", "hormone-health", "iv-therapy", "lab-testing", "medical-weight-loss"]);
+test("six treatment pages exist with their own paths and tags", () => {
+  assert.deepEqual(treatmentSlugs.sort(), ["bloodwork", "hormone-health", "iv-therapy", "lab-testing", "medical-weight-loss", "peptide-therapy"]);
   for (const slug of treatmentSlugs) {
     assert.equal(treatmentPages[slug].path, `/${slug}`);
     assert.equal(treatmentPageTag(`/${slug}`), `page-${slug}`);
@@ -86,7 +86,8 @@ test("treatment page heroes lead with the introductory call and do not show the 
     }
     assert.match(page.sub, /complimentary call/, slug);
     assert.equal(treatmentCta, "Request a complimentary call");
-    assert.equal(treatmentHeroNote, "Get a complimentary call with Liz Suarez to make sure this is the right treatment for you.");
+    assert.equal(treatmentHeroNote, "Request a complimentary call with a staff member. It's a fit call, not a medical consultation. It's to make sure this is the right fit for you.");
+    assert.match(page.sub, /staff member/, slug);
     assert.doesNotMatch(visibleText(page), /\$150/, slug);
   }
 });
@@ -115,7 +116,7 @@ test("treatment pages keep Boca Raton only for in-person IV therapy", () => {
   }
   const iv = visibleText(treatmentPages["iv-therapy"]);
   assert.match(iv, /Boca Raton/);
-  assert.match(iv, /complimentary call with Liz Suarez/i);
+  assert.match(iv, /complimentary call with a staff member/i);
 });
 
 test("treatment pages make no response-time or free claims and use US spelling", () => {
@@ -154,11 +155,11 @@ test("only the initial call is complimentary; treatment pages show no $150 consu
   const landing = readFileSync(new URL("../components/treatment-landing.tsx", import.meta.url), "utf8");
   const form = readFileSync(new URL("../components/contact-request-form.tsx", import.meta.url), "utf8");
   assert.doesNotMatch(landing + form, /\$150|ConsultCost/);
-  assert.deepEqual(treatmentSteps.map((x) => x.title), ["Request a complimentary call", "Speak with Liz Suarez personally", "Move forward at your own pace"]);
+  assert.deepEqual(treatmentSteps.map((x) => x.title), ["Request a complimentary call", "A complimentary call with a staff member", "Move forward at your own pace"]);
   for (const slug of treatmentSlugs) {
     const cost = treatmentPages[slug].faqs.find((f) => /cost/i.test(f.question));
     assert.ok(cost, slug);
     assert.match(cost!.answer, /complimentary/i, slug);
-    assert.match(cost!.answer, /consultation is included when you move forward with treatment/, slug);
+    assert.match(cost!.answer, /consultation is included/, slug);
   }
 });

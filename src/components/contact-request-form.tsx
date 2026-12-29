@@ -6,15 +6,15 @@ import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { followUpContactStart } from "@/config/follow-up";
 import { site } from "@/config/site";
 import { validateContact } from "@/lib/lead";
 import { currentAttribution, trackLead } from "@/lib/marketing";
 
 /**
  * Direct contact form for /concierge and the Google treatment pages
- * (19 Dec 2026). No quiz: visitors leave contact details so Liz Suarez can
- * call them. Posts the same fields the quiz contact step posts to /api/lead.
+ * (19 Dec 2026). No quiz: visitors leave contact details so the practice can
+ * call them. Since 25 Dec 2026 the form copy says a staff member calls, and
+ * frames the call as a non-medical fit call. Posts the same fields the quiz contact step posts to /api/lead.
  * The page tag (page-concierge, page-<treatment>) comes from landing_path,
  * which is set to this page so the tag is right even if the visitor saw
  * another page earlier in the visit.
@@ -101,7 +101,7 @@ export function ContactRequestForm({
           Thank you{fields.firstName.trim() ? `, ${fields.firstName.trim()}` : ""}.
         </h3>
         <p className="mt-3 text-base leading-relaxed text-muted">
-          Thank you. {followUpContactStart()} will contact you personally for your complimentary call.
+          A staff member will contact you for your complimentary call. This is not a medical consultation. It&apos;s to make sure this is the right fit for you.
         </p>
       </div>
     );
@@ -192,7 +192,7 @@ export function ContactRequestForm({
         {pending ? "Sending…" : "Request a complimentary call"}
       </Button>
       <p className="mt-4 text-xs leading-relaxed text-muted">
-        Your details go to the practice so Liz Suarez can contact you. They aren&apos;t sent to advertising platforms.{" "}
+        Your details go to the practice so a staff member can contact you. They aren&apos;t sent to advertising platforms.{" "}
         <Link href="/privacy" className="font-medium text-sage underline-offset-4 hover:underline">
           Privacy policy
         </Link>

@@ -1,6 +1,8 @@
 import Image from "next/image";
+import Link from "next/link";
 import type { ReactNode } from "react";
 import { ContactRequestForm } from "@/components/contact-request-form";
+import { OptionsModal } from "@/components/options-modal";
 import { MetaViewContent } from "@/components/meta-view-content";
 import { StickyCta } from "@/components/sticky-cta";
 import { Button } from "@/components/ui/button";
@@ -135,7 +137,7 @@ export function TreatmentLanding({ page }: { page: TreatmentPage }) {
             <h2 className="mt-3 max-w-[16em] font-serif text-4xl font-medium leading-[1.06] tracking-[-0.015em] lg:text-5xl">
               {page.offersTitle}
             </h2>
-            <ul className="mt-8 grid gap-x-12 md:grid-cols-3 lg:mt-12">
+            <ul className={`mt-8 grid gap-x-12 ${page.offers.length > 3 ? "md:grid-cols-2 lg:grid-cols-3" : "md:grid-cols-3"} lg:mt-12`}>
               {page.offers.map((offer, index) => (
                 <li key={offer.title} className="border-t border-rule/80 py-5 lg:py-6">
                   <span className="font-serif text-xl tabular-nums text-sage">{String(index + 1).padStart(2, "0")}</span>
@@ -144,8 +146,36 @@ export function TreatmentLanding({ page }: { page: TreatmentPage }) {
                 </li>
               ))}
             </ul>
+            {page.optionsMenu ? (
+              <div className="mt-8 lg:mt-10">
+                <OptionsModal {...page.optionsMenu} />
+              </div>
+            ) : null}
           </div>
         </section>
+
+        {/* Related care link, for example hormone health to peptide therapy */}
+        {page.related ? (
+          <section id="related" className="border-t border-rule/80 bg-surface">
+            <div className={`${shell} py-10 lg:py-16 grid gap-6 lg:grid-cols-[1fr_1fr] lg:gap-16`}>
+              <div>
+                <Eyebrow>{page.related.eyebrow}</Eyebrow>
+                <h2 className="mt-3 font-serif text-4xl font-medium leading-[1.06] tracking-[-0.015em] lg:text-5xl">{page.related.title}</h2>
+              </div>
+              <div className="self-end">
+                <p className="text-base leading-relaxed text-muted lg:text-lg">{page.related.body}</p>
+                <Link
+                  href={page.related.href}
+                  data-testid="treatment-related-link"
+                  className="mt-4 inline-flex items-center gap-2 border-b border-sage pb-0.5 font-medium text-sage hover:text-sage-deep"
+                >
+                  {page.related.label}
+                  <span aria-hidden="true">&rarr;</span>
+                </Link>
+              </div>
+            </div>
+          </section>
+        ) : null}
 
         {/* Approach */}
         <section className="border-y border-rule/80 bg-surface-alt">
