@@ -86,8 +86,10 @@ export const concierge = {
       body: "A fuller look at your labs, read alongside your history and how you feel day to day.",
     },
     {
-      title: "Heavy metal, mold, and genetic testing",
-      body: "Testing that looks at environmental exposures and inherited factors that may affect your health.",
+      title: "Lyme disease, heavy metal, mold, and genetic testing",
+      body: "Testing for Lyme disease and related co-infections, as well as environmental exposures and inherited factors that may affect your health.",
+      href: "/lyme-disease",
+      linkLabel: "Learn about Lyme disease testing",
     },
     {
       title: "Hormone health and peptide therapy",

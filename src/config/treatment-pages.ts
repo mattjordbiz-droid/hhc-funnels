@@ -20,6 +20,9 @@ import type { Faq } from "@/lib/content";
  *   follow-up hormone panel.
  * - /lab-testing adds Lyme disease and environmental testing.
  *
+ * Matthew (29 Dec 2026): new /lyme-disease page, sourced from
+ * yourholistichealthconcierge.com/lyme-disease-testing/.
+ *
  * Option lists and breakdowns come from yourholistichealthconcierge.com.
  * NAD IV Therapy is on her IV menu but is left out here on Matthew's
  * instruction (25 Dec 2026). Every page names a treatment, so all copy here
@@ -32,7 +35,8 @@ export type TreatmentSlug =
   | "hormone-health"
   | "medical-weight-loss"
   | "lab-testing"
-  | "peptide-therapy";
+  | "peptide-therapy"
+  | "lyme-disease";
 
 export type OptionMenu = {
   buttonLabel: string;
@@ -521,6 +525,13 @@ export const treatmentPages: Record<TreatmentSlug, TreatmentPage> = {
       "A physician recommends testing, such as Lyme disease or environmental testing, based on your health history and goals, then reads the results alongside your routine and bloodwork.",
       "The goal is one clear next step, not a stack of reports.",
     ],
+    related: {
+      eyebrow: "Related care",
+      title: "Lyme disease testing",
+      body: "Advanced Lyme disease and co-infection testing, read by a physician alongside your history, for people with lingering symptoms that haven't been explained.",
+      href: "/lyme-disease",
+      label: "Learn about Lyme disease testing",
+    },
     whyTitle,
     why: whyCommon,
     lizBody: lizIntro,
@@ -594,6 +605,71 @@ export const treatmentPages: Record<TreatmentSlug, TreatmentPage> = {
     ],
     finalTitle: "Curious about peptide therapy? Get a complimentary call.",
     finalBody: `Leave your details below. A staff member will call you for a complimentary call to get to know what you're looking for. ${fitCallNote}`,
+  },
+  "lyme-disease": {
+    slug: "lyme-disease",
+    path: "/lyme-disease",
+    pageTag: "page-lyme-disease",
+    contentName: "treatment-lyme-disease",
+    quiz: "energy",
+    metaTitle: "Lyme Disease and Co-Infection Testing with Physician-Led Care",
+    metaDescription: "Advanced Lyme disease and co-infection testing, read by a physician alongside your history, with virtual & in-person care. Start with a complimentary call with a staff member.",
+    eyebrow: "Lyme Disease Testing · Virtual & in-person care",
+    title: "Lingering symptoms, but told your labs are normal?",
+    sub: "If fatigue, joint pain, or brain fog continue without a clear explanation, advanced Lyme disease and co-infection testing may be worth discussing. A physician reads your results alongside your history. Start with a complimentary call with a staff member.",
+    heroFacts: careFacts,
+    offersEyebrow: "Lyme disease testing",
+    offersTitle: "Testing and care your physicians can discuss with you",
+    offers: [
+      {
+        title: "Lyme and co-infection testing",
+        body: "Advanced testing looks for markers associated with Borrelia bacteria, which cause Lyme disease, and for tick-borne co-infections such as Babesia, Bartonella, Ehrlichia, and Anaplasma. Methods may include antibody testing, advanced immune response markers, and molecular testing for bacterial DNA."
+      },
+      {
+        title: "Environmental and infectious burden testing",
+        body: "Looks at environmental toxins, pathogens, and infectious agents, including bacterial, viral, fungal, and parasitic infections, that may affect long-term health."
+      },
+      {
+        title: "Physician review and an ongoing plan",
+        body: "A physician reads your results alongside your history and symptoms. If testing identifies Lyme infection or related markers, a personalized treatment plan may focus on immune support, infection management, and restoring metabolic balance, with direct treatment with physicians and follow-up along the way."
+      }
+    ],
+    approachTitle: "The same symptoms can have many different causes.",
+    approach: [
+      "Lyme disease is a bacterial infection transmitted by infected ticks. It may be associated with persistent fatigue, joint pain or muscle aches, brain fog or memory difficulty, headaches, migrating pain, sensitivity to light or sound, and sleep disturbances. These symptoms overlap with many other conditions.",
+      "A physician starts with your health history, including any tick bites, time spent outdoors, and previous test results, and recommends testing only if it makes sense for you."
+    ],
+    related: {
+      eyebrow: "Related care",
+      title: "Functional lab testing",
+      body: "A broader range of testing, including environmental, heavy metal, mold exposure, and genetic health testing, reviewed alongside your history and bloodwork.",
+      href: "/lab-testing",
+      label: "Learn about functional lab testing"
+    },
+    whyTitle: whyTitle,
+    why: whyCommon,
+    lizBody: lizIntro,
+    faqs: [
+      ...consultFaqs,
+      {
+        question: "How is Lyme disease testing performed?",
+        answer: "Lyme disease testing uses blood tests that detect antibodies, immune markers, or bacterial DNA. A physician decides which tests are appropriate after reviewing your history."
+      },
+      {
+        question: "What are tick-borne co-infections?",
+        answer: "Ticks can carry more than one infectious pathogen. Co-infections associated with tick-borne diseases include Babesia, Bartonella, Ehrlichia, and Anaplasma, and testing often evaluates several pathogens at the same time."
+      },
+      {
+        question: "Who might consider Lyme disease testing?",
+        answer: "People with unexplained, ongoing symptoms, known tick exposure, or symptoms that began after time outdoors may wish to discuss Lyme disease testing with a physician."
+      },
+      {
+        question: "What happens after testing identifies Lyme infection or related markers?",
+        answer: "A physician discusses the results with you and, if appropriate, designs a personalized treatment plan. Such plans often focus on immune support, infection management, and restoring metabolic balance."
+      }
+    ],
+    finalTitle: "Curious about Lyme disease testing? Get a complimentary call.",
+    finalBody: `Leave your details below. A staff member will call you for a complimentary call to get to know what you're looking for. ${fitCallNote}`
   },
 };
 

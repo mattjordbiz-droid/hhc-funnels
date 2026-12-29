@@ -14,6 +14,8 @@ import {
   treatmentSteps,
 } from "../config/treatment-pages";
 import { leadTags, parseSafeLead } from "./lead-pipe";
+import sitemap from "../app/sitemap";
+import { absoluteUrl, indexablePaths } from "./indexing";
 
 /** Liz's feedback via Matthew, 25 Dec 2026, across /concierge and the six treatment pages. */
 
@@ -40,8 +42,8 @@ const treatmentCopy = [
 const conciergeCopy = [...strings(concierge), conciergeCta].join("\n");
 const form = read("../components/contact-request-form.tsx");
 
-test("seven Google pages: /concierge plus six treatment pages including /peptide-therapy", () => {
-  assert.equal(sevenPages.length, 7);
+test("eight Google pages: /concierge plus seven treatment pages including /peptide-therapy and /lyme-disease", () => {
+  assert.equal(sevenPages.length, 8);
   assert.ok(treatmentSlugs.includes("peptide-therapy"));
   for (const slug of treatmentSlugs) {
     assert.ok(existsSync(new URL(`../app/(site)/${slug}/page.tsx`, import.meta.url)), slug);
@@ -69,7 +71,7 @@ test("a contact form lead from /peptide-therapy gets the page-peptide-therapy ta
   if (parsed.ok) assert.ok(leadTags(parsed.lead).includes("page-peptide-therapy"));
 });
 
-test("zero $150 across all 7 pages, including the shared form and modals", () => {
+test("zero $150 across all 8 pages, including the shared form and modals", () => {
   for (const text of [treatmentCopy, conciergeCopy, form]) assert.doesNotMatch(text, /\$\s?150|\b150\b/);
   for (const slug of treatmentSlugs) {
     assert.doesNotMatch(read(`../app/(site)/${slug}/page.tsx`), /\$150/);
@@ -116,7 +118,7 @@ test("complimentary call copy is a non-medical fit call with a staff member and 
   for (const faq of concierge.faqs.filter((f) => /complimentary call/i.test(`${f.question} ${f.answer}`))) {
     assert.doesNotMatch(faq.answer, /Liz/, faq.question);
   }
-  // Form and confirmation state (shared by all 7 pages)
+  // Form and confirmation state (shared by all 8 pages)
   assert.match(form, /data-testid="contact-request-form"/);
   const from = form.indexOf("contact-request-confirmation");
   const confirmation = form.slice(from, form.indexOf("</div>", from));
@@ -238,7 +240,7 @@ test("/lab-testing mentions Lyme disease and environmental testing", () => {
   assert.ok(treatmentPages["lab-testing"].offers.some((o) => /Environmental/.test(o.title)));
 });
 
-test("all 7 pages: virtual & in-person framing, US spelling, no em dashes, never RN", () => {
+test("all 8 pages: virtual & in-person framing, US spelling, no em dashes, never RN", () => {
   for (const slug of treatmentSlugs) {
     const text = strings(treatmentPages[slug]).join("\n");
     assert.match(text, /virtual & in-person care/i, slug);
@@ -252,4 +254,53 @@ test("all 7 pages: virtual & in-person framing, US spelling, no em dashes, never
   assert.doesNotMatch(all, /optimis|personalis|organis|colour/i);
   const footer = read("../components/footer-tagline.tsx");
   assert.match(footer, /Virtual & in-person care · Direct treatment with physicians/);
+});
+
+test("/lyme-disease uses the shared treatment template and lead tag", () => {
+  const page = treatmentPages["lyme-disease"];
+  assert.equal(page.path, "/lyme-disease");
+  assert.equal(page.pageTag, "page-lyme-disease");
+  assert.equal(page.contentName, "treatment-lyme-disease");
+  assert.equal(treatmentPageTag("/lyme-disease"), "page-lyme-disease");
+  assert.equal(treatmentPageTag("/lyme-disease/"), "page-lyme-disease");
+  const route = read("../app/(site)/lyme-disease/page.tsx");
+  assert.match(route, /treatmentPages\["lyme-disease"\]/);
+  assert.match(route, /<TreatmentLanding page=[{]page[}]/);
+  assert.match(route, /robots: [{] index: false, follow: false [}]/);
+  // Like the other Google treatment pages, it is noindex and not in the sitemap.
+  assert.deepEqual(
+    sitemap().map((entry) => entry.url),
+    indexablePaths.map((path) => absoluteUrl(path)),
+  );
+  assert.ok(!sitemap().some((entry) => entry.url.includes("/lyme-disease") || entry.url.includes("/peptide-therapy")));
+});
+
+test("/lyme-disease describes testing and physician-supervised care without diagnosing or promising results", () => {
+  const page = treatmentPages["lyme-disease"];
+  const text = strings(page).join("\n");
+  assert.match(page.eyebrow, /Virtual & in-person care/);
+  assert.equal(page.heroFacts, treatmentPages["peptide-therapy"].heroFacts);
+  assert.equal(page.why, treatmentPages["peptide-therapy"].why);
+  assert.equal(page.lizBody, treatmentPages["peptide-therapy"].lizBody);
+  for (const faq of treatmentPages["peptide-therapy"].faqs.slice(0, 3)) {
+    assert.ok(page.faqs.includes(faq), faq.question);
+  }
+  for (const pattern of [/fatigue/i, /joint pain/i, /brain fog/i, /labs are normal/i, /co-infection/i, /Babesia/, /Bartonella/, /Ehrlichia/, /Anaplasma/, /Environmental and infectious burden testing/, /Direct treatment with physicians/i]) {
+    assert.match(text, pattern);
+  }
+  assert.doesNotMatch(text, /[$]/);
+  assert.doesNotMatch(text, /cure|guarantee|testimonial/i);
+  assert.doesNotMatch(text, /you (have|may have|could have) (chronic )?lyme/i);
+  assert.ok(page.finalBody.includes(fitCallNote));
+});
+
+test("/lyme-disease links to and from /lab-testing, and /concierge lists Lyme disease testing", () => {
+  assert.equal(treatmentPages["lyme-disease"].related?.href, "/lab-testing");
+  assert.equal(treatmentPages["lab-testing"].related?.href, "/lyme-disease");
+  const item = concierge.includes.find((i) => i.href === "/lyme-disease");
+  assert.ok(item);
+  assert.equal(item.title, "Lyme disease, heavy metal, mold, and genetic testing");
+  assert.match(item.body, /Lyme disease/);
+  assert.match(item.body, /environmental exposures and inherited factors/);
+  assert.equal(item.linkLabel, "Learn about Lyme disease testing");
 });

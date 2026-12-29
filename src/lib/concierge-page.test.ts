@@ -5,12 +5,18 @@ import { concierge, conciergeCta, conciergePageTag, conciergePath, conciergeRequ
 import { ghlUpsertBody, leadTags, parseSafeLead } from "./lead-pipe";
 
 const banned =
-  /\b(stem cells?|exosomes?|prp|glp-?1|semaglutide|tirzepatide|ozempic|wegovy|mounjaro|zepbound|methylene blue|cbd|chelation|plaquex|nad|ozone|lyme|testosterone|estradiol|progesterone|cure|cures|guarantee|guaranteed|free|rn|testimonial|testimonials)\b|—|–|\$[0-9,]{4,}/i;
+  /\b(stem cells?|exosomes?|prp|glp-?1|semaglutide|tirzepatide|ozempic|wegovy|mounjaro|zepbound|methylene blue|cbd|chelation|plaquex|nad|ozone|testosterone|estradiol|progesterone|cure|cures|guarantee|guaranteed|free|rn|testimonial|testimonials)\b|—|–|\$[0-9,]{4,}/i;
 
 const text = JSON.stringify(concierge);
 
 test("concierge copy follows the HHC rules", () => {
   assert.doesNotMatch(text, banned);
+  // Matthew (29 Dec 2026): Lyme disease is allowed only in the testing item under concierge care.
+  const withoutLymeItem = JSON.stringify({
+    ...concierge,
+    includes: concierge.includes.filter((item) => item.href !== "/lyme-disease"),
+  });
+  assert.doesNotMatch(withoutLymeItem, /\blyme\b/i);
   assert.doesNotMatch(text, /\bcolou?r|optimise|personalise/i);
   const strings: string[] = [];
   const walk = (v: unknown) => {

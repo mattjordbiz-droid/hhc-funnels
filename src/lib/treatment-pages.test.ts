@@ -35,8 +35,8 @@ function visibleText(page: (typeof treatmentPages)[keyof typeof treatmentPages])
   ].join("\n");
 }
 
-test("six treatment pages exist with their own paths and tags", () => {
-  assert.deepEqual(treatmentSlugs.sort(), ["bloodwork", "hormone-health", "iv-therapy", "lab-testing", "medical-weight-loss", "peptide-therapy"]);
+test("seven treatment pages exist with their own paths and tags", () => {
+  assert.deepEqual(treatmentSlugs.sort(), ["bloodwork", "hormone-health", "iv-therapy", "lab-testing", "lyme-disease", "medical-weight-loss", "peptide-therapy"]);
   for (const slug of treatmentSlugs) {
     assert.equal(treatmentPages[slug].path, `/${slug}`);
     assert.equal(treatmentPageTag(`/${slug}`), `page-${slug}`);
