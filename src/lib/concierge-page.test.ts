@@ -119,7 +119,7 @@ test("concierge page has zero $150 consult mentions", () => {
 });
 
 test("concierge copy uses only approved concierge wording, with no other team or 'we' framing", () => {
-  const filtered = allCopy.replace(/your physician and concierge practitioner|your concierge practitioner|our concierge staff|our concierge services|our physician|physician and concierge practitioner|explain what we have to offer, and together we will decide if our concierge practice/gi, "");
+  const filtered = allCopy.replace(/your physician and Liz, your concierge practitioner,|your concierge practitioner|our concierge staff|our concierge services|our physician|physician and concierge practitioner|explain what we have to offer, and together we will decide if our concierge practice/gi, "");
   assert.doesNotMatch(filtered, /\b(team|we|our|ours|us)\b/i);
   assert.doesNotMatch(allCopy, /\bwe'(re|ll|ve)\b/i);
 });
@@ -169,7 +169,7 @@ test("concierge hero is Draft A and the preview query param is removed", () => {
   assert.equal(concierge.title, "A personal practitioner, only a text away.");
   assert.equal(
     concierge.sub,
-    "Members get Liz Suarez's direct phone number and can text her when they need her. Your concierge practitioner provides virtual & in-person care, tailored to your goals.",
+    "Liz Suarez, your concierge practitioner, works with you one on one and provides virtual & in-person care, tailored to your goals under the direct oversight of our physician. Members get her direct phone number and can text her when they need her.",
   );
   assert.deepEqual([...concierge.heroFacts], ["Direct access for members", "Virtual & in-person care", "Physician-overseen care", "One on one with Liz"]);
   const page = readFileSync(new URL("../app/(site)/concierge/page.tsx", import.meta.url), "utf8");

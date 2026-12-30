@@ -232,7 +232,7 @@ export function TreatmentLanding({ page }: { page: TreatmentPage }) {
               </div>
             </div>
             <div>
-              <Eyebrow>Your practitioner</Eyebrow>
+              <Eyebrow>Your concierge practitioner</Eyebrow>
               <h2 className="mt-3 font-serif text-4xl font-medium leading-[1.06] tracking-[-0.015em] lg:text-5xl">
                 Liz, directly. One person who knows your story.
               </h2>

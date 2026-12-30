@@ -105,7 +105,7 @@ const componentText = [
 ].join("\n");
 
 test("treatment pages use only approved concierge wording, with no other team or 'we' framing", () => {
-  const filtered = componentText.replace(/your physician and concierge practitioner|your concierge practitioner|our concierge staff|our concierge services|our physician|physician and concierge practitioner|explain what we have to offer, and together we will decide if our concierge practice/gi, "");
+  const filtered = componentText.replace(/your physician and Liz, your concierge practitioner,|your concierge practitioner|our concierge staff|our concierge services|our physician|physician and concierge practitioner|explain what we have to offer, and together we will decide if our concierge practice/gi, "");
   assert.doesNotMatch(filtered, /\b(team|we|our|ours|us)\b/i);
   assert.doesNotMatch(componentText, /\bwe'(re|ll|ve)\b/i);
   const landing = readFileSync(new URL("../components/treatment-landing.tsx", import.meta.url), "utf8");
