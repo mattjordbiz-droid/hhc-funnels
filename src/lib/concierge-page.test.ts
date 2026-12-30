@@ -73,8 +73,8 @@ test("concierge page is noindex", () => {
 test("concierge hero leads with the introductory call and does not show the price", () => {
   const hero = [concierge.eyebrow, concierge.title, concierge.sub, conciergeCta, concierge.heroNote, ...concierge.heroFacts];
   for (const s of hero) assert.doesNotMatch(s, /\$\d|\bprice|\bcost/i, s);
-  assert.match(concierge.heroNote, /complimentary (concierge )?call/);
-  assert.equal(concierge.heroNote, "Book a complimentary concierge call. A staff member will talk through your goals, explain how our concierge services work, and help you decide if they're right for you. No medical questions, no pressure.");
+  assert.match(concierge.heroNote, /complimentary (concierge |discovery )?call/);
+  assert.equal(concierge.heroNote, "Book a complimentary discovery call. A staff member will talk through your goals, explain what we have to offer, and together we will decide if our concierge practice is the right fit for you. This is not a medical consultation.");
   // No $150 consult price anywhere on /concierge (Matthew, 19 Dec 2026).
   assert.doesNotMatch(conciergeStrings.join("\n"), /\$150|\b150\b/);
   const landing = readFileSync(new URL("../components/concierge-landing.tsx", import.meta.url), "utf8");
@@ -119,7 +119,7 @@ test("concierge page has zero $150 consult mentions", () => {
 });
 
 test("concierge copy uses only approved concierge wording, with no other team or 'we' framing", () => {
-  const filtered = allCopy.replace(/your concierge team|our concierge staff|our concierge services|our physician/gi, "");
+  const filtered = allCopy.replace(/your physician and concierge team|your concierge team|our concierge staff|our concierge services|our physician|physician and concierge team|explain what we have to offer, and together we will decide if our concierge practice/gi, "");
   assert.doesNotMatch(filtered, /\b(team|we|our|ours|us)\b/i);
   assert.doesNotMatch(allCopy, /\bwe'(re|ll|ve)\b/i);
 });
@@ -156,7 +156,7 @@ test("concierge copy makes no response-time, 24/7, or emergency-care promise", (
   assert.doesNotMatch(allCopy, /\b(free|no obligation|no cost)\b/i);
   // Only the initial call with Liz is complimentary. The $150 consultation never is.
   for (const m of allCopy.matchAll(/complimentary/gi)) {
-    assert.match(allCopy.slice(m.index, m.index + 28), /^complimentary (concierge )?call/i, allCopy.slice(Math.max(0, m.index - 60), m.index + 40));
+    assert.match(allCopy.slice(m.index, m.index + 28), /^complimentary (concierge |discovery )?call/i, allCopy.slice(Math.max(0, m.index - 60), m.index + 40));
   }
   for (const s of conciergeStrings.filter((x) => x.includes("$150"))) {
     assert.doesNotMatch(s, /free|complimentary|no cost/i, s);

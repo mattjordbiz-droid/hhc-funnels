@@ -319,19 +319,19 @@ test("all 8 new funnel pages: one physician oversees care, with no plural physic
     const all = name === "/concierge" ? text + "\n" + footerLine[0] : text + "\n" + shared;
     assert.doesNotMatch(all, /your physicians|with physicians|direct treatment with|physician[- ]led|led by physicians/i, name);
     assert.match(all, /physician[- ]overseen/i, name);
-    assert.match(all, /One physician reviews all your labs and your history, clears you for each treatment, and oversees your care/, name);
+    assert.match(all, /Your physician and concierge team review your labs and history\. Your physician clears you for each treatment and oversees you throughout your entire plan/, name);
     assert.doesNotMatch(all, /CJC[- ]?1295|ipamorelin|AOD[- ]?9604|selank|thymosin alpha[- ]?1|kisspeptin|MK[- ]?677|ibutamoren|melanotan|GHK[- ]?Cu/i, name);
   }
   assert.match(read("../components/treatment-landing.tsx"), /page\.trustNote/);
-  const hero = "Book a complimentary concierge call. A staff member will talk through your goals, explain how our concierge services work, and help you decide if they're right for you. No medical questions, no pressure.";
+  const hero = "Book a complimentary discovery call. A staff member will talk through your goals, explain what we have to offer, and together we will decide if our concierge practice is the right fit for you. This is not a medical consultation.";
   assert.equal(treatmentHeroNote, hero);
   assert.equal(concierge.heroNote, hero);
 });
 
 test("bloodwork, weight loss and peptide pages reflect Liz's 29 Dec feedback", () => {
   for (const slug of ["bloodwork", "lab-testing"] as const) {
-    assert.match(treatmentPages[slug].whyTitle, /Your concierge team, including Liz, reviews the whole picture/);
-    assert.match(treatmentPages[slug].why[1].body, /Your concierge team, including Liz/);
+    assert.match(treatmentPages[slug].whyTitle, /Your concierge team reviews the whole picture/);
+    assert.match(treatmentPages[slug].why[1].body, /Your concierge team (reviews|does)/);
   }
   const weight = treatmentPages["medical-weight-loss"];
   assert.equal(weight.title, "Medical weight loss, tailored to you.");

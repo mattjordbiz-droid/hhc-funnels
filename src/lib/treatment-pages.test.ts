@@ -90,7 +90,7 @@ test("treatment page heroes lead with the introductory call and do not show the 
     }
     assert.match(page.sub, /complimentary call/, slug);
     assert.equal(treatmentCta, "Request a complimentary call");
-    assert.equal(treatmentHeroNote, "Book a complimentary concierge call. A staff member will talk through your goals, explain how our concierge services work, and help you decide if they're right for you. No medical questions, no pressure.");
+    assert.equal(treatmentHeroNote, "Book a complimentary discovery call. A staff member will talk through your goals, explain what we have to offer, and together we will decide if our concierge practice is the right fit for you. This is not a medical consultation.");
     assert.match(page.sub, /staff member/, slug);
     assert.doesNotMatch(visibleText(page), /\$150/, slug);
   }
@@ -105,7 +105,7 @@ const componentText = [
 ].join("\n");
 
 test("treatment pages use only approved concierge wording, with no other team or 'we' framing", () => {
-  const filtered = componentText.replace(/your concierge team|our concierge staff|our concierge services|our physician/gi, "");
+  const filtered = componentText.replace(/your physician and concierge team|your concierge team|our concierge staff|our concierge services|our physician|physician and concierge team|explain what we have to offer, and together we will decide if our concierge practice/gi, "");
   assert.doesNotMatch(filtered, /\b(team|we|our|ours|us)\b/i);
   assert.doesNotMatch(componentText, /\bwe'(re|ll|ve)\b/i);
   const landing = readFileSync(new URL("../components/treatment-landing.tsx", import.meta.url), "utf8");
@@ -153,7 +153,7 @@ test("only the initial call is complimentary; treatment pages show no $150 consu
   const all = strings.join("\n");
   assert.doesNotMatch(all, /\bfree\b/i);
   for (const m of all.matchAll(/complimentary/gi)) {
-    assert.match(all.slice(m.index, m.index + 28), /^complimentary (concierge )?call/i, all.slice(Math.max(0, m.index - 60), m.index + 40));
+    assert.match(all.slice(m.index, m.index + 28), /^complimentary (concierge |discovery )?call/i, all.slice(Math.max(0, m.index - 60), m.index + 40));
   }
   assert.equal(strings.filter((x) => x.includes("$150") || /\b150\b/.test(x)).length, 0);
   assert.doesNotMatch(all, /goes toward/i);

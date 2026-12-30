@@ -55,7 +55,7 @@ export const concierge = {
     },
     {
       title: "Physician-overseen care",
-      body: "One physician reviews all your labs and your history, clears you for each treatment, and oversees your care as your plan moves forward.",
+      body: "Your physician and concierge team review your labs and history. Your physician clears you for each treatment and oversees you throughout your entire plan.",
     },
     {
       title: "Ongoing support",
@@ -83,7 +83,7 @@ export const concierge = {
     },
     {
       title: "Comprehensive and functional bloodwork",
-      body: "Your concierge team, including Liz, does a full review of your labs alongside your history and how you feel day to day.",
+      body: "Your concierge team does a full review of your labs alongside your history and how you feel day to day.",
     },
     {
       title: "Lyme disease, heavy metal, mold, and genetic testing",

@@ -93,7 +93,7 @@ export const fitCallNote =
   "This is a complimentary call with a staff member, not a medical consultation. It's to make sure this is the right fit for you.";
 
 export const treatmentHeroNote =
-  "Book a complimentary concierge call. A staff member will talk through your goals, explain how our concierge services work, and help you decide if they're right for you. No medical questions, no pressure.";
+  "Book a complimentary discovery call. A staff member will talk through your goals, explain what we have to offer, and together we will decide if our concierge practice is the right fit for you. This is not a medical consultation.";
 
 export const treatmentStepsEyebrow = "Getting started";
 export const treatmentStepsTitle = "How it begins.";
@@ -141,7 +141,7 @@ const whyCommon = [
   },
   {
     title: "Physician-overseen care",
-    body: "One physician reviews all your labs and your history, clears you for each treatment, and oversees your care as your plan moves forward.",
+    body: "Your physician and concierge team review your labs and history. Your physician clears you for each treatment and oversees you throughout your entire plan.",
   },
   {
     title: "Virtual & in-person care",
@@ -154,15 +154,15 @@ const whyTitle = "A quick appointment looks at a few numbers. Your concierge tea
 const careFacts = ["Complimentary call", "Virtual & in-person care", "Physician-overseen care"];
 
 const lizIntro =
-  "From your first visit, your care is personal. Liz Suarez takes the time to look at your routine and history, and your concierge team builds the plan with you, with virtual & in-person care and follow-up along the way.";
+  "From your first visit, your care is personal. Liz Suarez takes the time to look at your routine and history, and your concierge team builds the plan tailored for you, with virtual & in-person care and follow-up along the way.";
 
-const fullReviewTitle = "A quick appointment looks at a few numbers. Your concierge team, including Liz, reviews the whole picture.";
+const fullReviewTitle = "A quick appointment looks at a few numbers. Your concierge team reviews the whole picture.";
 
 const fullReviewWhy = whyCommon.map((point, index) =>
   index === 1
     ? {
         title: point.title,
-        body: "Your concierge team, including Liz, does the full review of your comprehensive panel, looking at your results, your history, and your routine together.",
+        body: "Your concierge team does the full review of your comprehensive panel, looking at your results, your history, and your routine together.",
       }
     : point,
 );
@@ -266,7 +266,7 @@ export const testingOptionsMenu: OptionMenu = {
       body: "Analyzes gene variants involved in detoxification pathways, nutrient metabolism, inflammatory responses, and hormone regulation. Usually a saliva sample or cheek swab.",
     },
   ],
-  footnote: "Your concierge team, including Liz, does a full review of your comprehensive panel alongside your history, symptoms, and goals.",
+  footnote: "Your concierge team does a full review of your comprehensive panel alongside your history, symptoms, and goals.",
 };
 
 export const treatmentPages: Record<TreatmentSlug, TreatmentPage> = {
@@ -358,7 +358,7 @@ export const treatmentPages: Record<TreatmentSlug, TreatmentPage> = {
     approachTitle: "A normal result doesn't always mean optimal.",
     approach: [
       "Some people are told their labs were normal and still don't feel like themselves. \"Normal\" ranges are not optimized: they're wide ranges built from population averages, not a picture of optimal health.",
-      "Your concierge team, including Liz, does a full review of your comprehensive panel, looking at your history, your routine, and your labs together, so the next step is based on the whole picture. Any treatment is cleared and overseen by our physician.",
+      "Your concierge team does a full review of your comprehensive panel, looking at your history, your routine, and your labs together, so the next step is based on the whole picture. Any treatment is cleared and overseen by our physician.",
     ],
     whyTitle: fullReviewTitle,
     why: fullReviewWhy,
@@ -373,7 +373,7 @@ export const treatmentPages: Record<TreatmentSlug, TreatmentPage> = {
       {
         question: "My labs were called normal. Why test again?",
         answer:
-          "Because \"normal\" ranges are not optimized. They're broad population averages, and a result inside the range can still be far from optimal for you. Your concierge team, including Liz, reviews your comprehensive panel against optimized ranges and how you feel, and walks you through your results.",
+          "Because \"normal\" ranges are not optimized. They're broad population averages, and a result inside the range can still be far from optimal for you. Your concierge team reviews your comprehensive panel against optimized ranges and how you feel, and walks you through your results.",
       },
     ],
     finalTitle: "Want your labs read in full context? Get a complimentary call.",
@@ -454,7 +454,7 @@ export const treatmentPages: Record<TreatmentSlug, TreatmentPage> = {
     eyebrow: "Medical Weight Loss · Virtual & in-person care",
     notice: "For adults 18 and older.",
     title: "Medical weight loss, tailored to you.",
-    sub: "The diets, the apps, and the classes didn't work because they weren't tailored to you. Start with a complimentary call with a staff member to talk through your goals and see how our concierge services can fit your life. No pressure.",
+    sub: "The diets, the apps, and the classes didn't work because they weren't tailored to you. Start with a complimentary call with a staff member to talk through your goals and see how our concierge services can fit your life.",
     heroFacts: careFacts,
     offersEyebrow: "Medical weight loss",
     offersTitle: "What medical weight loss looks like here",
@@ -510,7 +510,7 @@ export const treatmentPages: Record<TreatmentSlug, TreatmentPage> = {
     quiz: "energy",
     metaTitle: "Physician-Overseen Functional Lab Testing",
     metaDescription:
-      "Functional lab testing, including Lyme disease, environmental, heavy metal, mold exposure, and genetic health testing, reviewed in full by your concierge team, including Liz. Start with a complimentary call with a staff member.",
+      "Functional lab testing, including Lyme disease, environmental, heavy metal, mold exposure, and genetic health testing, reviewed in full by your concierge team. Start with a complimentary call with a staff member.",
     eyebrow: "Functional Lab Testing · Virtual & in-person care",
     title: "Functional lab testing, read in full context.",
     sub: "Lyme disease, environmental, heavy metal, mold exposure, and genetic health testing, reviewed by your concierge team alongside your history and bloodwork. Start with a complimentary call with a staff member. No pressure.",
@@ -541,7 +541,7 @@ export const treatmentPages: Record<TreatmentSlug, TreatmentPage> = {
     ],
     approachTitle: "Testing is only useful when someone reads it with you.",
     approach: [
-      "Your concierge team starts by learning about your health history and goals, then talks through which testing, such as Lyme disease or environmental testing, makes sense for you. Your concierge team, including Liz, does a full review of your comprehensive panel alongside your other results, your routine, and your symptoms.",
+      "Your concierge team starts by learning about your health history and goals, then talks through which testing, such as Lyme disease or environmental testing, makes sense for you. Your concierge team does a full review of your comprehensive panel alongside your other results, your routine, and your symptoms.",
       "The goal is one clear next step, not a stack of reports. If treatment is recommended, our physician clears you before it begins and oversees your care.",
     ],
     related: {
