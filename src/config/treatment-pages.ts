@@ -92,7 +92,8 @@ export const treatmentCta = "Request a complimentary call";
 export const fitCallNote =
   "This is a complimentary call with a staff member, not a medical consultation. It's to make sure this is the right fit for you.";
 
-export const treatmentHeroNote = `Request a complimentary call with a staff member. ${fitCallNote.replace("This is a complimentary call with a staff member, not", "It's a fit call, not")}`;
+export const treatmentHeroNote =
+  "Book a complimentary concierge call. A staff member will talk through your goals, explain how our concierge services work, and help you decide if they're right for you. No medical questions, no pressure.";
 
 export const treatmentStepsEyebrow = "Getting started";
 export const treatmentStepsTitle = "How it begins.";

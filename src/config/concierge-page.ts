@@ -1,5 +1,5 @@
 import type { Faq } from "@/lib/content";
-import { fitCallNote } from "@/config/treatment-pages";
+import { fitCallNote, treatmentHeroNote } from "@/config/treatment-pages";
 
 /**
  * Premium concierge page draft (17 Dec 2026), modeled in spirit on a private
@@ -41,7 +41,7 @@ export const concierge = {
   eyebrow: "Holistic Health Concierge · Virtual & in-person care",
   title: "A personal practitioner, only a text away.",
   sub: "Members get Liz Suarez's direct phone number and can text her when they need her. Your concierge team provides virtual & in-person care, tailored to your goals.",
-  heroNote: `Request a complimentary call with a staff member. ${fitCallNote.replace("This is a complimentary call with a staff member, not", "It's a fit call, not")}`,
+  heroNote: treatmentHeroNote,
   heroFacts: ["Direct access for members", "Virtual & in-person care", "Physician-overseen care", "One on one with Liz"],
 
   pillars: [

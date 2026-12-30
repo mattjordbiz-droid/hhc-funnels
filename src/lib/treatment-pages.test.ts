@@ -90,7 +90,7 @@ test("treatment page heroes lead with the introductory call and do not show the 
     }
     assert.match(page.sub, /complimentary call/, slug);
     assert.equal(treatmentCta, "Request a complimentary call");
-    assert.equal(treatmentHeroNote, "Request a complimentary call with a staff member. It's a fit call, not a medical consultation. It's to make sure this is the right fit for you.");
+    assert.equal(treatmentHeroNote, "Book a complimentary concierge call. A staff member will talk through your goals, explain how our concierge services work, and help you decide if they're right for you. No medical questions, no pressure.");
     assert.match(page.sub, /staff member/, slug);
     assert.doesNotMatch(visibleText(page), /\$150/, slug);
   }
@@ -153,7 +153,7 @@ test("only the initial call is complimentary; treatment pages show no $150 consu
   const all = strings.join("\n");
   assert.doesNotMatch(all, /\bfree\b/i);
   for (const m of all.matchAll(/complimentary/gi)) {
-    assert.match(all.slice(m.index, m.index + 18), /^complimentary call/i, all.slice(Math.max(0, m.index - 60), m.index + 40));
+    assert.match(all.slice(m.index, m.index + 28), /^complimentary (concierge )?call/i, all.slice(Math.max(0, m.index - 60), m.index + 40));
   }
   assert.equal(strings.filter((x) => x.includes("$150") || /\b150\b/.test(x)).length, 0);
   assert.doesNotMatch(all, /goes toward/i);

@@ -89,8 +89,8 @@ test("complimentary call copy is a non-medical fit call with a staff member and 
   // Hero note
   for (const note of [treatmentHeroNote, concierge.heroNote]) {
     assert.match(note, /staff member/);
-    assert.match(note, /not a medical consultation/);
-    assert.match(note, /right fit for you/);
+    assert.match(note, /not a medical consultation|No medical questions/);
+    assert.match(note, /right (fit )?for you/);
     assert.doesNotMatch(note, /Liz/);
   }
   // Steps
@@ -323,7 +323,7 @@ test("all 8 new funnel pages: one physician oversees care, with no plural physic
     assert.doesNotMatch(all, /CJC[- ]?1295|ipamorelin|AOD[- ]?9604|selank|thymosin alpha[- ]?1|kisspeptin|MK[- ]?677|ibutamoren|melanotan|GHK[- ]?Cu/i, name);
   }
   assert.match(read("../components/treatment-landing.tsx"), /page\.trustNote/);
-  const hero = "Request a complimentary call with a staff member. It's a fit call, not a medical consultation. It's to make sure this is the right fit for you.";
+  const hero = "Book a complimentary concierge call. A staff member will talk through your goals, explain how our concierge services work, and help you decide if they're right for you. No medical questions, no pressure.";
   assert.equal(treatmentHeroNote, hero);
   assert.equal(concierge.heroNote, hero);
 });
