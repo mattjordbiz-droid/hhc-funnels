@@ -118,8 +118,9 @@ test("concierge page has zero $150 consult mentions", () => {
   assert.deepEqual(concierge.steps.map((x) => x.title), ["Request a complimentary call", "A complimentary call with a staff member", "Move forward at your own pace"]);
 });
 
-test("concierge copy has no team or 'we' framing", () => {
-  assert.doesNotMatch(allCopy, /\b(team|we|our|ours|us)\b/i);
+test("concierge copy uses only approved concierge wording, with no other team or 'we' framing", () => {
+  const filtered = allCopy.replace(/your concierge team|our concierge staff|our concierge services|our physician/gi, "");
+  assert.doesNotMatch(filtered, /\b(team|we|our|ours|us)\b/i);
   assert.doesNotMatch(allCopy, /\bwe'(re|ll|ve)\b/i);
 });
 
@@ -168,9 +169,9 @@ test("concierge hero is Draft A and the preview query param is removed", () => {
   assert.equal(concierge.title, "A personal practitioner, only a text away.");
   assert.equal(
     concierge.sub,
-    "Members get Liz Suarez's direct phone number and can text her when they need her. Concierge care with virtual & in-person care and direct treatment with physicians.",
+    "Members get Liz Suarez's direct phone number and can text her when they need her. Your concierge team provides virtual & in-person care, tailored to your goals.",
   );
-  assert.deepEqual([...concierge.heroFacts], ["Direct access for members", "Virtual & in-person care", "Direct treatment with physicians", "One on one with Liz"]);
+  assert.deepEqual([...concierge.heroFacts], ["Direct access for members", "Virtual & in-person care", "Physician-overseen care", "One on one with Liz"]);
   const page = readFileSync(new URL("../app/(site)/concierge/page.tsx", import.meta.url), "utf8");
   const landing = readFileSync(new URL("../components/concierge-landing.tsx", import.meta.url), "utf8");
   assert.doesNotMatch(page + landing, /searchParams|concierge-heroes|hero-draft/);

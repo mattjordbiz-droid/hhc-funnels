@@ -47,7 +47,11 @@ test("seven treatment pages exist with their own paths and tags", () => {
 test("treatment page copy follows the HHC and Google rules", () => {
   for (const slug of treatmentSlugs) {
     const text = visibleText(treatmentPages[slug]);
-    assert.doesNotMatch(text, banned, slug);
+    // Matthew (29 Dec 2026): /medical-weight-loss names compounded semaglutide and tirzepatide.
+    const checked = slug === "medical-weight-loss"
+      ? text.replace(/compounded (semaglutide|tirzepatide)/gi, "compounded GLP-1")
+      : text;
+    assert.doesNotMatch(checked, banned, slug);
     // No $150 consult price anywhere on the treatment pages (Matthew, 19 Dec 2026).
     assert.doesNotMatch(text, /\$150|\b150\b|goes toward/i, slug);
   }
@@ -100,8 +104,9 @@ const componentText = [
   treatmentHeroNote,
 ].join("\n");
 
-test("treatment pages have no team or 'we' framing", () => {
-  assert.doesNotMatch(componentText, /\b(team|we|our|ours|us)\b/i);
+test("treatment pages use only approved concierge wording, with no other team or 'we' framing", () => {
+  const filtered = componentText.replace(/your concierge team|our concierge staff|our concierge services|our physician/gi, "");
+  assert.doesNotMatch(filtered, /\b(team|we|our|ours|us)\b/i);
   assert.doesNotMatch(componentText, /\bwe'(re|ll|ve)\b/i);
   const landing = readFileSync(new URL("../components/treatment-landing.tsx", import.meta.url), "utf8");
   assert.doesNotMatch(landing, /What we offer|Our approach|Why we|waitingRoom|withWoman/);

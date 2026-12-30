@@ -146,7 +146,7 @@ test("/concierge: OPTIONAL membership, EBOO, peptide therapy in hormones, virtua
   assert.match(hormones!.title, /peptide therapy/i);
   assert.equal((hormones as { href?: string }).href, "/peptide-therapy");
   assert.match(conciergeCopy, /virtual & in-person care/i);
-  assert.match(conciergeCopy, /direct treatment with physicians/i);
+  assert.match(conciergeCopy, /physician-overseen care/i);
   assert.doesNotMatch(conciergeCopy, /brick[- ]and[- ]mortar/i);
   const direct = concierge.pillars.find((p) => /Direct access/.test(p.title));
   assert.match(direct!.body, /virtual & in-person care/i);
@@ -210,8 +210,8 @@ test("/medical-weight-loss: first-month check-in and ongoing supervision", () =>
   assert.match(text, /losing weight too fast or not at all/);
   assert.match(text, /negative impact on the body/);
   assert.match(text, /first month/);
-  assert.match(text, /tailored plan that won't harm/);
-  assert.match(text, /supervised appropriately by a physician/);
+  assert.match(text, /plan is tailored to you and won't harm you/);
+  assert.match(text, /cleared and overseen by our physician, and supervised appropriately by your concierge team/);
 });
 
 test("/hormone-health links to /peptide-therapy and mentions the quarterly follow-up hormone panel", () => {
@@ -253,7 +253,7 @@ test("all 8 pages: virtual & in-person framing, US spelling, no em dashes, never
   assert.doesNotMatch(all, /\bRN\b/);
   assert.doesNotMatch(all, /optimis|personalis|organis|colour/i);
   const footer = read("../components/footer-tagline.tsx");
-  assert.match(footer, /Virtual & in-person care · Direct treatment with physicians/);
+  assert.match(footer, /Virtual & in-person care · Physician-overseen care/);
 });
 
 test("/lyme-disease uses the shared treatment template and lead tag", () => {
@@ -275,7 +275,7 @@ test("/lyme-disease uses the shared treatment template and lead tag", () => {
   assert.ok(!sitemap().some((entry) => entry.url.includes("/lyme-disease") || entry.url.includes("/peptide-therapy")));
 });
 
-test("/lyme-disease describes testing and physician-supervised care without diagnosing or promising results", () => {
+test("/lyme-disease describes testing and physician-overseen care without diagnosing or promising results", () => {
   const page = treatmentPages["lyme-disease"];
   const text = strings(page).join("\n");
   assert.match(page.eyebrow, /Virtual & in-person care/);
@@ -285,7 +285,7 @@ test("/lyme-disease describes testing and physician-supervised care without diag
   for (const faq of treatmentPages["peptide-therapy"].faqs.slice(0, 3)) {
     assert.ok(page.faqs.includes(faq), faq.question);
   }
-  for (const pattern of [/fatigue/i, /joint pain/i, /brain fog/i, /labs are normal/i, /co-infection/i, /Babesia/, /Bartonella/, /Ehrlichia/, /Anaplasma/, /Environmental and infectious burden testing/, /Direct treatment with physicians/i]) {
+  for (const pattern of [/fatigue/i, /joint pain/i, /brain fog/i, /labs are normal/i, /co-infection/i, /Babesia/, /Bartonella/, /Ehrlichia/, /Anaplasma/, /Environmental and infectious burden testing/, /Physician-overseen care/i]) {
     assert.match(text, pattern);
   }
   assert.doesNotMatch(text, /[$]/);
@@ -303,4 +303,47 @@ test("/lyme-disease links to and from /lab-testing, and /concierge lists Lyme di
   assert.match(item.body, /Lyme disease/);
   assert.match(item.body, /environmental exposures and inherited factors/);
   assert.equal(item.linkLabel, "Learn about Lyme disease testing");
+});
+
+/** Liz's feedback via Matthew, 29 Dec 2026. */
+test("all 8 new funnel pages: one physician oversees care, with no plural physician wording", () => {
+  const footer = read("../components/footer-tagline.tsx");
+  const footerLine = footer.match(/Virtual & in-person care · ([^\n]*?) · Based in/);
+  assert.ok(footerLine);
+  const pages: [string, string][] = [
+    ["/concierge", conciergeCopy],
+    ...treatmentSlugs.map((slug): [string, string] => [slug, strings(treatmentPages[slug]).join("\n")]),
+  ];
+  const shared = [...treatmentSteps.flatMap((s) => [s.title, s.body]), treatmentHeroNote, fitCallNote, footerLine[0]].join("\n");
+  for (const [name, text] of pages) {
+    const all = name === "/concierge" ? text + "\n" + footerLine[0] : text + "\n" + shared;
+    assert.doesNotMatch(all, /your physicians|with physicians|direct treatment with|physician[- ]led|led by physicians/i, name);
+    assert.match(all, /physician[- ]overseen/i, name);
+    assert.match(all, /One physician reviews all your labs and your history, clears you for each treatment, and oversees your care/, name);
+    assert.doesNotMatch(all, /CJC[- ]?1295|ipamorelin|AOD[- ]?9604|selank|thymosin alpha[- ]?1|kisspeptin|MK[- ]?677|ibutamoren|melanotan|GHK[- ]?Cu/i, name);
+  }
+  assert.match(read("../components/treatment-landing.tsx"), /page\.trustNote/);
+  const hero = "Request a complimentary call with a staff member. It's a fit call, not a medical consultation. It's to make sure this is the right fit for you.";
+  assert.equal(treatmentHeroNote, hero);
+  assert.equal(concierge.heroNote, hero);
+});
+
+test("bloodwork, weight loss and peptide pages reflect Liz's 29 Dec feedback", () => {
+  for (const slug of ["bloodwork", "lab-testing"] as const) {
+    assert.match(treatmentPages[slug].whyTitle, /Your concierge team, including Liz, reviews the whole picture/);
+    assert.match(treatmentPages[slug].why[1].body, /Your concierge team, including Liz/);
+  }
+  const weight = treatmentPages["medical-weight-loss"];
+  assert.equal(weight.title, "Medical weight loss, tailored to you.");
+  assert.match(weight.sub, /weren't tailored to you/);
+  assert.match(weight.sub, /complimentary call with a staff member/);
+  const weightText = strings(weight).join("\n");
+  assert.match(weightText, /Ozempic/);
+  assert.match(weightText, /compounded semaglutide/);
+  assert.match(weightText, /compounded tirzepatide/);
+  for (const slug of ["medical-weight-loss", "peptide-therapy"] as const) {
+    assert.match(treatmentPages[slug].trustNote ?? "", /licensed pharmacy/);
+    assert.match(treatmentPages[slug].trustNote ?? "", /Never 'research use only'/);
+  }
+  assert.doesNotMatch(treatmentCopy + "\n" + conciergeCopy, /FDA[- ]approved/i);
 });
