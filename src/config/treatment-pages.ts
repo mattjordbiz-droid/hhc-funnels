@@ -109,7 +109,7 @@ export const treatmentSteps = [
   },
   {
     title: "Move forward at your own pace",
-    body: "If you'd like to move ahead, your concierge team builds your plan around your history, your labs, and your goals, with follow-up along the way.",
+    body: "If you'd like to move ahead, your concierge practitioner builds your plan around your history, your labs, and your goals under the direct oversight of our physician, with follow-up along the way.",
   },
 ] as const;
 
@@ -117,12 +117,12 @@ const consultFaqs: Faq[] = [
   {
     question: "What happens on the complimentary call?",
     answer:
-      "A staff member calls you for a complimentary call to talk through your goals and explain how our concierge services work, so you can decide if they're right for you. No medical questions, no pressure. The fit call is not a medical consultation. Your concierge team provides virtual & in-person care, overseen by a physician.",
+      "A staff member calls you for a complimentary call to talk through your goals and explain how our concierge services work, so you can decide if they're right for you. No medical questions, no pressure. The fit call is not a medical consultation. Your concierge practitioner provides virtual & in-person care, overseen by a physician.",
   },
   {
     question: "What does it cost?",
     answer:
-      "Your first call is a complimentary call with a staff member, not a medical consultation. The staff member talks through your goals, explains how our concierge services work, and helps you decide if they're right for you. If you move forward with treatment, the consultation is included, and your concierge team walks you through treatment options and pricing. There's no pressure to decide.",
+      "Your first call is a complimentary call with a staff member, not a medical consultation. The staff member talks through your goals, explains how our concierge services work, and helps you decide if they're right for you. If you move forward with treatment, the consultation is included, and your concierge practitioner walks you through treatment options and pricing. There's no pressure to decide.",
   },
   {
     question: "Do I need labs?",
@@ -137,11 +137,11 @@ const whyCommon = [
   },
   {
     title: "Comprehensive bloodwork",
-    body: "Your concierge team goes through a full panel with you, reading your results against optimized ranges, so the plan isn't a guess.",
+    body: "Your concierge practitioner goes through a full panel with you, reading your results against optimized ranges, so the plan isn't a guess.",
   },
   {
     title: "Physician-overseen care",
-    body: "Your physician and concierge team review your labs and history. Your physician clears you for each treatment and oversees you throughout your entire plan.",
+    body: "Your physician and concierge practitioner review your labs and history. Your physician clears you for each treatment and oversees you throughout your entire plan.",
   },
   {
     title: "Virtual & in-person care",
@@ -149,20 +149,20 @@ const whyCommon = [
   },
 ];
 
-const whyTitle = "A quick appointment looks at a few numbers. Your concierge team looks at the whole picture.";
+const whyTitle = "A quick appointment looks at a few numbers. Your concierge practitioner looks at the whole picture.";
 
 const careFacts = ["Complimentary call", "Virtual & in-person care", "Physician-overseen care"];
 
 const lizIntro =
-  "From your first visit, your care is personal. Liz Suarez takes the time to look at your routine and history, and your concierge team builds the plan tailored for you, with virtual & in-person care and follow-up along the way.";
+  "From your first visit, your care is personal. Liz Suarez takes the time to look at your routine and history, and your concierge practitioner builds the plan tailored for you under the direct oversight of our physician, with virtual & in-person care and follow-up along the way.";
 
-const fullReviewTitle = "A quick appointment looks at a few numbers. Your concierge team reviews the whole picture.";
+const fullReviewTitle = "A quick appointment looks at a few numbers. Your concierge practitioner reviews the whole picture.";
 
 const fullReviewWhy = whyCommon.map((point, index) =>
   index === 1
     ? {
         title: point.title,
-        body: "Your concierge team does the full review of your comprehensive panel, looking at your results, your history, and your routine together.",
+        body: "Your concierge practitioner does the full review of your comprehensive panel, looking at your results, your history, and your routine together.",
       }
     : point,
 );
@@ -177,7 +177,7 @@ export const ivOptionsMenu: OptionMenu = {
   buttonLabel: "Show all IV options",
   eyebrow: "IV therapy",
   title: "All IV options",
-  intro: "IV options offered at the practice, with a short breakdown. Your concierge team talks through which options may fit your goals after a health assessment.",
+  intro: "IV options offered at the practice, with a short breakdown. Your concierge practitioner talks through which options may fit your goals after a health assessment.",
   testId: "iv-options",
   options: [
     {
@@ -234,7 +234,7 @@ export const testingOptionsMenu: OptionMenu = {
   buttonLabel: "Show all testing options",
   eyebrow: "Bloodwork and testing",
   title: "All testing options",
-  intro: "The testing offered at the practice, with a short breakdown. Your concierge team talks through your goals and which tests may make sense for you.",
+  intro: "The testing offered at the practice, with a short breakdown. Your concierge practitioner helps determine which tests are appropriate and puts together a personalized treatment plan based on lab results and symptoms under the direct oversight of our physician.",
   testId: "testing-options",
   options: [
     {
@@ -266,7 +266,7 @@ export const testingOptionsMenu: OptionMenu = {
       body: "Analyzes gene variants involved in detoxification pathways, nutrient metabolism, inflammatory responses, and hormone regulation. Usually a saliva sample or cheek swab.",
     },
   ],
-  footnote: "Your concierge team does a full review of your comprehensive panel alongside your history, symptoms, and goals.",
+  footnote: "Your concierge practitioner does a full review of your comprehensive panel alongside your history, symptoms, and goals.",
 };
 
 export const treatmentPages: Record<TreatmentSlug, TreatmentPage> = {
@@ -278,13 +278,13 @@ export const treatmentPages: Record<TreatmentSlug, TreatmentPage> = {
     quiz: "energy",
     metaTitle: "IV Therapy in Boca Raton",
     metaDescription:
-      "Physician-overseen IV vitamin therapy, EBOO, and more IV options in Boca Raton, FL, with support from your concierge team. Start with a complimentary call with a staff member.",
+      "Physician-overseen IV vitamin therapy, EBOO, and more IV options in Boca Raton, FL, with support from your concierge practitioner. Start with a complimentary call with a staff member.",
     eyebrow: "IV Therapy · Virtual & in-person care",
     title: "IV therapy in Boca Raton, planned around you.",
-    sub: "IV vitamin therapy, EBOO, and more, with formulas tailored to your goals by your concierge team after a health assessment. Your first step is a complimentary call with a staff member. No pressure.",
+    sub: "IV vitamin therapy, EBOO, and more, with formulas tailored to your goals by your concierge practitioner after a health assessment, under the direct oversight of our physician. Your first step is a complimentary call with a staff member. No pressure.",
     heroFacts: ["Complimentary call", "Physician-overseen care", "IV visits in Boca Raton"],
     offersEyebrow: "IV therapy",
-    offersTitle: "IV options to explore with your concierge team",
+    offersTitle: "IV options to explore with your concierge practitioner",
     offers: [
       {
         title: "IV vitamin therapy",
@@ -292,18 +292,18 @@ export const treatmentPages: Record<TreatmentSlug, TreatmentPage> = {
       },
       {
         title: "EBOO IV therapy",
-        body: "Extracorporeal Blood Oxygenation and Ozonation is an advanced detoxification and oxygenation treatment that your concierge team can talk through with you to see whether it fits your goals.",
+        body: "Extracorporeal Blood Oxygenation and Ozonation is an advanced detoxification and oxygenation treatment that your concierge practitioner can talk through with you to see whether it fits your goals.",
       },
       {
         title: "Methylene blue IV therapy",
-        body: "A carefully controlled methylene blue infusion that your concierge team can talk through with you to see whether it fits your goals.",
+        body: "A carefully controlled methylene blue infusion that your concierge practitioner can talk through with you to see whether it fits your goals.",
       },
     ],
     optionsMenu: ivOptionsMenu,
     approachTitle: "Start with the why, not a drip.",
     approach: [
       "Many people look at IV therapy when energy, recovery, or hydration feel off.",
-      "A quick IV visit can help for a day. Your concierge team starts by asking what's behind how you feel, looking at your history and, when it makes sense, your bloodwork. If IV therapy fits your plan, our physician clears you for it first.",
+      "A quick IV visit can help for a day. Your concierge practitioner starts by asking what's behind how you feel, looking at your history and, when it makes sense, your bloodwork. If IV therapy fits your plan, our physician clears you for it first.",
     ],
     whyTitle,
     why: whyCommon,
@@ -318,7 +318,7 @@ export const treatmentPages: Record<TreatmentSlug, TreatmentPage> = {
       {
         question: "How is the IV formula chosen?",
         answer:
-          "It starts with a health assessment. Your concierge team gets to know your history and goals and selects a customized formula for you, and our physician clears you before treatment begins.",
+          "It starts with a health assessment. Your concierge practitioner gets to know your history and goals and selects a customized formula for you under the direct oversight of our physician, who clears you before treatment begins.",
       },
     ],
     finalTitle: "Thinking about IV therapy? Get a complimentary call.",
@@ -333,10 +333,10 @@ export const treatmentPages: Record<TreatmentSlug, TreatmentPage> = {
     quiz: "energy",
     metaTitle: "Physician-Overseen Comprehensive Bloodwork",
     metaDescription:
-      "Comprehensive bloodwork with more markers than most physicians ever run, read against optimized ranges, plus environmental testing. Your concierge team reviews the whole picture. Start with a complimentary call with a staff member.",
+      "Comprehensive bloodwork with more markers than most physicians ever run, read against optimized ranges, plus environmental testing. Your concierge practitioner reviews the whole picture. Start with a complimentary call with a staff member.",
     eyebrow: "Comprehensive Bloodwork · Virtual & in-person care",
     title: "Comprehensive bloodwork, read against your goals.",
-    sub: "More markers than most physicians ever run, read against optimized ranges. Your concierge team reviews the whole picture with you. Start with a complimentary call with a staff member.",
+    sub: "More markers than most physicians ever run, read against optimized ranges. Your concierge practitioner reviews the whole picture with you. Start with a complimentary call with a staff member.",
     heroFacts: careFacts,
     offersEyebrow: "Bloodwork",
     offersTitle: "What comprehensive bloodwork covers",
@@ -358,7 +358,7 @@ export const treatmentPages: Record<TreatmentSlug, TreatmentPage> = {
     approachTitle: "A normal result doesn't always mean optimal.",
     approach: [
       "Some people are told their labs were normal and still don't feel like themselves. \"Normal\" ranges are not optimized: they're wide ranges built from population averages, not a picture of optimal health.",
-      "Your concierge team does a full review of your comprehensive panel, looking at your history, your routine, and your labs together, so the next step is based on the whole picture. Any treatment is cleared and overseen by our physician.",
+      "Your concierge practitioner does a full review of your comprehensive panel, looking at your history, your routine, and your labs together, so the next step is based on the whole picture. Any treatment is cleared and overseen by our physician.",
     ],
     whyTitle: fullReviewTitle,
     why: fullReviewWhy,
@@ -373,7 +373,7 @@ export const treatmentPages: Record<TreatmentSlug, TreatmentPage> = {
       {
         question: "My labs were called normal. Why test again?",
         answer:
-          "Because \"normal\" ranges are not optimized. They're broad population averages, and a result inside the range can still be far from optimal for you. Your concierge team reviews your comprehensive panel against optimized ranges and how you feel, and walks you through your results.",
+          "Because \"normal\" ranges are not optimized. They're broad population averages, and a result inside the range can still be far from optimal for you. Your concierge practitioner reviews your comprehensive panel against optimized ranges and how you feel, and walks you through your results.",
       },
     ],
     finalTitle: "Want your labs read in full context? Get a complimentary call.",
@@ -388,13 +388,13 @@ export const treatmentPages: Record<TreatmentSlug, TreatmentPage> = {
     quiz: "energy",
     metaTitle: "Physician-Overseen Hormone Health for Women",
     metaDescription:
-      "Physician-overseen hormone health and hormone replacement therapy for women, with ongoing support from your concierge team and a quarterly follow-up hormone panel. Start with a complimentary call with a staff member.",
+      "Physician-overseen hormone health and hormone replacement therapy for women, with ongoing support from your concierge practitioner and a quarterly follow-up hormone panel. Start with a complimentary call with a staff member.",
     eyebrow: "Hormone Health · Virtual & in-person care",
     title: "Hormone health for women, looked at in full.",
-    sub: "Hormone replacement therapy and hormone support, guided by your history and bloodwork, with your concierge team supporting you over time. Start with a complimentary call with a staff member. No pressure.",
+    sub: "Hormone replacement therapy and hormone support, guided by your history and bloodwork, with your concierge practitioner supporting you over time. Start with a complimentary call with a staff member. No pressure.",
     heroFacts: careFacts,
     offersEyebrow: "Hormone health",
-    offersTitle: "How your concierge team approaches hormone health",
+    offersTitle: "How your concierge practitioner approaches hormone health",
     offers: [
       {
         title: "Hormone bloodwork",
@@ -402,7 +402,7 @@ export const treatmentPages: Record<TreatmentSlug, TreatmentPage> = {
       },
       {
         title: "Ongoing supervision, not just a prescription",
-        body: "Too often, hormone treatment is a prescription with no ongoing help, support, or management. Here, your concierge team checks in with you and adjusts your plan with you over time, under the oversight of our physician.",
+        body: "Too often, hormone treatment is a prescription with no ongoing help, support, or management. Here, your concierge practitioner checks in with you and adjusts your plan with you over time, under the direct oversight of our physician.",
       },
       {
         title: "Quarterly follow-up hormone panel",
@@ -413,12 +413,12 @@ export const treatmentPages: Record<TreatmentSlug, TreatmentPage> = {
     approach: [
       "Changes in sleep, energy, mood, or weight can have more than one cause, and hormones are one part of the picture.",
       "Many places write a hormone prescription and send you off with no ongoing help, support, or management. Without proper supervision, dosing can end up too high, too low, or never checked again.",
-      "Your concierge team starts with your full history and labs, builds one tailored plan around what's behind how you feel, and follows up with a quarterly hormone panel to make sure you're dosed appropriately. Our physician oversees your care throughout.",
+      "Under the direct oversight of our physician, your concierge practitioner starts with your full history and labs, builds one tailored plan around what's behind how you feel, and follows up with a quarterly hormone panel to make sure you're dosed appropriately.",
     ],
     related: {
       eyebrow: "Related care",
       title: "Peptide therapy",
-      body: "Peptide therapy is often part of the conversation alongside hormone health. Like hormone care, it's planned with your concierge team and overseen by our physician.",
+      body: "Peptide therapy is often part of the conversation alongside hormone health. Like hormone care, it's planned with your concierge practitioner under the direct oversight of our physician.",
       href: "/peptide-therapy",
       label: "Learn about peptide therapy",
     },
@@ -430,12 +430,12 @@ export const treatmentPages: Record<TreatmentSlug, TreatmentPage> = {
       {
         question: "Will I be prescribed something?",
         answer:
-          "Not automatically. Your concierge team starts with a conversation about your history and goals. If treatment is a fit, our physician clears you before it begins, and your concierge team follows up over time with a quarterly hormone panel.",
+          "Not automatically. Your concierge practitioner starts with a conversation about your history and goals. If treatment is a fit, our physician clears you before it begins, and your concierge practitioner follows up over time with a quarterly hormone panel.",
       },
       {
         question: "How is my dose checked?",
         answer:
-          "Patients have a quarterly follow-up hormone panel to make sure they're dosed appropriately. Your concierge team goes through the results with you and adjusts your plan if needed, with oversight from our physician.",
+          "Patients have a quarterly follow-up hormone panel to make sure they're dosed appropriately. Your concierge practitioner goes through the results with you and adjusts your plan if needed, under the direct oversight of our physician.",
       },
     ],
     finalTitle: "Want your hormone health looked at in full? Get a complimentary call.",
@@ -450,7 +450,7 @@ export const treatmentPages: Record<TreatmentSlug, TreatmentPage> = {
     quiz: "weight-loss",
     metaTitle: "Physician-Overseen Medical Weight Loss, Tailored to You",
     metaDescription:
-      "Medical weight loss tailored to you, with GLP-1 medications and other options, physician-overseen care, and a first-month check-in with your concierge team. For adults 18 and older. Start with a complimentary call with a staff member.",
+      "Medical weight loss tailored to you, with GLP-1 medications and other options, physician-overseen care, and a first-month check-in with your concierge practitioner. For adults 18 and older. Start with a complimentary call with a staff member.",
     eyebrow: "Medical Weight Loss · Virtual & in-person care",
     notice: "For adults 18 and older.",
     title: "Medical weight loss, tailored to you.",
@@ -461,27 +461,27 @@ export const treatmentPages: Record<TreatmentSlug, TreatmentPage> = {
     offers: [
       {
         title: "Ongoing help, support, and management",
-        body: "Everyone is prescribing Ozempic and other GLP-1 medications, often with no ongoing help, support, or management. Here, your plan is cleared and overseen by our physician, and supervised appropriately by your concierge team from the start.",
+        body: "Everyone is prescribing Ozempic and other GLP-1 medications, often with no ongoing help, support, or management. Here, your plan is cleared and overseen by our physician, and supervised appropriately by your concierge practitioner from the start.",
       },
       {
         title: "A first-month check-in",
-        body: "If you're starting GLP-1 medications, your concierge team checks in during your first month to make sure your plan is tailored to you and won't harm you.",
+        body: "If you're starting GLP-1 medications, your concierge practitioner checks in during your first month to make sure your plan is tailored to you and won't harm you.",
       },
       {
         title: "A tailored, monitored plan",
-        body: "Your concierge team looks at your history, routine, sleep, stress, and labs if they make sense. The plan may combine nutrition, lifestyle, and medication, and is adjusted with you over time.",
+        body: "Your concierge practitioner looks at your history, routine, sleep, stress, and labs if they make sense. The plan may combine nutrition, lifestyle, and medication, and is adjusted with you over time under the direct oversight of our physician.",
       },
       {
         title: "GLP-1 options",
-        body: "If GLP-1s are part of your plan, options include compounded semaglutide and compounded tirzepatide. Your concierge team explains each option, and our physician clears you before treatment begins.",
+        body: "If GLP-1s are part of your plan, options include compounded semaglutide and compounded tirzepatide. Your concierge practitioner explains each option, and our physician clears you before treatment begins.",
       },
     ],
     trustNote: "The GLP-1 options offered here are compounded by a licensed pharmacy only, with a prescription. Never 'research use only' products.",
     approachTitle: "It's not you.",
     approach: [
-      "You've done the diets, the apps, and the classes. It worked for a while, then the effort stopped showing. Those approaches weren't tailored to you, so your concierge team starts by getting to know you.",
+      "You've done the diets, the apps, and the classes. It worked for a while, then the effort stopped showing. Those approaches weren't tailored to you, so your concierge practitioner starts by getting to know you.",
       "Everyone is prescribing Ozempic and other GLP-1s, often with no ongoing help, support, or management. Without proper supervision, people can end up losing weight too fast or not at all, which can have a negative impact on the body.",
-      "That's why your concierge team checks in during your first month of GLP-1 treatment, to make sure your plan is tailored to you and won't harm you. Your concierge team also supervises your plan appropriately over time, while our physician oversees your care.",
+      "That's why your concierge practitioner checks in during your first month of GLP-1 treatment, to make sure your plan is tailored to you and won't harm you. Your concierge practitioner also supervises your plan appropriately over time, while our physician oversees your care.",
     ],
     whyTitle,
     why: whyCommon,
@@ -495,7 +495,7 @@ export const treatmentPages: Record<TreatmentSlug, TreatmentPage> = {
       {
         question: "What happens in the first month of GLP-1 treatment?",
         answer:
-          "If you start GLP-1 treatment, your concierge team checks in with you during the first month. Your concierge team talks through how you're responding and makes sure your plan is tailored to you and won't harm you. If anything needs to change, our physician oversees the adjustment.",
+          "If you start GLP-1 treatment, your concierge practitioner checks in with you during the first month. Your concierge practitioner talks through how you're responding and makes sure your plan is tailored to you and won't harm you. If anything needs to change, our physician oversees the adjustment.",
       },
     ],
     finalTitle: "If nothing has changed, start with a complimentary call.",
@@ -510,17 +510,17 @@ export const treatmentPages: Record<TreatmentSlug, TreatmentPage> = {
     quiz: "energy",
     metaTitle: "Physician-Overseen Functional Lab Testing",
     metaDescription:
-      "Functional lab testing, including Lyme disease, environmental, heavy metal, mold exposure, and genetic health testing, reviewed in full by your concierge team. Start with a complimentary call with a staff member.",
+      "Functional lab testing, including Lyme disease, environmental, heavy metal, mold exposure, and genetic health testing, reviewed in full by your concierge practitioner. Start with a complimentary call with a staff member.",
     eyebrow: "Functional Lab Testing · Virtual & in-person care",
     title: "Functional lab testing, read in full context.",
-    sub: "Lyme disease, environmental, heavy metal, mold exposure, and genetic health testing, reviewed by your concierge team alongside your history and bloodwork. Start with a complimentary call with a staff member. No pressure.",
+    sub: "Lyme disease, environmental, heavy metal, mold exposure, and genetic health testing, reviewed by your concierge practitioner alongside your history and bloodwork. Start with a complimentary call with a staff member. No pressure.",
     heroFacts: careFacts,
     offersEyebrow: "Lab testing",
-    offersTitle: "Testing to explore with your concierge team",
+    offersTitle: "Testing to explore with your concierge practitioner",
     offers: [
       {
         title: "Lyme disease testing",
-        body: "Looks for markers associated with Lyme disease and related tick-borne infections. Your concierge team reviews the results alongside your symptoms and history.",
+        body: "Looks for markers associated with Lyme disease and related tick-borne infections. Your concierge practitioner reviews the results alongside your symptoms and history.",
       },
       {
         title: "Environmental testing",
@@ -541,13 +541,13 @@ export const treatmentPages: Record<TreatmentSlug, TreatmentPage> = {
     ],
     approachTitle: "Testing is only useful when someone reads it with you.",
     approach: [
-      "Your concierge team starts by learning about your health history and goals, then talks through which testing, such as Lyme disease or environmental testing, makes sense for you. Your concierge team does a full review of your comprehensive panel alongside your other results, your routine, and your symptoms.",
+      "Your concierge practitioner starts by learning about your health history and goals, then helps determine which tests are appropriate, such as Lyme disease or environmental testing, under the direct oversight of our physician. Your concierge practitioner does a full review of your comprehensive panel alongside your other results, your routine, and your symptoms.",
       "The goal is one clear next step, not a stack of reports. If treatment is recommended, our physician clears you before it begins and oversees your care.",
     ],
     related: {
       eyebrow: "Related care",
       title: "Lyme disease testing",
-      body: "Advanced Lyme disease and co-infection testing, reviewed by your concierge team alongside your history, for people with lingering symptoms that haven't been explained.",
+      body: "Advanced Lyme disease and co-infection testing, reviewed by your concierge practitioner alongside your history, for people with lingering symptoms that haven't been explained.",
       href: "/lyme-disease",
       label: "Learn about Lyme disease testing",
     },
@@ -558,7 +558,7 @@ export const treatmentPages: Record<TreatmentSlug, TreatmentPage> = {
       ...consultFaqs,
       {
         question: "Which tests would I need?",
-        answer: "Only the ones that make sense for you. Your concierge team looks at your history and goals and talks through which tests, if any, would be helpful.",
+        answer: "Only the ones that make sense for you. Your concierge practitioner looks at your history and goals and helps determine which tests are appropriate under the direct oversight of our physician.",
       },
     ],
     finalTitle: "Wondering which tests make sense? Get a complimentary call.",
@@ -573,32 +573,32 @@ export const treatmentPages: Record<TreatmentSlug, TreatmentPage> = {
     quiz: "energy",
     metaTitle: "Physician-Overseen Compounded Peptide Therapy",
     metaDescription:
-      "Physician-overseen peptide therapy planned around your history and goals, with follow-up from your concierge team. Start with a complimentary call with a staff member.",
+      "Physician-overseen peptide therapy planned around your history and goals, with follow-up from your concierge practitioner. Start with a complimentary call with a staff member.",
     eyebrow: "Peptide Therapy · Virtual & in-person care",
     title: "Peptide therapy, tailored to you.",
-    sub: "Personalized peptide protocols, built by your concierge team around your history and goals, with support along the way. Start with a complimentary call with a staff member. No pressure.",
+    sub: "Personalized peptide protocols, built by your concierge practitioner around your history and goals under the direct oversight of our physician, with support along the way. Start with a complimentary call with a staff member. No pressure.",
     heroFacts: careFacts,
     offersEyebrow: "Peptide therapy",
-    offersTitle: "How your concierge team approaches peptide therapy",
+    offersTitle: "How your concierge practitioner approaches peptide therapy",
     offers: [
       {
         title: "A personalized peptide protocol",
-        body: "Peptides are short chains of amino acids that act as signaling molecules in the body. Your concierge team puts together a protocol around your goals, such as recovery, metabolic balance, or hormone signaling. Our physician reviews your labs and history and clears you before you start.",
+        body: "Peptides are short chains of amino acids that act as signaling molecules in the body. Your concierge practitioner puts together a protocol around your goals, such as recovery, metabolic balance, or hormone signaling, under the direct oversight of our physician. Our physician reviews your labs and history and clears you before you start.",
       },
       {
         title: "Ongoing help, support, and monitoring",
-        body: "Peptides are too often handed out with no ongoing help, support, or monitoring. Here, your treatment is supervised appropriately by your concierge team, with follow-up visits to track progress and refine your protocol.",
+        body: "Peptides are too often handed out with no ongoing help, support, or monitoring. Here, your treatment is supervised appropriately by your concierge practitioner, with follow-up visits to track progress and refine your protocol under the direct oversight of our physician.",
       },
       {
-        title: "Options to discuss with your concierge team",
-        body: "Peptide options offered at the practice include BPC-157 and PT-141. Your concierge team can talk through which, if any, may fit your goals.",
+        title: "Options to discuss with your concierge practitioner",
+        body: "Peptide options offered at the practice include BPC-157 and PT-141. Your concierge practitioner can talk through which, if any, may fit your goals.",
       },
     ],
     trustNote: "Compounded by a licensed pharmacy only, with a prescription. Never 'research use only' peptides.",
     approachTitle: "A protocol is only as good as the follow-up.",
     approach: [
       "Many places hand out peptides with no ongoing help, support, or management. Without proper supervision, a protocol can be the wrong fit, dosed poorly, or never checked again, which can have a negative impact on the body.",
-      "Your concierge team starts with a detailed health evaluation, builds a tailored plan around your history and goals, and follows up to make sure your protocol still fits you. Our physician oversees your care throughout.",
+      "Your concierge practitioner starts with a detailed health evaluation, builds a tailored plan around your history and goals, and follows up to make sure your protocol still fits you, all under the direct oversight of our physician.",
     ],
     related: {
       eyebrow: "Related care",
@@ -615,12 +615,12 @@ export const treatmentPages: Record<TreatmentSlug, TreatmentPage> = {
       {
         question: "How is peptide therapy monitored?",
         answer:
-          "At follow-up visits, your concierge team checks in on your progress and refines your protocol when necessary, so your plan stays tailored to you and supervised appropriately, with oversight from our physician.",
+          "At follow-up visits, your concierge practitioner checks in on your progress and refines your protocol when necessary, so your plan stays tailored to you and supervised appropriately, under the direct oversight of our physician.",
       },
       {
         question: "Will I be prescribed something?",
         answer:
-          "Not automatically. Your concierge team starts with a health evaluation and talks through your options. If a peptide protocol is right for you, our physician reviews your labs and history and clears you before you begin.",
+          "Not automatically. Your concierge practitioner starts with a health evaluation and talks through your options. If a peptide protocol is right for you, our physician reviews your labs and history and clears you before you begin.",
       },
     ],
     finalTitle: "Curious about peptide therapy? Get a complimentary call.",
@@ -633,13 +633,13 @@ export const treatmentPages: Record<TreatmentSlug, TreatmentPage> = {
     contentName: "treatment-lyme-disease",
     quiz: "energy",
     metaTitle: "Physician-Overseen Lyme Disease and Co-Infection Testing",
-    metaDescription: "Advanced Lyme disease and co-infection testing, reviewed by your concierge team alongside your history, with virtual & in-person care. Start with a complimentary call with a staff member.",
+    metaDescription: "Advanced Lyme disease and co-infection testing, reviewed by your concierge practitioner alongside your history, with virtual & in-person care. Start with a complimentary call with a staff member.",
     eyebrow: "Lyme Disease Testing · Virtual & in-person care",
     title: "Lingering symptoms, but told your labs are normal?",
-    sub: "If fatigue, joint pain, or brain fog continue without a clear explanation, your concierge team can talk with you about whether advanced Lyme disease and co-infection testing makes sense. Start with a complimentary call with a staff member. No pressure.",
+    sub: "If fatigue, joint pain, or brain fog continue without a clear explanation, your concierge practitioner can talk with you about whether advanced Lyme disease and co-infection testing makes sense. Start with a complimentary call with a staff member. No pressure.",
     heroFacts: careFacts,
     offersEyebrow: "Lyme disease testing",
-    offersTitle: "Testing and care from your concierge team",
+    offersTitle: "Testing and care from your concierge practitioner",
     offers: [
       {
         title: "Lyme and co-infection testing",
@@ -651,13 +651,13 @@ export const treatmentPages: Record<TreatmentSlug, TreatmentPage> = {
       },
       {
         title: "A full review and an ongoing plan",
-        body: "Your concierge team reviews your results alongside your history and symptoms. If testing identifies Lyme infection or related markers, a personalized plan may focus on immune support, infection management, and restoring metabolic balance, with virtual & in-person care and follow-up along the way."
+        body: "Your concierge practitioner helps determine which tests are appropriate and puts together a personalized treatment plan based on lab results and symptoms under the direct oversight of our physician. If testing identifies Lyme infection or related markers, a personalized plan may focus on immune support, infection management, and restoring metabolic balance, with virtual & in-person care and follow-up along the way."
       }
     ],
     approachTitle: "The same symptoms can have many different causes.",
     approach: [
       "Lyme disease is a bacterial infection transmitted by infected ticks. It may be associated with persistent fatigue, joint pain or muscle aches, brain fog or memory difficulty, headaches, migrating pain, sensitivity to light or sound, and sleep disturbances. These symptoms overlap with many other conditions.",
-      "Your concierge team starts with your health history, including any tick bites, time spent outdoors, and previous test results, and suggests testing only if it makes sense for you."
+      "Your concierge practitioner starts with your health history, including any tick bites, time spent outdoors, and previous test results, and suggests testing only if it makes sense for you, under the direct oversight of our physician."
     ],
     related: {
       eyebrow: "Related care",
@@ -673,7 +673,7 @@ export const treatmentPages: Record<TreatmentSlug, TreatmentPage> = {
       ...consultFaqs,
       {
         question: "How is Lyme disease testing performed?",
-        answer: "Lyme disease testing uses blood tests that detect antibodies, immune markers, or bacterial DNA. Your concierge team reviews your history to help determine which tests are appropriate."
+        answer: "Lyme disease testing uses blood tests that detect antibodies, immune markers, or bacterial DNA. Your concierge practitioner reviews your history to help determine which tests are appropriate under the direct oversight of our physician."
       },
       {
         question: "What are tick-borne co-infections?",
@@ -681,11 +681,11 @@ export const treatmentPages: Record<TreatmentSlug, TreatmentPage> = {
       },
       {
         question: "Who might consider Lyme disease testing?",
-        answer: "If you have unexplained, ongoing symptoms, know you've been exposed to ticks, or noticed symptoms after time outdoors, your concierge team is happy to talk through Lyme disease testing with you."
+        answer: "If you have unexplained, ongoing symptoms, know you've been exposed to ticks, or noticed symptoms after time outdoors, your concierge practitioner is happy to talk through Lyme disease testing with you."
       },
       {
         question: "What happens after testing identifies Lyme infection or related markers?",
-        answer: "Your concierge team goes through the results with you and, if appropriate, puts together a personalized treatment plan. Our physician clears you for each treatment and oversees your care. Such plans often focus on immune support, infection management, and restoring metabolic balance."
+        answer: "Your concierge practitioner goes through the results with you and, if appropriate, puts together a personalized treatment plan based on lab results and symptoms under the direct oversight of our physician. Our physician clears you for each treatment and oversees your care. Such plans often focus on immune support, infection management, and restoring metabolic balance."
       }
     ],
     finalTitle: "Curious about Lyme disease testing? Get a complimentary call.",

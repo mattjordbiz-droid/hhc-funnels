@@ -40,7 +40,7 @@ export const concierge = {
     "Concierge care with Liz Suarez, with virtual & in-person care overseen by a physician. Members get her direct phone number. Start with a complimentary call with a staff member.",
   eyebrow: "Holistic Health Concierge · Virtual & in-person care",
   title: "A personal practitioner, only a text away.",
-  sub: "Members get Liz Suarez's direct phone number and can text her when they need her. Your concierge team provides virtual & in-person care, tailored to your goals.",
+  sub: "Members get Liz Suarez's direct phone number and can text her when they need her. Your concierge practitioner provides virtual & in-person care, tailored to your goals.",
   heroNote: treatmentHeroNote,
   heroFacts: ["Direct access for members", "Virtual & in-person care", "Physician-overseen care", "One on one with Liz"],
 
@@ -51,15 +51,15 @@ export const concierge = {
     },
     {
       title: "Virtual & in-person care",
-      body: "Your concierge team can meet with you virtually or in person, whichever fits you.",
+      body: "Your concierge practitioner can meet with you virtually or in person, whichever fits you.",
     },
     {
       title: "Physician-overseen care",
-      body: "Your physician and concierge team review your labs and history. Your physician clears you for each treatment and oversees you throughout your entire plan.",
+      body: "Your physician and concierge practitioner review your labs and history. Your physician clears you for each treatment and oversees you throughout your entire plan.",
     },
     {
       title: "Ongoing support",
-      body: "Guidance and follow-through from Liz and your concierge team as your plan moves forward, not a single call and goodbye.",
+      body: "Guidance and follow-through from Liz and your concierge practitioner as your plan moves forward, not a single call and goodbye.",
     },
   ],
 
@@ -72,7 +72,7 @@ export const concierge = {
     "No accountability for long-term vitality",
   ],
   philosophyBody:
-    "Liz looks at the connection between mind, body, lifestyle, and preventive care, then brings wellness strategies, lifestyle support, and integrative care into one plan tailored to your goals.",
+    "Liz looks at the connection between mind, body, lifestyle, and preventive care, then brings wellness strategies, lifestyle support, and integrative care into one plan tailored to your goals under the direct oversight of our physician.",
 
   includesEyebrow: "Concierge care",
   includesTitle: "What your care with Liz can include",
@@ -83,7 +83,7 @@ export const concierge = {
     },
     {
       title: "Comprehensive and functional bloodwork",
-      body: "Your concierge team does a full review of your labs alongside your history and how you feel day to day.",
+      body: "Your concierge practitioner does a full review of your labs alongside your history and how you feel day to day.",
     },
     {
       title: "Lyme disease, heavy metal, mold, and genetic testing",
@@ -93,25 +93,25 @@ export const concierge = {
     },
     {
       title: "Hormone health and peptide therapy",
-      body: "Hormone support and peptide therapy planned with your concierge team, guided by your history and bloodwork.",
+      body: "Hormone support and peptide therapy planned with your concierge practitioner, guided by your history and bloodwork, under the direct oversight of our physician.",
       href: "/peptide-therapy",
       linkLabel: "Learn about peptide therapy",
     },
     {
       title: "Medical weight loss",
-      body: "A personalized plan built with your concierge team, starting with what is behind your weight.",
+      body: "A personalized plan built with your concierge practitioner under the direct oversight of our physician, starting with what is behind your weight.",
     },
     {
       title: "Lifestyle and supplement coaching",
       body: "Support with nutrition, sleep, stress, and daily habits, with accountability along the way.",
     },
   ] as { title: string; body: string; href?: string; linkLabel?: string }[],
-  includesNote: "Your concierge team builds the plan with you, choosing services that match your goals. There's no pressure to add anything else.",
+  includesNote: "Your concierge practitioner builds the plan with you under the direct oversight of our physician, choosing services that match your goals. There's no pressure to add anything else.",
 
   lizEyebrow: "Your practitioner",
   lizTitle: "Liz, directly. One person who knows your story.",
   lizBody:
-    "From your first conversation, you work one on one with Liz Suarez, with virtual & in-person care. She takes the time to look at the whole picture, asks about your routine and history, and builds the plan with you as part of your concierge team. If you become a member, you get her direct phone number, so you can text her when you need her.",
+    "From your first conversation, you work one on one with Liz Suarez, with virtual & in-person care. She takes the time to look at the whole picture, asks about your routine and history, and builds the plan with you as your concierge practitioner under the direct oversight of our physician. If you become a member, you get her direct phone number, so you can text her when you need her.",
 
   membershipEyebrow: "OPTIONAL",
   membershipTitle: "Membership means direct access to Liz.",
@@ -133,7 +133,7 @@ export const concierge = {
     },
     {
       title: "Move forward at your own pace",
-      body: "If you'd like to move ahead, your concierge team builds your plan around your history and labs and walks you through your options, including optional membership with direct access to Liz.",
+      body: "If you'd like to move ahead, your concierge practitioner builds your plan around your history and labs under the direct oversight of our physician and walks you through your options, including optional membership with direct access to Liz.",
     },
   ],
 
@@ -143,7 +143,7 @@ export const concierge = {
     {
       question: "Is care only virtual?",
       answer:
-        "No. Your concierge team provides virtual & in-person care, overseen by a physician. A staff member will explain how our concierge services work on your complimentary call.",
+        "No. Your concierge practitioner provides virtual & in-person care, overseen by a physician. A staff member will explain how our concierge services work on your complimentary call.",
     },
     {
       question: "Will I have direct access to Liz?",

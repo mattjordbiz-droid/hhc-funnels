@@ -211,7 +211,7 @@ test("/medical-weight-loss: first-month check-in and ongoing supervision", () =>
   assert.match(text, /negative impact on the body/);
   assert.match(text, /first month/);
   assert.match(text, /plan is tailored to you and won't harm you/);
-  assert.match(text, /cleared and overseen by our physician, and supervised appropriately by your concierge team/);
+  assert.match(text, /cleared and overseen by our physician, and supervised appropriately by your concierge practitioner/);
 });
 
 test("/hormone-health links to /peptide-therapy and mentions the quarterly follow-up hormone panel", () => {
@@ -319,7 +319,7 @@ test("all 8 new funnel pages: one physician oversees care, with no plural physic
     const all = name === "/concierge" ? text + "\n" + footerLine[0] : text + "\n" + shared;
     assert.doesNotMatch(all, /your physicians|with physicians|direct treatment with|physician[- ]led|led by physicians/i, name);
     assert.match(all, /physician[- ]overseen/i, name);
-    assert.match(all, /Your physician and concierge team review your labs and history\. Your physician clears you for each treatment and oversees you throughout your entire plan/, name);
+    assert.match(all, /Your physician and concierge practitioner review your labs and history\. Your physician clears you for each treatment and oversees you throughout your entire plan/, name);
     assert.doesNotMatch(all, /CJC[- ]?1295|ipamorelin|AOD[- ]?9604|selank|thymosin alpha[- ]?1|kisspeptin|MK[- ]?677|ibutamoren|melanotan|GHK[- ]?Cu/i, name);
   }
   assert.match(read("../components/treatment-landing.tsx"), /page\.trustNote/);
@@ -330,8 +330,8 @@ test("all 8 new funnel pages: one physician oversees care, with no plural physic
 
 test("bloodwork, weight loss and peptide pages reflect Liz's 29 Dec feedback", () => {
   for (const slug of ["bloodwork", "lab-testing"] as const) {
-    assert.match(treatmentPages[slug].whyTitle, /Your concierge team reviews the whole picture/);
-    assert.match(treatmentPages[slug].why[1].body, /Your concierge team (reviews|does)/);
+    assert.match(treatmentPages[slug].whyTitle, /Your concierge practitioner reviews the whole picture/);
+    assert.match(treatmentPages[slug].why[1].body, /Your concierge practitioner (reviews|does)/);
   }
   const weight = treatmentPages["medical-weight-loss"];
   assert.equal(weight.title, "Medical weight loss, tailored to you.");
@@ -346,4 +346,14 @@ test("bloodwork, weight loss and peptide pages reflect Liz's 29 Dec feedback", (
     assert.match(treatmentPages[slug].trustNote ?? "", /Never 'research use only'/);
   }
   assert.doesNotMatch(treatmentCopy + "\n" + conciergeCopy, /FDA[- ]approved/i);
+});
+
+test("all 8 Google funnels describe one concierge practitioner and use Liz's 30 Dec wording", () => {
+  const all = [treatmentCopy, conciergeCopy].join(" ");
+  assert.doesNotMatch(all, /\bteams?\b/i);
+  assert.ok(conciergeCopy.includes("concierge practitioner"));
+  for (const slug of treatmentSlugs) {
+    assert.ok(strings(treatmentPages[slug]).join(" ").includes("concierge practitioner"), slug);
+  }
+  assert.ok(strings(treatmentPages["lyme-disease"]).some((s) => s.includes("Your concierge practitioner helps determine which tests are appropriate and puts together a personalized treatment plan based on lab results and symptoms under the direct oversight of our physician.")));
 });
