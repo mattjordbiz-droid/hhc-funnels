@@ -15,6 +15,7 @@ const pages: [string, string, string, string][] = [
   ["/hormone-health", "page-hormone-health", "energy", "women"],
   ["/lab-testing", "page-lab-testing", "energy", "neutral"],
   ["/peptide-therapy", "page-peptide-therapy", "energy", "neutral"],
+  ["/lyme-disease", "page-lyme-disease", "energy", "neutral"],
 ];
 
 test("a contact form lead from each direct page gets its page tag", () => {

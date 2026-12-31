@@ -7,8 +7,8 @@ import { treatmentPages, type TreatmentSlug } from "@/config/treatment-pages";
 
 /**
  * Footer line under the logo. /concierge and the Google treatment pages
- * (including /peptide-therapy) frame care as virtual & in-person with direct
- * treatment with physicians (Liz, 25 Dec 2026). Every other page keeps the
+ * (including /peptide-therapy) frame care as virtual or in-person with physician-overseen
+ * care (Liz, 29 Dec 2026). Every other page keeps the
  * existing virtual care line.
  */
 export function FooterTagline() {
@@ -18,7 +18,7 @@ export function FooterTagline() {
   return (
     <p className="mt-3 text-sm text-cream/80">
       {physicianLed
-        ? `Virtual & in-person care · Direct treatment with physicians · Based in ${site.city}`
+        ? `Virtual or in-person care · Physician-overseen care · Based in ${site.city}`
         : `Virtual care with Liz Suarez · Based in ${site.city}`}
     </p>
   );

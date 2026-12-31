@@ -88,6 +88,11 @@ export function TreatmentLanding({ page }: { page: TreatmentPage }) {
                 {page.title}
               </h1>
               <p className="mt-4 max-w-xl font-serif text-xl leading-snug text-muted lg:text-2xl">{page.sub}</p>
+              {page.trustNote && page.slug === "peptide-therapy" ? (
+                <div className="mt-5 max-w-xl border-l-4 border-sage bg-clay-soft px-4 py-3" data-testid="compounded-trust-note">
+                  <p className="text-base font-medium leading-snug text-ink">{page.trustNote}</p>
+                </div>
+              ) : null}
               <div id="hero-cta" className="mt-7">
                 <Cta className="w-full sm:w-fit" testId="treatment-hero-cta" />
                 <p className="mt-3 max-w-md text-sm leading-snug text-muted">{treatmentHeroNote}</p>
@@ -146,6 +151,11 @@ export function TreatmentLanding({ page }: { page: TreatmentPage }) {
                 </li>
               ))}
             </ul>
+            {page.trustNote && page.slug !== "peptide-therapy" ? (
+              <div className="mt-6 border-l-4 border-sage bg-clay-soft px-4 py-3" data-testid="compounded-trust-note">
+                <p className="text-base font-medium leading-snug text-ink">{page.trustNote}</p>
+              </div>
+            ) : null}
             {page.optionsMenu ? (
               <div className="mt-8 lg:mt-10">
                 <OptionsModal {...page.optionsMenu} />
@@ -222,7 +232,7 @@ export function TreatmentLanding({ page }: { page: TreatmentPage }) {
               </div>
             </div>
             <div>
-              <Eyebrow>Your practitioner</Eyebrow>
+              <Eyebrow>Your concierge practitioner</Eyebrow>
               <h2 className="mt-3 font-serif text-4xl font-medium leading-[1.06] tracking-[-0.015em] lg:text-5xl">
                 Liz, directly. One person who knows your story.
               </h2>

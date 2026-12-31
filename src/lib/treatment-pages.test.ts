@@ -35,8 +35,8 @@ function visibleText(page: (typeof treatmentPages)[keyof typeof treatmentPages])
   ].join("\n");
 }
 
-test("six treatment pages exist with their own paths and tags", () => {
-  assert.deepEqual(treatmentSlugs.sort(), ["bloodwork", "hormone-health", "iv-therapy", "lab-testing", "medical-weight-loss", "peptide-therapy"]);
+test("seven treatment pages exist with their own paths and tags", () => {
+  assert.deepEqual(treatmentSlugs.sort(), ["bloodwork", "hormone-health", "iv-therapy", "lab-testing", "lyme-disease", "medical-weight-loss", "peptide-therapy"]);
   for (const slug of treatmentSlugs) {
     assert.equal(treatmentPages[slug].path, `/${slug}`);
     assert.equal(treatmentPageTag(`/${slug}`), `page-${slug}`);
@@ -47,7 +47,11 @@ test("six treatment pages exist with their own paths and tags", () => {
 test("treatment page copy follows the HHC and Google rules", () => {
   for (const slug of treatmentSlugs) {
     const text = visibleText(treatmentPages[slug]);
-    assert.doesNotMatch(text, banned, slug);
+    // Matthew (29 Dec 2026): /medical-weight-loss names compounded semaglutide and tirzepatide.
+    const checked = slug === "medical-weight-loss"
+      ? text.replace(/compounded (semaglutide|tirzepatide)/gi, "compounded GLP-1")
+      : text;
+    assert.doesNotMatch(checked, banned, slug);
     // No $150 consult price anywhere on the treatment pages (Matthew, 19 Dec 2026).
     assert.doesNotMatch(text, /\$150|\b150\b|goes toward/i, slug);
   }
@@ -86,7 +90,7 @@ test("treatment page heroes lead with the introductory call and do not show the 
     }
     assert.match(page.sub, /complimentary call/, slug);
     assert.equal(treatmentCta, "Request a complimentary call");
-    assert.equal(treatmentHeroNote, "Request a complimentary call with a staff member. It's a fit call, not a medical consultation. It's to make sure this is the right fit for you.");
+    assert.equal(treatmentHeroNote, "Book a complimentary discovery call. A staff member will talk through your goals, explain what we have to offer, and together we will decide if our concierge practice is the right fit for you. This is not a medical consultation.");
     assert.match(page.sub, /staff member/, slug);
     assert.doesNotMatch(visibleText(page), /\$150/, slug);
   }
@@ -100,8 +104,9 @@ const componentText = [
   treatmentHeroNote,
 ].join("\n");
 
-test("treatment pages have no team or 'we' framing", () => {
-  assert.doesNotMatch(componentText, /\b(team|we|our|ours|us)\b/i);
+test("treatment pages use only approved concierge wording, with no other team or 'we' framing", () => {
+  const filtered = componentText.replace(/our physician and Liz, your concierge practitioner,|your concierge practitioner|our concierge staff|our concierge services|our physician|physician and concierge practitioner|explain what we have to offer, and together we will decide if our concierge practice/gi, "");
+  assert.doesNotMatch(filtered, /\b(team|we|our|ours|us)\b/i);
   assert.doesNotMatch(componentText, /\bwe'(re|ll|ve)\b/i);
   const landing = readFileSync(new URL("../components/treatment-landing.tsx", import.meta.url), "utf8");
   assert.doesNotMatch(landing, /What we offer|Our approach|Why we|waitingRoom|withWoman/);
@@ -148,7 +153,7 @@ test("only the initial call is complimentary; treatment pages show no $150 consu
   const all = strings.join("\n");
   assert.doesNotMatch(all, /\bfree\b/i);
   for (const m of all.matchAll(/complimentary/gi)) {
-    assert.match(all.slice(m.index, m.index + 18), /^complimentary call/i, all.slice(Math.max(0, m.index - 60), m.index + 40));
+    assert.match(all.slice(m.index, m.index + 28), /^complimentary (concierge |discovery )?call/i, all.slice(Math.max(0, m.index - 60), m.index + 40));
   }
   assert.equal(strings.filter((x) => x.includes("$150") || /\b150\b/.test(x)).length, 0);
   assert.doesNotMatch(all, /goes toward/i);

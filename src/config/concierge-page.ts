@@ -1,5 +1,5 @@
 import type { Faq } from "@/lib/content";
-import { fitCallNote } from "@/config/treatment-pages";
+import { fitCallNote, treatmentHeroNote } from "@/config/treatment-pages";
 
 /**
  * Premium concierge page draft (17 Dec 2026), modeled in spirit on a private
@@ -10,10 +10,10 @@ import { fitCallNote } from "@/config/treatment-pages";
  *
  * Liz's feedback via Matthew (25 Dec 2026):
  * - Remove virtual-only care framing, with
- *   virtual & in-person care and direct treatment with physicians.
+ *   virtual or in-person care, physician-overseen (one physician clears each treatment).
  * - The complimentary call is a non-medical fit call with a staff member, to
  *   make sure it's the right fit. The call copy does not name Liz.
- * - Direct access for members: virtual & in-person care.
+ * - Direct access for members: virtual or in-person care.
  * - "What your care with Liz can include": IV therapy drops NAD and adds
  *   EBOO; the hormone item adds peptide therapy (linked to /peptide-therapy).
  * - The membership section starts with OPTIONAL.
@@ -35,31 +35,31 @@ export const conciergeCta = "Request a complimentary call";
 const emergencyNote = "Direct access isn't for emergencies. If you have a medical emergency, call 911.";
 
 export const concierge = {
-  metaTitle: "Concierge Care with Liz Suarez: Virtual & In-Person",
+  metaTitle: "Concierge Care with Liz Suarez: Virtual or In-Person",
   metaDescription:
-    "Concierge care with Liz Suarez, with virtual & in-person care and direct treatment with physicians. Members get her direct phone number. Start with a complimentary call with a staff member.",
-  eyebrow: "Holistic Health Concierge · Virtual & in-person care",
+    "One-on-one care with Liz Suarez, your concierge practitioner, with virtual or in-person care overseen by a physician. Members get her direct phone number. Start with a complimentary call with a staff member.",
+  eyebrow: "Holistic Health Concierge · Virtual or in-person care",
   title: "A personal practitioner, only a text away.",
-  sub: "Members get Liz Suarez's direct phone number and can text her when they need her. Concierge care with virtual & in-person care and direct treatment with physicians.",
-  heroNote: `Request a complimentary call with a staff member. ${fitCallNote.replace("This is a complimentary call with a staff member, not", "It's a fit call, not")}`,
-  heroFacts: ["Direct access for members", "Virtual & in-person care", "Direct treatment with physicians", "One on one with Liz"],
+  sub: "Liz Suarez, your concierge practitioner, works with you one on one and provides virtual or in-person care, tailored to your goals under the direct oversight of our physician. Members get her direct phone number and can text her when they need her.",
+  heroNote: treatmentHeroNote,
+  heroFacts: ["Direct access for members", "Virtual or in-person care", "Physician-overseen care", "One on one with Liz"],
 
   pillars: [
     {
       title: "Direct access to Liz",
-      body: "Members get Liz's direct phone number and can text her when they need her, with virtual & in-person care.",
+      body: "Your concierge practitioner is Liz. Members get her direct phone number and can text her when they need her, with virtual or in-person care.",
     },
     {
-      title: "Virtual & in-person care",
-      body: "Your care can happen virtually or in person, whichever fits you.",
+      title: "Virtual or in-person care",
+      body: "Liz, your concierge practitioner, can meet with you one on one, virtually or in person, whichever fits you.",
     },
     {
-      title: "Direct treatment with physicians",
-      body: "Your treatment is led by physicians who review your history and labs and stay involved as your plan moves forward.",
+      title: "Physician-overseen care",
+      body: "Our physician and Liz, your concierge practitioner, review your labs and history. Our physician clears you for each treatment and oversees you throughout your entire plan.",
     },
     {
       title: "Ongoing support",
-      body: "Guidance and follow-through from Liz as your plan moves forward, not a single call and goodbye.",
+      body: "One-on-one guidance and follow-through from Liz, your concierge practitioner, as your plan moves forward, not a single call and goodbye.",
     },
   ],
 
@@ -72,7 +72,7 @@ export const concierge = {
     "No accountability for long-term vitality",
   ],
   philosophyBody:
-    "Liz looks at the connection between mind, body, lifestyle, and preventive care, then brings wellness strategies, lifestyle support, and integrative care into one plan tailored to your goals.",
+    "Liz, your concierge practitioner, works with you one on one. She looks at the connection between mind, body, lifestyle, and preventive care, then brings wellness strategies, lifestyle support, and integrative care into one plan tailored to your goals under the direct oversight of our physician.",
 
   includesEyebrow: "Concierge care",
   includesTitle: "What your care with Liz can include",
@@ -83,38 +83,40 @@ export const concierge = {
     },
     {
       title: "Comprehensive and functional bloodwork",
-      body: "A fuller look at your labs, read alongside your history and how you feel day to day.",
+      body: "Liz does a full review of your labs alongside your history and how you feel day to day.",
     },
     {
-      title: "Heavy metal, mold, and genetic testing",
-      body: "Testing that looks at environmental exposures and inherited factors that may affect your health.",
+      title: "Lyme disease, heavy metal, mold, and genetic testing",
+      body: "Testing for Lyme disease and related co-infections, as well as environmental exposures and inherited factors that may affect your health.",
+      href: "/lyme-disease",
+      linkLabel: "Learn about Lyme disease testing",
     },
     {
       title: "Hormone health and peptide therapy",
-      body: "Hormone support and peptide therapy guided by your history and bloodwork, decided with Liz and your physicians.",
+      body: "Hormone support and peptide therapy planned with Liz, guided by your history and bloodwork, under the direct oversight of our physician.",
       href: "/peptide-therapy",
       linkLabel: "Learn about peptide therapy",
     },
     {
       title: "Medical weight loss",
-      body: "A personalized plan that starts by looking at what is behind your weight.",
+      body: "A personalized plan built with Liz under the direct oversight of our physician, starting with what is behind your weight.",
     },
     {
       title: "Lifestyle and supplement coaching",
       body: "Support with nutrition, sleep, stress, and daily habits, with accountability along the way.",
     },
   ] as { title: string; body: string; href?: string; linkLabel?: string }[],
-  includesNote: "What belongs in your plan is decided with Liz and your physicians.",
+  includesNote: "Liz, your concierge practitioner, works with you one on one to build the plan under the direct oversight of our physician, choosing services that match your goals. There's no pressure to add anything else.",
 
-  lizEyebrow: "Your practitioner",
+  lizEyebrow: "Your concierge practitioner",
   lizTitle: "Liz, directly. One person who knows your story.",
   lizBody:
-    "From your first conversation, you work one on one with Liz Suarez, with virtual & in-person care. She takes the time to look at the whole picture, asks about your routine and history, and builds the plan with you and your physicians. If you become a member, you get her direct phone number, so you can text her when you need her.",
+    "From your first visit, Liz Suarez, your concierge practitioner, takes care of you one on one throughout your plan, with virtual or in-person care. She takes the time to look at the whole picture, asks about your routine and history, and builds the plan with you under the direct oversight of our physician. If you become a member, you get her direct phone number, so you can text her when you need her.",
 
   membershipEyebrow: "OPTIONAL",
   membershipTitle: "Membership means direct access to Liz.",
   membershipBody:
-    "Members get Liz's direct phone number and can text her when they need her, with virtual & in-person care: a personal practitioner, only a text away. Membership is optional. If you prefer individual services without a membership, that's welcome too.",
+    "Liz, your concierge practitioner, is only a text away: members get her direct phone number and can text her when they need her, with virtual or in-person care. Membership is optional. If you prefer individual services without a membership, that's welcome too.",
   membershipLine: "Membership options are discussed with Liz if you decide to move forward.",
   membershipNote: emergencyNote,
 
@@ -127,11 +129,11 @@ export const concierge = {
     },
     {
       title: "A complimentary call with a staff member",
-      body: "A staff member calls you for a complimentary call to talk through what you're looking for and make sure concierge care is the right fit for you. The fit call is not a medical consultation. If you move forward with care, the consultation is included.",
+      body: "A staff member calls you for a complimentary call to talk through your goals, explain how our concierge services work, and help you decide if they're right for you. No medical questions, no pressure. The fit call is not a medical consultation. If you move forward with care, the consultation is included.",
     },
     {
       title: "Move forward at your own pace",
-      body: "If you'd like to move ahead, your plan is built around your history and labs, and your options are walked through with you, including optional membership with direct access to Liz.",
+      body: "If you'd like to move ahead, Liz, your concierge practitioner, builds your plan around your history and labs under the direct oversight of our physician and walks you through your options, including optional membership with direct access to her.",
     },
   ],
 
@@ -141,16 +143,16 @@ export const concierge = {
     {
       question: "Is care only virtual?",
       answer:
-        "No. Your care includes virtual & in-person care, with direct treatment with physicians. A staff member will talk through how your care works on your complimentary call.",
+        "No. Your concierge practitioner provides virtual or in-person care, overseen by a physician. A staff member will explain how our concierge services work on your complimentary call.",
     },
     {
       question: "Will I have direct access to Liz?",
-      answer: `Members get Liz Suarez's direct phone number and can text her when they need her, with virtual & in-person care. ${emergencyNote}`,
+      answer: `Liz Suarez, your concierge practitioner, takes care of you one on one throughout your plan. Members get her direct phone number and can text her when they need her, with virtual or in-person care. ${emergencyNote}`,
     },
     {
       question: "What does it cost?",
       answer:
-        "Your first call is a complimentary call with a staff member, not a medical consultation. On the call, a staff member talks through what you're looking for and makes sure concierge care is the right fit for you. If you move forward with care, the consultation is included, and your options and pricing are walked through with you. You decide whether you'd like to move forward after the call.",
+        "Your first call is a complimentary call with a staff member, not a medical consultation. The staff member talks through your goals, explains how our concierge services work, and helps you decide if they're right for you. If you move forward with care, the consultation is included, and your options and pricing are walked through with you. There's no pressure to decide.",
     },
     {
       question: "Do I have to join a membership?",
@@ -160,7 +162,7 @@ export const concierge = {
     {
       question: "What happens after I request a complimentary call?",
       answer:
-        "A staff member will call you for a complimentary call to make sure concierge care is the right fit for you. The fit call is not a medical consultation. If you decide to move forward, your options and pricing are walked through with you, and the consultation is included when you move forward with care.",
+        "A staff member will call you for a complimentary call to talk through your goals and explain how our concierge services work. The fit call is not a medical consultation, and there's no pressure. If you decide to move forward, your options and pricing are walked through with you, and the consultation is included when you move forward with care.",
     },
     {
       question: "Do I need labs?",
@@ -169,5 +171,5 @@ export const concierge = {
   ] satisfies Faq[],
 
   finalTitle: "Start with a complimentary call.",
-  finalBody: `Leave your details below. A staff member will call you for a complimentary call to get to know what you're looking for and make sure concierge care is the right fit for you. ${fitCallNote}`,
+  finalBody: `Leave your details below. A staff member will give you a complimentary call to talk through your goals, explain how our concierge services work, and help you decide if they're right for you. No pressure. ${fitCallNote}`,
 } as const;
