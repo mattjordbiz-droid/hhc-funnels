@@ -10,10 +10,10 @@ import { fitCallNote, treatmentHeroNote } from "@/config/treatment-pages";
  *
  * Liz's feedback via Matthew (25 Dec 2026):
  * - Remove virtual-only care framing, with
- *   virtual & in-person care, physician-overseen (one physician clears each treatment).
+ *   virtual or in-person care, physician-overseen (one physician clears each treatment).
  * - The complimentary call is a non-medical fit call with a staff member, to
  *   make sure it's the right fit. The call copy does not name Liz.
- * - Direct access for members: virtual & in-person care.
+ * - Direct access for members: virtual or in-person care.
  * - "What your care with Liz can include": IV therapy drops NAD and adds
  *   EBOO; the hormone item adds peptide therapy (linked to /peptide-therapy).
  * - The membership section starts with OPTIONAL.
@@ -35,22 +35,22 @@ export const conciergeCta = "Request a complimentary call";
 const emergencyNote = "Direct access isn't for emergencies. If you have a medical emergency, call 911.";
 
 export const concierge = {
-  metaTitle: "Concierge Care with Liz Suarez: Virtual & In-Person",
+  metaTitle: "Concierge Care with Liz Suarez: Virtual or In-Person",
   metaDescription:
-    "One-on-one care with Liz Suarez, your concierge practitioner, with virtual & in-person care overseen by a physician. Members get her direct phone number. Start with a complimentary call with a staff member.",
-  eyebrow: "Holistic Health Concierge · Virtual & in-person care",
+    "One-on-one care with Liz Suarez, your concierge practitioner, with virtual or in-person care overseen by a physician. Members get her direct phone number. Start with a complimentary call with a staff member.",
+  eyebrow: "Holistic Health Concierge · Virtual or in-person care",
   title: "A personal practitioner, only a text away.",
-  sub: "Liz Suarez, your concierge practitioner, works with you one on one and provides virtual & in-person care, tailored to your goals under the direct oversight of our physician. Members get her direct phone number and can text her when they need her.",
+  sub: "Liz Suarez, your concierge practitioner, works with you one on one and provides virtual or in-person care, tailored to your goals under the direct oversight of our physician. Members get her direct phone number and can text her when they need her.",
   heroNote: treatmentHeroNote,
-  heroFacts: ["Direct access for members", "Virtual & in-person care", "Physician-overseen care", "One on one with Liz"],
+  heroFacts: ["Direct access for members", "Virtual or in-person care", "Physician-overseen care", "One on one with Liz"],
 
   pillars: [
     {
       title: "Direct access to Liz",
-      body: "Your concierge practitioner is Liz. Members get her direct phone number and can text her when they need her, with virtual & in-person care.",
+      body: "Your concierge practitioner is Liz. Members get her direct phone number and can text her when they need her, with virtual or in-person care.",
     },
     {
-      title: "Virtual & in-person care",
+      title: "Virtual or in-person care",
       body: "Liz, your concierge practitioner, can meet with you one on one, virtually or in person, whichever fits you.",
     },
     {
@@ -111,12 +111,12 @@ export const concierge = {
   lizEyebrow: "Your concierge practitioner",
   lizTitle: "Liz, directly. One person who knows your story.",
   lizBody:
-    "From your first visit, Liz Suarez, your concierge practitioner, takes care of you one on one throughout your plan, with virtual & in-person care. She takes the time to look at the whole picture, asks about your routine and history, and builds the plan with you under the direct oversight of our physician. If you become a member, you get her direct phone number, so you can text her when you need her.",
+    "From your first visit, Liz Suarez, your concierge practitioner, takes care of you one on one throughout your plan, with virtual or in-person care. She takes the time to look at the whole picture, asks about your routine and history, and builds the plan with you under the direct oversight of our physician. If you become a member, you get her direct phone number, so you can text her when you need her.",
 
   membershipEyebrow: "OPTIONAL",
   membershipTitle: "Membership means direct access to Liz.",
   membershipBody:
-    "Liz, your concierge practitioner, is only a text away: members get her direct phone number and can text her when they need her, with virtual & in-person care. Membership is optional. If you prefer individual services without a membership, that's welcome too.",
+    "Liz, your concierge practitioner, is only a text away: members get her direct phone number and can text her when they need her, with virtual or in-person care. Membership is optional. If you prefer individual services without a membership, that's welcome too.",
   membershipLine: "Membership options are discussed with Liz if you decide to move forward.",
   membershipNote: emergencyNote,
 
@@ -143,11 +143,11 @@ export const concierge = {
     {
       question: "Is care only virtual?",
       answer:
-        "No. Your concierge practitioner provides virtual & in-person care, overseen by a physician. A staff member will explain how our concierge services work on your complimentary call.",
+        "No. Your concierge practitioner provides virtual or in-person care, overseen by a physician. A staff member will explain how our concierge services work on your complimentary call.",
     },
     {
       question: "Will I have direct access to Liz?",
-      answer: `Liz Suarez, your concierge practitioner, takes care of you one on one throughout your plan. Members get her direct phone number and can text her when they need her, with virtual & in-person care. ${emergencyNote}`,
+      answer: `Liz Suarez, your concierge practitioner, takes care of you one on one throughout your plan. Members get her direct phone number and can text her when they need her, with virtual or in-person care. ${emergencyNote}`,
     },
     {
       question: "What does it cost?",

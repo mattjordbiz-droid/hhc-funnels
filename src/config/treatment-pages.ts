@@ -7,7 +7,7 @@ import type { Faq } from "@/lib/content";
  * the introductory call with no price.
  *
  * Liz's feedback via Matthew (25 Dec 2026):
- * - Care is not virtual-only: virtual & in-person care, with
+ * - Care is not virtual-only: virtual or in-person care, with
  *   physician-overseen care (one physician). No virtual-only framing.
  * - The complimentary call is a non-medical fit call with a staff member, to
  *   make sure this is the right fit. The call copy does not name Liz.
@@ -117,7 +117,7 @@ const consultFaqs: Faq[] = [
   {
     question: "What happens on the complimentary call?",
     answer:
-      "A staff member calls you for a complimentary call to talk through your goals and explain how our concierge services work, so you can decide if they're right for you. No medical questions, no pressure. The fit call is not a medical consultation. Your concierge practitioner provides virtual & in-person care, overseen by a physician.",
+      "A staff member calls you for a complimentary call to talk through your goals and explain how our concierge services work, so you can decide if they're right for you. No medical questions, no pressure. The fit call is not a medical consultation. Your concierge practitioner provides virtual or in-person care, overseen by a physician.",
   },
   {
     question: "What does it cost?",
@@ -144,17 +144,17 @@ const whyCommon = [
     body: "Your physician and Liz, your concierge practitioner, review your labs and history. Your physician clears you for each treatment and oversees you throughout your entire plan.",
   },
   {
-    title: "Virtual & in-person care",
-    body: "Virtual & in-person care, so follow-up fits your life.",
+    title: "Virtual or in-person care",
+    body: "Virtual or in-person care, whichever fits your life.",
   },
 ];
 
 const whyTitle = "A quick appointment looks at a few numbers. Liz, your concierge practitioner, looks at the whole picture.";
 
-const careFacts = ["Complimentary call", "Virtual & in-person care", "Physician-overseen care"];
+const careFacts = ["Complimentary call", "Virtual or in-person care", "Physician-overseen care"];
 
 const lizIntro =
-  "From your first visit, Liz Suarez, your concierge practitioner, takes care of you one on one throughout your plan. She takes the time to look at your routine and history and builds the plan tailored for you under the direct oversight of our physician, with virtual & in-person care and follow-up along the way.";
+  "From your first visit, Liz Suarez, your concierge practitioner, takes care of you one on one throughout your plan. She takes the time to look at your routine and history and builds the plan tailored for you under the direct oversight of our physician, with virtual or in-person care and follow-up along the way.";
 
 const fullReviewTitle = "A quick appointment looks at a few numbers. Liz, your concierge practitioner, reviews the whole picture.";
 
@@ -279,7 +279,7 @@ export const treatmentPages: Record<TreatmentSlug, TreatmentPage> = {
     metaTitle: "IV Therapy in Boca Raton",
     metaDescription:
       "Physician-overseen IV vitamin therapy, EBOO, and more IV options in Boca Raton, FL, with support from your concierge practitioner. Start with a complimentary call with a staff member.",
-    eyebrow: "IV Therapy · Virtual & in-person care",
+    eyebrow: "IV Therapy · Virtual or in-person care",
     title: "IV therapy in Boca Raton, planned around you.",
     sub: "IV vitamin therapy, EBOO, and more, with formulas tailored to your goals by your concierge practitioner after a health assessment, under the direct oversight of our physician. Your first step is a complimentary call with a staff member. No pressure.",
     heroFacts: ["Complimentary call", "Physician-overseen care", "IV visits in Boca Raton"],
@@ -334,7 +334,7 @@ export const treatmentPages: Record<TreatmentSlug, TreatmentPage> = {
     metaTitle: "Physician-Overseen Comprehensive Bloodwork",
     metaDescription:
       "Comprehensive bloodwork with more markers than most physicians ever run, read against optimized ranges, plus environmental testing. Your concierge practitioner reviews the whole picture. Start with a complimentary call with a staff member.",
-    eyebrow: "Comprehensive Bloodwork · Virtual & in-person care",
+    eyebrow: "Comprehensive Bloodwork · Virtual or in-person care",
     title: "Comprehensive bloodwork, read against your goals.",
     sub: "More markers than most physicians ever run, read against optimized ranges. Your concierge practitioner reviews the whole picture with you. Start with a complimentary call with a staff member.",
     heroFacts: careFacts,
@@ -389,7 +389,7 @@ export const treatmentPages: Record<TreatmentSlug, TreatmentPage> = {
     metaTitle: "Physician-Overseen Hormone Health for Women",
     metaDescription:
       "Physician-overseen hormone health and hormone replacement therapy for women, with ongoing support from your concierge practitioner and a quarterly follow-up hormone panel. Start with a complimentary call with a staff member.",
-    eyebrow: "Hormone Health · Virtual & in-person care",
+    eyebrow: "Hormone Health · Virtual or in-person care",
     title: "Hormone health for women, looked at in full.",
     sub: "Hormone replacement therapy and hormone support, guided by your history and bloodwork, with your concierge practitioner supporting you over time. Start with a complimentary call with a staff member. No pressure.",
     heroFacts: careFacts,
@@ -451,7 +451,7 @@ export const treatmentPages: Record<TreatmentSlug, TreatmentPage> = {
     metaTitle: "Physician-Overseen Medical Weight Loss, Tailored to You",
     metaDescription:
       "Medical weight loss tailored to you, with GLP-1 medications and other options, physician-overseen care, and a first-month check-in with your concierge practitioner. For adults 18 and older. Start with a complimentary call with a staff member.",
-    eyebrow: "Medical Weight Loss · Virtual & in-person care",
+    eyebrow: "Medical Weight Loss · Virtual or in-person care",
     notice: "For adults 18 and older.",
     title: "Medical weight loss, tailored to you.",
     sub: "The diets, the apps, and the classes didn't work because they weren't tailored to you. Start with a complimentary call with a staff member to talk through your goals and see how our concierge services can fit your life.",
@@ -511,7 +511,7 @@ export const treatmentPages: Record<TreatmentSlug, TreatmentPage> = {
     metaTitle: "Physician-Overseen Functional Lab Testing",
     metaDescription:
       "Functional lab testing, including Lyme disease, environmental, heavy metal, mold exposure, and genetic health testing, reviewed in full by your concierge practitioner. Start with a complimentary call with a staff member.",
-    eyebrow: "Functional Lab Testing · Virtual & in-person care",
+    eyebrow: "Functional Lab Testing · Virtual or in-person care",
     title: "Functional lab testing, read in full context.",
     sub: "Lyme disease, environmental, heavy metal, mold exposure, and genetic health testing, reviewed by your concierge practitioner alongside your history and bloodwork. Start with a complimentary call with a staff member. No pressure.",
     heroFacts: careFacts,
@@ -574,7 +574,7 @@ export const treatmentPages: Record<TreatmentSlug, TreatmentPage> = {
     metaTitle: "Physician-Overseen Compounded Peptide Therapy",
     metaDescription:
       "Physician-overseen peptide therapy planned around your history and goals, with follow-up from your concierge practitioner. Start with a complimentary call with a staff member.",
-    eyebrow: "Peptide Therapy · Virtual & in-person care",
+    eyebrow: "Peptide Therapy · Virtual or in-person care",
     title: "Peptide therapy, tailored to you.",
     sub: "Personalized peptide protocols, built by your concierge practitioner around your history and goals under the direct oversight of our physician, with support along the way. Start with a complimentary call with a staff member. No pressure.",
     heroFacts: careFacts,
@@ -633,8 +633,8 @@ export const treatmentPages: Record<TreatmentSlug, TreatmentPage> = {
     contentName: "treatment-lyme-disease",
     quiz: "energy",
     metaTitle: "Physician-Overseen Lyme Disease and Co-Infection Testing",
-    metaDescription: "Advanced Lyme disease and co-infection testing, reviewed by your concierge practitioner alongside your history, with virtual & in-person care. Start with a complimentary call with a staff member.",
-    eyebrow: "Lyme Disease Testing · Virtual & in-person care",
+    metaDescription: "Advanced Lyme disease and co-infection testing, reviewed by your concierge practitioner alongside your history, with virtual or in-person care. Start with a complimentary call with a staff member.",
+    eyebrow: "Lyme Disease Testing · Virtual or in-person care",
     title: "Lingering symptoms, but told your labs are normal?",
     sub: "If fatigue, joint pain, or brain fog continue without a clear explanation, your concierge practitioner can talk with you about whether advanced Lyme disease and co-infection testing makes sense. Start with a complimentary call with a staff member. No pressure.",
     heroFacts: careFacts,
@@ -651,7 +651,7 @@ export const treatmentPages: Record<TreatmentSlug, TreatmentPage> = {
       },
       {
         title: "A full review and an ongoing plan",
-        body: "Your concierge practitioner helps determine which tests are appropriate and puts together a personalized treatment plan based on lab results and symptoms under the direct oversight of our physician. If testing identifies Lyme infection or related markers, a personalized plan may focus on immune support, infection management, and restoring metabolic balance, with virtual & in-person care and follow-up along the way."
+        body: "Your concierge practitioner helps determine which tests are appropriate and puts together a personalized treatment plan based on lab results and symptoms under the direct oversight of our physician. If testing identifies Lyme infection or related markers, a personalized plan may focus on immune support, infection management, and restoring metabolic balance, with virtual or in-person care and follow-up along the way."
       }
     ],
     approachTitle: "The same symptoms can have many different causes.",

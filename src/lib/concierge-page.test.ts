@@ -124,13 +124,13 @@ test("concierge copy uses only approved concierge wording, with no other team or
   assert.doesNotMatch(allCopy, /\bwe'(re|ll|ve)\b/i);
 });
 
-test("concierge copy has no in-clinic framing and offers virtual & in-person care", () => {
+test("concierge copy has no in-clinic framing and offers virtual or in-person care", () => {
   assert.doesNotMatch(
     allCopy,
     /\b(in[- ]clinic|clinic|waiting room|visit us|come in|three-hour|drive|boca|office|directions)\b/i,
   );
-  // Liz (25 Dec 2026): not virtual-only; virtual & in-person care.
-  assert.match(allCopy, /virtual & in-person care/i);
+  // Liz (25 Dec 2026): not virtual-only; virtual or in-person care.
+  assert.match(allCopy, /virtual or in-person care/i);
   assert.doesNotMatch(allCopy, /brick[- ]and[- ]mortar/i);
   assert.doesNotMatch(allCopy, /virtual care|virtual concierge|wherever you are|by video/i);
   const landing = readFileSync(new URL("../components/concierge-landing.tsx", import.meta.url), "utf8");
@@ -169,9 +169,9 @@ test("concierge hero is Draft A and the preview query param is removed", () => {
   assert.equal(concierge.title, "A personal practitioner, only a text away.");
   assert.equal(
     concierge.sub,
-    "Liz Suarez, your concierge practitioner, works with you one on one and provides virtual & in-person care, tailored to your goals under the direct oversight of our physician. Members get her direct phone number and can text her when they need her.",
+    "Liz Suarez, your concierge practitioner, works with you one on one and provides virtual or in-person care, tailored to your goals under the direct oversight of our physician. Members get her direct phone number and can text her when they need her.",
   );
-  assert.deepEqual([...concierge.heroFacts], ["Direct access for members", "Virtual & in-person care", "Physician-overseen care", "One on one with Liz"]);
+  assert.deepEqual([...concierge.heroFacts], ["Direct access for members", "Virtual or in-person care", "Physician-overseen care", "One on one with Liz"]);
   const page = readFileSync(new URL("../app/(site)/concierge/page.tsx", import.meta.url), "utf8");
   const landing = readFileSync(new URL("../components/concierge-landing.tsx", import.meta.url), "utf8");
   assert.doesNotMatch(page + landing, /searchParams|concierge-heroes|hero-draft/);

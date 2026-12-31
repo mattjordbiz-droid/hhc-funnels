@@ -133,7 +133,7 @@ test("complimentary call copy is a non-medical fit call with a staff member and 
   }
 });
 
-test("/concierge: OPTIONAL membership, EBOO, peptide therapy in hormones, virtual & in-person, physicians", () => {
+test("/concierge: OPTIONAL membership, EBOO, peptide therapy in hormones, virtual or in-person, physicians", () => {
   assert.equal(concierge.membershipEyebrow, "OPTIONAL");
   const landing = read("../components/concierge-landing.tsx");
   assert.match(landing, /concierge-membership-optional/);
@@ -145,11 +145,11 @@ test("/concierge: OPTIONAL membership, EBOO, peptide therapy in hormones, virtua
   assert.ok(hormones);
   assert.match(hormones!.title, /peptide therapy/i);
   assert.equal((hormones as { href?: string }).href, "/peptide-therapy");
-  assert.match(conciergeCopy, /virtual & in-person care/i);
+  assert.match(conciergeCopy, /virtual or in-person care/i);
   assert.match(conciergeCopy, /physician-overseen care/i);
   assert.doesNotMatch(conciergeCopy, /brick[- ]and[- ]mortar/i);
   const direct = concierge.pillars.find((p) => /Direct access/.test(p.title));
-  assert.match(direct!.body, /virtual & in-person care/i);
+  assert.match(direct!.body, /virtual or in-person care/i);
   assert.doesNotMatch(conciergeCopy, /virtual care|virtual-only|wherever you are/i);
 });
 
@@ -240,10 +240,10 @@ test("/lab-testing mentions Lyme disease and environmental testing", () => {
   assert.ok(treatmentPages["lab-testing"].offers.some((o) => /Environmental/.test(o.title)));
 });
 
-test("all 8 pages: virtual & in-person framing, US spelling, no em dashes, never RN", () => {
+test("all 8 pages: virtual or in-person framing, US spelling, no em dashes, never RN", () => {
   for (const slug of treatmentSlugs) {
     const text = strings(treatmentPages[slug]).join("\n");
-    assert.match(text, /virtual & in-person care/i, slug);
+    assert.match(text, /virtual or in-person care/i, slug);
     assert.match(text, /physicians?/i, slug);
     assert.doesNotMatch(text, /virtual care|wherever you are|by video/i, slug);
     assert.doesNotMatch(text, /brick[- ]and[- ]mortar/i, slug);
@@ -253,7 +253,7 @@ test("all 8 pages: virtual & in-person framing, US spelling, no em dashes, never
   assert.doesNotMatch(all, /\bRN\b/);
   assert.doesNotMatch(all, /optimis|personalis|organis|colour/i);
   const footer = read("../components/footer-tagline.tsx");
-  assert.match(footer, /Virtual & in-person care · Physician-overseen care/);
+  assert.match(footer, /Virtual or in-person care · Physician-overseen care/);
 });
 
 test("/lyme-disease uses the shared treatment template and lead tag", () => {
@@ -278,7 +278,7 @@ test("/lyme-disease uses the shared treatment template and lead tag", () => {
 test("/lyme-disease describes testing and physician-overseen care without diagnosing or promising results", () => {
   const page = treatmentPages["lyme-disease"];
   const text = strings(page).join("\n");
-  assert.match(page.eyebrow, /Virtual & in-person care/);
+  assert.match(page.eyebrow, /Virtual or in-person care/);
   assert.equal(page.heroFacts, treatmentPages["peptide-therapy"].heroFacts);
   assert.equal(page.why, treatmentPages["peptide-therapy"].why);
   assert.equal(page.lizBody, treatmentPages["peptide-therapy"].lizBody);
@@ -308,7 +308,7 @@ test("/lyme-disease links to and from /lab-testing, and /concierge lists Lyme di
 /** Liz's feedback via Matthew, 29 Dec 2026. */
 test("all 8 new funnel pages: one physician oversees care, with no plural physician wording", () => {
   const footer = read("../components/footer-tagline.tsx");
-  const footerLine = footer.match(/Virtual & in-person care · ([^\n]*?) · Based in/);
+  const footerLine = footer.match(/Virtual or in-person care · ([^\n]*?) · Based in/);
   assert.ok(footerLine);
   const pages: [string, string][] = [
     ["/concierge", conciergeCopy],
