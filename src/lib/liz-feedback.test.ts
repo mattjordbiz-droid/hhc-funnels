@@ -319,7 +319,7 @@ test("all 8 new funnel pages: one physician oversees care, with no plural physic
     const all = name === "/concierge" ? text + "\n" + footerLine[0] : text + "\n" + shared;
     assert.doesNotMatch(all, /your physicians|with physicians|direct treatment with|physician[- ]led|led by physicians/i, name);
     assert.match(all, /physician[- ]overseen/i, name);
-    assert.match(all, /Your physician and Liz, your concierge practitioner, review your labs and history\. Your physician clears you for each treatment and oversees you throughout your entire plan/, name);
+    assert.match(all, /Our physician and Liz, your concierge practitioner, review your labs and history\. Our physician clears you for each treatment and oversees you throughout your entire plan/, name);
     assert.doesNotMatch(all, /CJC[- ]?1295|ipamorelin|AOD[- ]?9604|selank|thymosin alpha[- ]?1|kisspeptin|MK[- ]?677|ibutamoren|melanotan|GHK[- ]?Cu/i, name);
   }
   assert.match(read("../components/treatment-landing.tsx"), /page\.trustNote/);

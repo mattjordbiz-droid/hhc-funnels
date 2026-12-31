@@ -141,7 +141,7 @@ const whyCommon = [
   },
   {
     title: "Physician-overseen care",
-    body: "Your physician and Liz, your concierge practitioner, review your labs and history. Your physician clears you for each treatment and oversees you throughout your entire plan.",
+    body: "Our physician and Liz, your concierge practitioner, review your labs and history. Our physician clears you for each treatment and oversees you throughout your entire plan.",
   },
   {
     title: "Virtual or in-person care",
