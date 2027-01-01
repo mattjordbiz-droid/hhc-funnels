@@ -301,7 +301,7 @@ export function TreatmentLanding({ page }: { page: TreatmentPage | AdsTreatmentP
             </div>
             <ContactRequestForm
               angle={page.quiz}
-              audience={page.slug === "hormone-health" ? "women" : "neutral"}
+              audience={("contactAudience" in page && page.contactAudience) || (page.slug === "hormone-health" ? "women" : "neutral")}
               contentName={page.contentName}
               note={page.notice}
             />

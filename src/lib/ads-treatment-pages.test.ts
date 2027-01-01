@@ -46,7 +46,7 @@ test("ads-only variants contain none of the removed drug terms", () => {
 test("ads-only variants change only the requested copy and leave original data separate", () => {
   const allowed: Record<string, string[]> = {
     "/personalized-weight-loss": ["path", "pageTag", "contentName", "metaDescription", "offers", "trustNote", "approach", "faqs"],
-    "/hormones": ["path", "pageTag", "contentName", "metaDescription", "sub", "offers", "approach", "related", "faqs"],
+    "/hormones": ["path", "contactAudience", "pageTag", "contentName", "metaTitle", "title", "metaDescription", "sub", "offers", "approach", "related", "faqs"],
   };
   for (const { page, original, path } of variants) {
     const a = original as unknown as Record<string, unknown>;
@@ -131,4 +131,20 @@ test("weight loss ads offer uses the updated frequent check-in wording", () => {
   const original = treatmentPages["medical-weight-loss"].offers.find((o) => o.title === "Ongoing help, support, and management");
   assert.match(original!.body, /^Everyone is prescribing Ozempic/);
   assert.match(original!.body, /Here, your plan is cleared and overseen by our physician/);
+});
+
+test("hormone ads variant uses gender-neutral copy and leaves the original unchanged", () => {
+  const page = adsTreatmentPages.hormones;
+  assert.equal(page.metaTitle, "Physician-Overseen Hormone Health");
+  assert.equal(page.title, "Hormone health, looked at in full.");
+  assert.equal(
+    page.metaDescription,
+    "Physician-overseen hormone health, with ongoing support from your concierge practitioner and a quarterly follow-up hormone panel. Start with a complimentary call with a staff member.",
+  );
+  assert.doesNotMatch(JSON.stringify(page), /women|woman|female|menopaus/i);
+  assert.equal(treatmentPages["hormone-health"].metaTitle, "Physician-Overseen Hormone Health for Women");
+  assert.equal(treatmentPages["hormone-health"].title, "Hormone health for women, looked at in full.");
+  assert.match(treatmentPages["hormone-health"].metaDescription, /^Physician-overseen hormone health and hormone replacement therapy for women,/);
+  assert.equal(page.contactAudience, "neutral");
+  assert.equal("contactAudience" in treatmentPages["hormone-health"], false);
 });

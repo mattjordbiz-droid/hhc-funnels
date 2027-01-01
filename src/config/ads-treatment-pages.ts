@@ -56,8 +56,11 @@ replaceFaq(weightLoss, "What happens in the first month of GLP-1 treatment?", {
 const hormones = base(treatmentPages["hormone-health"], "/hormones");
 hormones.pageTag = "page-hormones-ads";
 hormones.contentName = "page-hormones-ads";
+hormones.contactAudience = "neutral";
+hormones.metaTitle = "Physician-Overseen Hormone Health";
+hormones.title = "Hormone health, looked at in full.";
 hormones.metaDescription =
-  "Physician-overseen hormone health for women, with ongoing support from your concierge practitioner and a quarterly follow-up hormone panel. Start with a complimentary call with a staff member.";
+  "Physician-overseen hormone health, with ongoing support from your concierge practitioner and a quarterly follow-up hormone panel. Start with a complimentary call with a staff member.";
 hormones.sub =
   "Hormone support guided by your history and bloodwork, with your concierge practitioner supporting you over time. Start with a complimentary call with a staff member. No pressure.";
 replaceOffer(hormones, "Ongoing supervision, not just a prescription", {
