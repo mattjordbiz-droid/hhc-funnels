@@ -9,13 +9,15 @@ import { indexablePaths } from "./indexing";
 import { ghlUpsertBody, parseSafeLead } from "./lead-pipe";
 
 const common = /ozempic|semaglutide|tirzepatide|compounded|research use only|prescri|—|won.t harm you/i;
+const hormoneExtra = /hormone replacement therapy|peptid|BPC|PT-141/i;
 const srcRoot = fileURLToPath(new URL("../", import.meta.url));
 
 const variants = [
   { page: adsTreatmentPages.weightLoss, original: treatmentPages["medical-weight-loss"], path: "/personalized-weight-loss", tag: "page-weight-loss-ads" },
+  { page: adsTreatmentPages.hormones, original: treatmentPages["hormone-health"], path: "/hormones", tag: "page-hormones-ads" },
 ] as const;
 
-test("weight loss ads variant has its own noindex route, outside the sitemap", () => {
+test("ads-only variants have their own noindex routes, outside the sitemap", () => {
   for (const { page, path, tag } of variants) {
     assert.equal(page.path, path);
     assert.equal(page.pageTag, tag);
@@ -35,13 +37,16 @@ test("ads-only variants contain none of the removed drug terms", () => {
     assert.doesNotMatch(JSON.stringify(page), common, page.path);
     assert.doesNotMatch(page.metaTitle, common, page.path);
   }
+  assert.doesNotMatch(JSON.stringify(adsTreatmentPages.hormones), hormoneExtra);
   assert.equal(adsTreatmentPages.weightLoss.trustNote, undefined);
+  assert.equal(adsTreatmentPages.hormones.related, undefined);
   assert.match(JSON.stringify(adsTreatmentPages.weightLoss), /We offer GLP-1 medications, with more than one option/);
 });
 
 test("ads-only variants change only the requested copy and leave original data separate", () => {
   const allowed: Record<string, string[]> = {
     "/personalized-weight-loss": ["path", "pageTag", "contentName", "metaDescription", "offers", "trustNote", "approach", "faqs"],
+    "/hormones": ["path", "pageTag", "contentName", "metaDescription", "sub", "offers", "approach", "related", "faqs"],
   };
   for (const { page, original, path } of variants) {
     const a = original as unknown as Record<string, unknown>;
@@ -57,7 +62,12 @@ test("ads-only variants change only the requested copy and leave original data s
     adsTreatmentPages.weightLoss.offers.find((o) => o.title === "A tailored, monitored plan"),
     treatmentPages["medical-weight-loss"].offers.find((o) => o.title === "A tailored, monitored plan"),
   );
+  assert.equal(
+    adsTreatmentPages.hormones.faqs.find((f) => f.question === "Will I start treatment right away?")?.answer,
+    treatmentPages["hormone-health"].faqs.find((f) => f.question === "Will I be prescribed something?")?.answer,
+  );
   assert.match(JSON.stringify(treatmentPages["medical-weight-loss"]), /Ozempic/);
+  assert.equal(treatmentPages["hormone-health"].related?.href, "/peptide-therapy");
 });
 
 test("leads from ads-only variants get distinct page tags", () => {
@@ -92,19 +102,33 @@ test("ads-only variants are not linked from other pages or navigation", () => {
       if (statSync(file).isDirectory()) walk(file);
       else if (/\.(tsx?|css)$/.test(name) && !name.endsWith(".test.ts") && !own.has(file)) {
         const text = readFileSync(file, "utf8");
-        assert.doesNotMatch(text, /["'`]\/(?:personalized-weight-loss)(?:["'`/?#])/, file);
+        assert.doesNotMatch(text, /["'`]\/(?:personalized-weight-loss|hormones)(?:["'`/?#])/, file);
       }
     }
   };
   walk(srcRoot);
 });
 
-test("shared header and footer route list matches all treatment pages", async () => {
+test("shared header and footer recognize concierge and treatment pages without listing treatments", async () => {
   const nav = await import("../config/treatment-navigation");
   const { conciergePath } = await import("../config/concierge-page");
-  assert.deepEqual([...nav.treatmentNavigationSlugs].sort(), [...Object.keys(treatmentPages)].sort());
   assert.equal(nav.conciergeNavigationPath, conciergePath);
-  for (const slug of Object.keys(treatmentPages)) assert.equal(nav.isTreatmentNavigationSlug(slug), true);
-  for (const { path } of variants) assert.equal(nav.isTreatmentNavigationSlug(path.slice(1)), true);
-  assert.equal(nav.isTreatmentNavigationSlug("weight-loss"), false);
+  const css = readFileSync(join(srcRoot, "app", "globals.css"), "utf8");
+  const landing = readFileSync(join(srcRoot, "components", "treatment-landing.tsx"), "utf8");
+  assert.match(landing, /<article data-treatment=/);
+  assert.match(css, /body:has\(article\[data-treatment\]\) \.footer-treatment-tagline/);
+  for (const file of ["components/footer-tagline.tsx", "components/header-quiz-link.tsx", "config/treatment-navigation.ts"]) {
+    assert.doesNotMatch(readFileSync(join(srcRoot, file), "utf8"), /peptide/i, file);
+  }
+});
+
+test("weight loss ads offer uses the updated frequent check-in wording", () => {
+  const offer = adsTreatmentPages.weightLoss.offers.find((o) => o.title === "Ongoing help, support, and management");
+  assert.equal(
+    offer?.body,
+    "Too many weight loss programs hand out GLP-1s with no ongoing help, support, or management. Here, Liz, your concierge practitioner, checks in with you frequently to make sure you reach your goals without risking your health, and our physician clears and oversees your plan from the start.",
+  );
+  const original = treatmentPages["medical-weight-loss"].offers.find((o) => o.title === "Ongoing help, support, and management");
+  assert.match(original!.body, /^Everyone is prescribing Ozempic/);
+  assert.match(original!.body, /Here, your plan is cleared and overseen by our physician/);
 });

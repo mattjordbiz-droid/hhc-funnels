@@ -99,3 +99,16 @@ summary {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Treatment landing pages share the virtual or in-person footer line. */
+.footer-treatment-tagline {
+  display: none;
+}
+
+body:has(article[data-treatment]) .footer-treatment-tagline {
+  display: block;
+}
+
+body:has(article[data-treatment]) .footer-default-tagline {
+  display: none;
+}
