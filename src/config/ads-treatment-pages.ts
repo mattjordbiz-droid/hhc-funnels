@@ -1,0 +1,58 @@
+import { treatmentPages, type TreatmentPage } from "./treatment-pages";
+import type { AdsTreatmentPage } from "./ads-treatment-paths";
+
+function clone<T>(value: T): T {
+  return JSON.parse(JSON.stringify(value)) as T;
+}
+
+function replaceOffer(page: AdsTreatmentPage, title: string, next: { title?: string; body: string }) {
+  const offer = page.offers.find((o) => o.title === title);
+  if (!offer) throw new Error("Missing offer: " + title);
+  offer.title = next.title ?? offer.title;
+  offer.body = next.body;
+}
+
+function replaceFaq(page: AdsTreatmentPage, question: string, next: { question?: string; answer?: string }) {
+  const faq = page.faqs.find((f) => f.question === question);
+  if (!faq) throw new Error("Missing FAQ: " + question);
+  faq.question = next.question ?? faq.question;
+  faq.answer = next.answer ?? faq.answer;
+}
+
+/**
+ * Ads-only variants of the client-approved treatment pages.
+ * The original pages in treatmentPages stay unchanged.
+ * slug keeps the original treatment so the form keeps the same audience.
+ */
+function base(page: TreatmentPage, path: AdsTreatmentPage["path"]): AdsTreatmentPage {
+  return { ...clone(page), path };
+}
+
+const weightLoss = base(treatmentPages["medical-weight-loss"], "/personalized-weight-loss");
+weightLoss.pageTag = "page-weight-loss-ads";
+weightLoss.contentName = "page-weight-loss-ads";
+weightLoss.metaDescription =
+  "Medical weight loss tailored to you, including GLP-1 medications, physician-overseen care, and a first-month check-in with your concierge practitioner. For adults 18 and older. Start with a complimentary call with a staff member.";
+replaceOffer(weightLoss, "Ongoing help, support, and management", {
+  body: "Too many weight loss programs hand out GLP-1s with no ongoing help, support, or management. Here, your plan is cleared and overseen by our physician, and supervised appropriately by Liz, your concierge practitioner, from the start.",
+});
+replaceOffer(weightLoss, "A first-month check-in", {
+  body: "If you're starting a GLP-1, your concierge practitioner checks in during your first month to see how you're responding and make sure your plan is right for you.",
+});
+replaceOffer(weightLoss, "GLP-1 options", {
+  title: "GLP-1 medications",
+  body: "We offer GLP-1 medications, with more than one option. Liz explains each one, and our physician clears you before treatment begins.",
+});
+delete weightLoss.trustNote;
+weightLoss.approach[1] =
+  "Many weight loss programs hand out GLP-1s with no ongoing help, support, or management. Without proper supervision, people can end up losing weight too fast or not at all, which can have a negative impact on the body.";
+weightLoss.approach[2] =
+  "That's why your concierge practitioner checks in during your first month of GLP-1 treatment, to see how you're responding and make sure your plan is right for you. Your concierge practitioner also supervises your plan appropriately over time, while our physician oversees your care.";
+replaceFaq(weightLoss, "What happens in the first month of GLP-1 treatment?", {
+  answer:
+    "If you start GLP-1 treatment, your concierge practitioner checks in with you during the first month, talks through how you're responding, and makes sure your plan is right for you. If anything needs to change, our physician oversees the adjustment.",
+});
+
+export const adsTreatmentPages = {
+  weightLoss,
+};

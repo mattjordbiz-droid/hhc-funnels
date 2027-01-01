@@ -1,9 +1,8 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import { conciergePath } from "@/config/concierge-page";
+import { conciergeNavigationPath as conciergePath, isTreatmentNavigationSlug } from "@/config/treatment-navigation";
 import { site } from "@/config/site";
-import { treatmentPages, type TreatmentSlug } from "@/config/treatment-pages";
 
 /**
  * Footer line under the logo. /concierge and the Google treatment pages
@@ -13,8 +12,8 @@ import { treatmentPages, type TreatmentSlug } from "@/config/treatment-pages";
  */
 export function FooterTagline() {
   const pathname = usePathname().replace(/\/$/, "") || "/";
-  const slug = pathname.replace(/^\//, "") as TreatmentSlug;
-  const physicianLed = pathname === conciergePath || slug in treatmentPages;
+  const slug = pathname.replace(/^\//, "");
+  const physicianLed = pathname === conciergePath || isTreatmentNavigationSlug(slug);
   return (
     <p className="mt-3 text-sm text-cream/80">
       {physicianLed

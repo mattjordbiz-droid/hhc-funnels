@@ -1,4 +1,5 @@
 import type { Faq } from "@/lib/content";
+import { adsTreatmentTags } from "@/config/ads-treatment-paths";
 
 /**
  * Google Search treatment landing pages (draft, 17 Dec 2026).
@@ -701,6 +702,7 @@ export function treatmentPageTag(landingPath: string): string | null {
   for (const page of Object.values(treatmentPages)) {
     if (page.path === clean) return page.pageTag;
   }
+  if (Object.prototype.hasOwnProperty.call(adsTreatmentTags, clean)) return adsTreatmentTags[clean];
   return null;
 }
 

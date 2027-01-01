@@ -16,6 +16,7 @@ import {
   treatmentStepsTitle,
   type TreatmentPage,
 } from "@/config/treatment-pages";
+import type { AdsTreatmentPage } from "@/config/ads-treatment-paths";
 
 /**
  * Google Search treatment landing page. Same editorial design as /concierge
@@ -68,7 +69,7 @@ function Cta({
   );
 }
 
-export function TreatmentLanding({ page }: { page: TreatmentPage }) {
+export function TreatmentLanding({ page }: { page: TreatmentPage | AdsTreatmentPage }) {
 
   return (
     <>
