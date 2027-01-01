@@ -74,7 +74,51 @@ replaceFaq(hormones, "Will I be prescribed something?", {
   question: "Will I start treatment right away?",
 });
 
+function hormoneAudiencePage(
+  audience: "women" | "men",
+  copy: { sub: string; approach: string; faqQuestion: string; faqAnswer: string },
+): AdsTreatmentPage {
+  const page: AdsTreatmentPage = {
+    ...clone(hormones),
+    path: audience === "women" ? "/hormones-women" : "/hormones-men",
+  };
+  const label = audience === "women" ? "Women" : "Men";
+  const tag = "page-hormones-" + audience + "-ads";
+  page.pageTag = tag;
+  page.contentName = tag;
+  page.contactAudience = audience;
+  page.metaTitle = "Physician-Overseen Hormone Health for " + label;
+  page.metaDescription =
+    "Physician-overseen hormone health for " + audience + ", with ongoing support from your concierge practitioner and a quarterly follow-up hormone panel. Start with a complimentary call with a staff member.";
+  page.eyebrow = "Hormone Health for " + label + " · Virtual or in-person care";
+  page.title = "Hormone health for " + audience + ", looked at in full.";
+  page.sub = copy.sub;
+  page.approach[0] = copy.approach;
+  page.faqs.push({ question: copy.faqQuestion, answer: copy.faqAnswer });
+  return page;
+}
+
+const hormonesWomen = hormoneAudiencePage("women", {
+  sub: "Hormone support for women, including during perimenopause and menopause, guided by your history and bloodwork, with your concierge practitioner supporting you over time. Start with a complimentary call with a staff member. No pressure.",
+  approach:
+    "Changes in sleep, energy, mood, or weight, along with hot flashes and cycle changes, can have more than one cause, and hormones are one part of the picture. Many women notice these changes during perimenopause and menopause.",
+  faqQuestion: "Can I talk about perimenopause or menopause?",
+  faqAnswer:
+    "Yes. Liz, your concierge practitioner, will go through your symptoms, history, and goals with you one on one, under the direct oversight of our physician.",
+});
+
+const hormonesMen = hormoneAudiencePage("men", {
+  sub: "Hormone support for men, including for low energy, lower drive, and brain fog, guided by your history and bloodwork, with your concierge practitioner supporting you over time. Start with a complimentary call with a staff member. No pressure.",
+  approach:
+    "Low energy, lower drive, brain fog, poor sleep, slower recovery, weight around the middle, and difficulty building or keeping muscle can have more than one cause, and hormones are one part of the picture.",
+  faqQuestion: "Can I talk about low energy or brain fog?",
+  faqAnswer:
+    "Yes. Liz, your concierge practitioner, will go through your symptoms, history, and goals with you one on one, under the direct oversight of our physician.",
+});
+
 export const adsTreatmentPages = {
   weightLoss,
   hormones,
+  hormonesWomen,
+  hormonesMen,
 };

@@ -102,7 +102,7 @@ test("ads-only variants are not linked from other pages or navigation", () => {
       if (statSync(file).isDirectory()) walk(file);
       else if (/\.(tsx?|css)$/.test(name) && !name.endsWith(".test.ts") && !own.has(file)) {
         const text = readFileSync(file, "utf8");
-        assert.doesNotMatch(text, /["'`]\/(?:personalized-weight-loss|hormones)(?:["'`/?#])/, file);
+        assert.doesNotMatch(text, /["'`]\/(?:personalized-weight-loss|hormones|hormones-women|hormones-men)(?:["'`/?#])/, file);
       }
     }
   };
