@@ -16,6 +16,7 @@ import {
   treatmentStepsTitle,
   type TreatmentPage,
 } from "@/config/treatment-pages";
+import type { AdsTreatmentPage } from "@/config/ads-treatment-paths";
 
 /**
  * Google Search treatment landing page. Same editorial design as /concierge
@@ -68,7 +69,7 @@ function Cta({
   );
 }
 
-export function TreatmentLanding({ page }: { page: TreatmentPage }) {
+export function TreatmentLanding({ page }: { page: TreatmentPage | AdsTreatmentPage }) {
 
   return (
     <>
@@ -300,7 +301,7 @@ export function TreatmentLanding({ page }: { page: TreatmentPage }) {
             </div>
             <ContactRequestForm
               angle={page.quiz}
-              audience={page.slug === "hormone-health" ? "women" : "neutral"}
+              audience={("contactAudience" in page && page.contactAudience) || (page.slug === "hormone-health" ? "women" : "neutral")}
               contentName={page.contentName}
               note={page.notice}
             />

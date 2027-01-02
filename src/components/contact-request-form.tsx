@@ -29,7 +29,7 @@ export function ContactRequestForm({
   note,
 }: {
   angle: "energy" | "weight-loss";
-  audience: "neutral" | "women";
+  audience: "neutral" | "women" | "men";
   contentName: string;
   /** Optional line above the fields, for example the 18+ note. */
   note?: string;

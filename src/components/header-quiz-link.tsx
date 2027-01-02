@@ -2,8 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { conciergePath } from "@/config/concierge-page";
-import { treatmentPages, type TreatmentSlug } from "@/config/treatment-pages";
+import { conciergeNavigationPath as conciergePath } from "@/config/treatment-navigation";
 
 const sources: Record<string, { quiz: string; angle: string; audience: string }> = {
   "/energy": { quiz: "/energy/quiz", angle: "energy", audience: "neutral" },
@@ -58,13 +57,11 @@ const sources: Record<string, { quiz: string; angle: string; audience: string }>
 
 export function HeaderQuizLink() {
   const pathname = usePathname();
-  const slug = pathname.replace(/^\//, "").replace(/\/$/, "") as TreatmentSlug;
-  const treatment = slug in treatmentPages;
   const onConcierge = pathname.replace(/\/$/, "") === conciergePath;
   const source = sources[pathname];
   if (!source && !onConcierge) return null;
-  // /concierge and the treatment pages use a contact form on the page, not the quiz.
-  if (onConcierge || treatment) {
+  // /concierge uses a contact form on the page. Treatment pages have no header link.
+  if (onConcierge) {
     return (
       <a
         href="#request-call"
